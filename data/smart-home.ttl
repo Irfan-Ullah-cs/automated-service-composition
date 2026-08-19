@@ -1,0 +1,412 @@
+@prefix td: <https://www.w3.org/2019/wot/td#> .
+@prefix js: <https://www.w3.org/2019/wot/json-schema#> .
+
+<http://localhost:8080/smartlight> a td:Thing .
+<http://localhost:8080/smartlight> td:title "SmartLight" .
+<http://localhost:8080/smartlight> td:hasActionAffordance <http://localhost:8080/smartlight/action/turnOn> .
+<http://localhost:8080/smartlight/action/turnOn> td:name "turnOn" .
+<http://localhost:8080/smartlight/action/turnOn> td:title "Turn On" .
+<http://localhost:8080/smartlight/action/turnOn> td:description "Turns on the smart light" .
+<http://localhost:8080/smartlight> td:hasActionAffordance <http://localhost:8080/smartlight/action/turnOff> .
+<http://localhost:8080/smartlight/action/turnOff> td:name "turnOff" .
+<http://localhost:8080/smartlight/action/turnOff> td:title "Turn Off" .
+<http://localhost:8080/smartlight/action/turnOff> td:description "Turns off the smart light" .
+<http://localhost:8080/smartlight> td:hasActionAffordance <http://localhost:8080/smartlight/action/setColour> .
+<http://localhost:8080/smartlight/action/setColour> td:name "setColour" .
+<http://localhost:8080/smartlight/action/setColour> td:title "Set Colour" .
+<http://localhost:8080/smartlight/action/setColour> td:description "Changes the light colour, for example red for an alert, blue for calm, or white for standard lighting" .
+<http://localhost:8080/smartlight/action/setColour> td:hasInputSchema <http://localhost:8080/smartlight/action/setColour/input> .
+<http://localhost:8080/smartlight/action/setColour/input> a js:StringSchema .
+<http://localhost:8080/smartlight/action/setColour/input> td:description "The colour to set, for example red, blue, green, white, or warm" .
+<http://localhost:8080/smartlight> td:hasActionAffordance <http://localhost:8080/smartlight/action/setBrightness> .
+<http://localhost:8080/smartlight/action/setBrightness> td:name "setBrightness" .
+<http://localhost:8080/smartlight/action/setBrightness> td:title "Set Brightness" .
+<http://localhost:8080/smartlight/action/setBrightness> td:description "Adjusts how bright the light is, from 0 percent which is off to 100 percent which is full brightness" .
+<http://localhost:8080/smartlight/action/setBrightness> td:hasInputSchema <http://localhost:8080/smartlight/action/setBrightness/input> .
+<http://localhost:8080/smartlight/action/setBrightness/input> a js:NumberSchema .
+<http://localhost:8080/smartlight/action/setBrightness/input> td:description "Brightness level as a percentage between 0 and 100" .
+
+<http://localhost:8080/doorbell> a td:Thing .
+<http://localhost:8080/doorbell> td:title "DoorBell" .
+<http://localhost:8080/doorbell> td:hasActionAffordance <http://localhost:8080/doorbell/action/playRingtone> .
+<http://localhost:8080/doorbell/action/playRingtone> td:name "playRingtone" .
+<http://localhost:8080/doorbell/action/playRingtone> td:title "Play Ringtone" .
+<http://localhost:8080/doorbell/action/playRingtone> td:description "Plays a chosen ringtone through the doorbell speaker when a visitor arrives" .
+<http://localhost:8080/doorbell/action/playRingtone> td:hasInputSchema <http://localhost:8080/doorbell/action/playRingtone/input> .
+<http://localhost:8080/doorbell/action/playRingtone/input> a js:StringSchema .
+<http://localhost:8080/doorbell/action/playRingtone/input> td:description "The name of the ringtone sound to play" .
+<http://localhost:8080/doorbell> td:hasEventAffordance <http://localhost:8080/doorbell/event/buttonPressed> .
+<http://localhost:8080/doorbell/event/buttonPressed> td:name "buttonPressed" .
+<http://localhost:8080/doorbell/event/buttonPressed> td:title "Button Pressed" .
+<http://localhost:8080/doorbell/event/buttonPressed> td:description "Fires when a visitor presses the doorbell button at the front door" .
+
+<http://localhost:8080/motionsensor> a td:Thing .
+<http://localhost:8080/motionsensor> td:title "MotionSensor" .
+<http://localhost:8080/motionsensor> td:hasEventAffordance <http://localhost:8080/motionsensor/event/motionDetected> .
+<http://localhost:8080/motionsensor/event/motionDetected> td:name "motionDetected" .
+<http://localhost:8080/motionsensor/event/motionDetected> td:title "Motion Detected" .
+<http://localhost:8080/motionsensor/event/motionDetected> td:description "Fires when the passive infrared sensor detects a person moving inside a room or zone of the home" .
+<http://localhost:8080/motionsensor/event/motionDetected> td:hasNotificationSchema <http://localhost:8080/motionsensor/event/motionDetected/data> .
+<http://localhost:8080/motionsensor/event/motionDetected/data> a js:ObjectSchema .
+<http://localhost:8080/motionsensor/event/motionDetected/data/prop/zone> a js:StringSchema .
+<http://localhost:8080/motionsensor/event/motionDetected/data/prop/zone> js:propertyName "zone" .
+<http://localhost:8080/motionsensor/event/motionDetected/data/prop/zone> td:description "The room or zone where motion was detected, for example living room or hallway" .
+<http://localhost:8080/motionsensor/event/motionDetected/data> js:properties <http://localhost:8080/motionsensor/event/motionDetected/data/prop/zone> .
+<http://localhost:8080/motionsensor> td:hasEventAffordance <http://localhost:8080/motionsensor/event/motionCleared> .
+<http://localhost:8080/motionsensor/event/motionCleared> td:name "motionCleared" .
+<http://localhost:8080/motionsensor/event/motionCleared> td:title "Motion Cleared" .
+<http://localhost:8080/motionsensor/event/motionCleared> td:description "Fires when no further movement has been detected in the zone for a set period, meaning the area is now empty" .
+<http://localhost:8080/motionsensor/event/motionCleared> td:hasNotificationSchema <http://localhost:8080/motionsensor/event/motionCleared/data> .
+<http://localhost:8080/motionsensor/event/motionCleared/data> a js:ObjectSchema .
+<http://localhost:8080/motionsensor/event/motionCleared/data/prop/zone> a js:StringSchema .
+<http://localhost:8080/motionsensor/event/motionCleared/data/prop/zone> js:propertyName "zone" .
+<http://localhost:8080/motionsensor/event/motionCleared/data/prop/zone> td:description "The room or zone that is now empty" .
+<http://localhost:8080/motionsensor/event/motionCleared/data> js:properties <http://localhost:8080/motionsensor/event/motionCleared/data/prop/zone> .
+
+<http://localhost:8080/doorlock> a td:Thing .
+<http://localhost:8080/doorlock> td:title "DoorLock" .
+<http://localhost:8080/doorlock> td:hasActionAffordance <http://localhost:8080/doorlock/action/lock> .
+<http://localhost:8080/doorlock/action/lock> td:name "lock" .
+<http://localhost:8080/doorlock/action/lock> td:title "Lock" .
+<http://localhost:8080/doorlock/action/lock> td:description "Locks the smart front door lock remotely" .
+<http://localhost:8080/doorlock> td:hasActionAffordance <http://localhost:8080/doorlock/action/unlock> .
+<http://localhost:8080/doorlock/action/unlock> td:name "unlock" .
+<http://localhost:8080/doorlock/action/unlock> td:title "Unlock" .
+<http://localhost:8080/doorlock/action/unlock> td:description "Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected" .
+<http://localhost:8080/doorlock> td:hasEventAffordance <http://localhost:8080/doorlock/event/doorOpened> .
+<http://localhost:8080/doorlock/event/doorOpened> td:name "doorOpened" .
+<http://localhost:8080/doorlock/event/doorOpened> td:title "Door Opened" .
+<http://localhost:8080/doorlock/event/doorOpened> td:description "Fires when the front door is opened, reporting whether it was opened by key, app, or voice command" .
+<http://localhost:8080/doorlock/event/doorOpened> td:hasNotificationSchema <http://localhost:8080/doorlock/event/doorOpened/data> .
+<http://localhost:8080/doorlock/event/doorOpened/data> a js:ObjectSchema .
+<http://localhost:8080/doorlock/event/doorOpened/data/prop/method> a js:StringSchema .
+<http://localhost:8080/doorlock/event/doorOpened/data/prop/method> js:propertyName "method" .
+<http://localhost:8080/doorlock/event/doorOpened/data/prop/method> td:description "How the door was opened, for example key, app, or voice" .
+<http://localhost:8080/doorlock/event/doorOpened/data> js:properties <http://localhost:8080/doorlock/event/doorOpened/data/prop/method> .
+<http://localhost:8080/doorlock> td:hasEventAffordance <http://localhost:8080/doorlock/event/unauthorizedAccess> .
+<http://localhost:8080/doorlock/event/unauthorizedAccess> td:name "unauthorizedAccess" .
+<http://localhost:8080/doorlock/event/unauthorizedAccess> td:title "Unauthorized Access Attempt" .
+<http://localhost:8080/doorlock/event/unauthorizedAccess> td:description "Fires when repeated failed attempts to unlock the front door are detected, indicating a possible break-in attempt" .
+<http://localhost:8080/doorlock/event/unauthorizedAccess> td:hasNotificationSchema <http://localhost:8080/doorlock/event/unauthorizedAccess/data> .
+<http://localhost:8080/doorlock/event/unauthorizedAccess/data> a js:ObjectSchema .
+<http://localhost:8080/doorlock/event/unauthorizedAccess/data/prop/attempts> a js:NumberSchema .
+<http://localhost:8080/doorlock/event/unauthorizedAccess/data/prop/attempts> js:propertyName "attempts" .
+<http://localhost:8080/doorlock/event/unauthorizedAccess/data/prop/attempts> td:description "The number of consecutive failed unlock attempts" .
+<http://localhost:8080/doorlock/event/unauthorizedAccess/data> js:properties <http://localhost:8080/doorlock/event/unauthorizedAccess/data/prop/attempts> .
+
+<http://localhost:8080/washingmachine> a td:Thing .
+<http://localhost:8080/washingmachine> td:title "WashingMachine" .
+<http://localhost:8080/washingmachine> td:hasActionAffordance <http://localhost:8080/washingmachine/action/startCycle> .
+<http://localhost:8080/washingmachine/action/startCycle> td:name "startCycle" .
+<http://localhost:8080/washingmachine/action/startCycle> td:title "Start Cycle" .
+<http://localhost:8080/washingmachine/action/startCycle> td:description "Starts a washing cycle with a chosen programme and water temperature" .
+<http://localhost:8080/washingmachine/action/startCycle> td:hasInputSchema <http://localhost:8080/washingmachine/action/startCycle/input> .
+<http://localhost:8080/washingmachine/action/startCycle/input> a js:ObjectSchema .
+<http://localhost:8080/washingmachine/action/startCycle/input/prop/programme> a js:StringSchema .
+<http://localhost:8080/washingmachine/action/startCycle/input/prop/programme> js:propertyName "programme" .
+<http://localhost:8080/washingmachine/action/startCycle/input/prop/programme> td:description "The wash programme to run, for example cotton, delicate, or quick wash" .
+<http://localhost:8080/washingmachine/action/startCycle/input/prop/temperature> a js:NumberSchema .
+<http://localhost:8080/washingmachine/action/startCycle/input/prop/temperature> js:propertyName "temperature" .
+<http://localhost:8080/washingmachine/action/startCycle/input/prop/temperature> td:description "The wash water temperature in degrees Celsius" .
+<http://localhost:8080/washingmachine/action/startCycle/input> js:properties <http://localhost:8080/washingmachine/action/startCycle/input/prop/programme>, <http://localhost:8080/washingmachine/action/startCycle/input/prop/temperature> .
+<http://localhost:8080/washingmachine> td:hasEventAffordance <http://localhost:8080/washingmachine/event/cycleComplete> .
+<http://localhost:8080/washingmachine/event/cycleComplete> td:name "cycleComplete" .
+<http://localhost:8080/washingmachine/event/cycleComplete> td:title "Cycle Complete" .
+<http://localhost:8080/washingmachine/event/cycleComplete> td:description "Fires when the washing machine finishes its cycle and the laundry is ready to be collected" .
+<http://localhost:8080/washingmachine/event/cycleComplete> td:hasNotificationSchema <http://localhost:8080/washingmachine/event/cycleComplete/data> .
+<http://localhost:8080/washingmachine/event/cycleComplete/data> a js:ObjectSchema .
+<http://localhost:8080/washingmachine/event/cycleComplete/data/prop/programme> a js:StringSchema .
+<http://localhost:8080/washingmachine/event/cycleComplete/data/prop/programme> js:propertyName "programme" .
+<http://localhost:8080/washingmachine/event/cycleComplete/data/prop/programme> td:description "The name of the programme that was completed" .
+<http://localhost:8080/washingmachine/event/cycleComplete/data/prop/duration> a js:NumberSchema .
+<http://localhost:8080/washingmachine/event/cycleComplete/data/prop/duration> js:propertyName "duration" .
+<http://localhost:8080/washingmachine/event/cycleComplete/data/prop/duration> td:description "How long the cycle took in minutes" .
+<http://localhost:8080/washingmachine/event/cycleComplete/data> js:properties <http://localhost:8080/washingmachine/event/cycleComplete/data/prop/programme>, <http://localhost:8080/washingmachine/event/cycleComplete/data/prop/duration> .
+<http://localhost:8080/washingmachine> td:hasEventAffordance <http://localhost:8080/washingmachine/event/waterLeak> .
+<http://localhost:8080/washingmachine/event/waterLeak> td:name "waterLeak" .
+<http://localhost:8080/washingmachine/event/waterLeak> td:title "Water Leak Detected" .
+<http://localhost:8080/washingmachine/event/waterLeak> td:description "Fires when the washing machine detects water leaking underneath it, indicating a possible fault" .
+
+<http://localhost:8080/thermostat> a td:Thing .
+<http://localhost:8080/thermostat> td:title "Thermostat" .
+<http://localhost:8080/thermostat> td:hasActionAffordance <http://localhost:8080/thermostat/action/setTargetTemperature> .
+<http://localhost:8080/thermostat/action/setTargetTemperature> td:name "setTargetTemperature" .
+<http://localhost:8080/thermostat/action/setTargetTemperature> td:title "Set Target Temperature" .
+<http://localhost:8080/thermostat/action/setTargetTemperature> td:description "Sets the desired temperature for the home heating system to reach and maintain" .
+<http://localhost:8080/thermostat/action/setTargetTemperature> td:hasInputSchema <http://localhost:8080/thermostat/action/setTargetTemperature/input> .
+<http://localhost:8080/thermostat/action/setTargetTemperature/input> a js:NumberSchema .
+<http://localhost:8080/thermostat/action/setTargetTemperature/input> td:description "The target temperature in degrees Celsius" .
+<http://localhost:8080/thermostat> td:hasActionAffordance <http://localhost:8080/thermostat/action/setMode> .
+<http://localhost:8080/thermostat/action/setMode> td:name "setMode" .
+<http://localhost:8080/thermostat/action/setMode> td:title "Set Mode" .
+<http://localhost:8080/thermostat/action/setMode> td:description "Sets the thermostat operating mode for the central heating system" .
+<http://localhost:8080/thermostat/action/setMode> td:hasInputSchema <http://localhost:8080/thermostat/action/setMode/input> .
+<http://localhost:8080/thermostat/action/setMode/input> a js:StringSchema .
+<http://localhost:8080/thermostat/action/setMode/input> td:description "The mode to set: heat, cool, auto, or off" .
+<http://localhost:8080/thermostat> td:hasEventAffordance <http://localhost:8080/thermostat/event/temperatureAlert> .
+<http://localhost:8080/thermostat/event/temperatureAlert> td:name "temperatureAlert" .
+<http://localhost:8080/thermostat/event/temperatureAlert> td:title "Temperature Alert" .
+<http://localhost:8080/thermostat/event/temperatureAlert> td:description "Fires when the home temperature rises above or drops below the acceptable comfort range, reporting the current reading and the threshold that was crossed" .
+<http://localhost:8080/thermostat/event/temperatureAlert> td:hasNotificationSchema <http://localhost:8080/thermostat/event/temperatureAlert/data> .
+<http://localhost:8080/thermostat/event/temperatureAlert/data> a js:ObjectSchema .
+<http://localhost:8080/thermostat/event/temperatureAlert/data/prop/currentTemperature> a js:NumberSchema .
+<http://localhost:8080/thermostat/event/temperatureAlert/data/prop/currentTemperature> js:propertyName "currentTemperature" .
+<http://localhost:8080/thermostat/event/temperatureAlert/data/prop/currentTemperature> td:description "The current temperature inside the home in degrees Celsius" .
+<http://localhost:8080/thermostat/event/temperatureAlert/data/prop/threshold> a js:NumberSchema .
+<http://localhost:8080/thermostat/event/temperatureAlert/data/prop/threshold> js:propertyName "threshold" .
+<http://localhost:8080/thermostat/event/temperatureAlert/data/prop/threshold> td:description "The temperature threshold that was exceeded" .
+<http://localhost:8080/thermostat/event/temperatureAlert/data> js:properties <http://localhost:8080/thermostat/event/temperatureAlert/data/prop/currentTemperature>, <http://localhost:8080/thermostat/event/temperatureAlert/data/prop/threshold> .
+
+<http://localhost:8080/airconditioner> a td:Thing .
+<http://localhost:8080/airconditioner> td:title "AirConditioner" .
+<http://localhost:8080/airconditioner> td:hasActionAffordance <http://localhost:8080/airconditioner/action/turnOn> .
+<http://localhost:8080/airconditioner/action/turnOn> td:name "turnOn" .
+<http://localhost:8080/airconditioner/action/turnOn> td:title "Turn On" .
+<http://localhost:8080/airconditioner/action/turnOn> td:description "Turns on the air conditioning unit" .
+<http://localhost:8080/airconditioner> td:hasActionAffordance <http://localhost:8080/airconditioner/action/turnOff> .
+<http://localhost:8080/airconditioner/action/turnOff> td:name "turnOff" .
+<http://localhost:8080/airconditioner/action/turnOff> td:title "Turn Off" .
+<http://localhost:8080/airconditioner/action/turnOff> td:description "Turns off the air conditioning unit, for example when a window is opened or when the room is empty" .
+<http://localhost:8080/airconditioner> td:hasActionAffordance <http://localhost:8080/airconditioner/action/setTemperature> .
+<http://localhost:8080/airconditioner/action/setTemperature> td:name "setTemperature" .
+<http://localhost:8080/airconditioner/action/setTemperature> td:title "Set Temperature" .
+<http://localhost:8080/airconditioner/action/setTemperature> td:description "Sets the target cooling or heating temperature for the air conditioning unit" .
+<http://localhost:8080/airconditioner/action/setTemperature> td:hasInputSchema <http://localhost:8080/airconditioner/action/setTemperature/input> .
+<http://localhost:8080/airconditioner/action/setTemperature/input> a js:NumberSchema .
+<http://localhost:8080/airconditioner/action/setTemperature/input> td:description "The desired room temperature in degrees Celsius" .
+<http://localhost:8080/airconditioner> td:hasActionAffordance <http://localhost:8080/airconditioner/action/setMode> .
+<http://localhost:8080/airconditioner/action/setMode> td:name "setMode" .
+<http://localhost:8080/airconditioner/action/setMode> td:title "Set Mode" .
+<http://localhost:8080/airconditioner/action/setMode> td:description "Sets the air conditioning operating mode" .
+<http://localhost:8080/airconditioner/action/setMode> td:hasInputSchema <http://localhost:8080/airconditioner/action/setMode/input> .
+<http://localhost:8080/airconditioner/action/setMode/input> a js:StringSchema .
+<http://localhost:8080/airconditioner/action/setMode/input> td:description "The mode to apply: cool, heat, fan, or dry" .
+
+<http://localhost:8080/speaker> a td:Thing .
+<http://localhost:8080/speaker> td:title "Speaker" .
+<http://localhost:8080/speaker> td:hasActionAffordance <http://localhost:8080/speaker/action/setVolume> .
+<http://localhost:8080/speaker/action/setVolume> td:name "setVolume" .
+<http://localhost:8080/speaker/action/setVolume> td:title "Set Volume" .
+<http://localhost:8080/speaker/action/setVolume> td:description "Sets the speaker output volume as a percentage from 0 which is muted to 100 which is maximum" .
+<http://localhost:8080/speaker/action/setVolume> td:hasInputSchema <http://localhost:8080/speaker/action/setVolume/input> .
+<http://localhost:8080/speaker/action/setVolume/input> a js:NumberSchema .
+<http://localhost:8080/speaker/action/setVolume/input> td:description "Volume level as a percentage between 0 and 100" .
+<http://localhost:8080/speaker> td:hasActionAffordance <http://localhost:8080/speaker/action/announce> .
+<http://localhost:8080/speaker/action/announce> td:name "announce" .
+<http://localhost:8080/speaker/action/announce> td:title "Announce" .
+<http://localhost:8080/speaker/action/announce> td:description "Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle" .
+<http://localhost:8080/speaker/action/announce> td:hasInputSchema <http://localhost:8080/speaker/action/announce/input> .
+<http://localhost:8080/speaker/action/announce/input> a js:StringSchema .
+<http://localhost:8080/speaker/action/announce/input> td:description "The message text to be spoken aloud" .
+<http://localhost:8080/speaker> td:hasActionAffordance <http://localhost:8080/speaker/action/play> .
+<http://localhost:8080/speaker/action/play> td:name "play" .
+<http://localhost:8080/speaker/action/play> td:title "Play" .
+<http://localhost:8080/speaker/action/play> td:description "Starts playing an audio source such as music, a radio station, or an alarm sound" .
+<http://localhost:8080/speaker/action/play> td:hasInputSchema <http://localhost:8080/speaker/action/play/input> .
+<http://localhost:8080/speaker/action/play/input> a js:StringSchema .
+<http://localhost:8080/speaker/action/play/input> td:description "The name or identifier of the audio content to play" .
+<http://localhost:8080/speaker> td:hasActionAffordance <http://localhost:8080/speaker/action/stop> .
+<http://localhost:8080/speaker/action/stop> td:name "stop" .
+<http://localhost:8080/speaker/action/stop> td:title "Stop" .
+<http://localhost:8080/speaker/action/stop> td:description "Stops any audio currently playing through the speaker" .
+<http://localhost:8080/speaker> td:hasEventAffordance <http://localhost:8080/speaker/event/playbackStarted> .
+<http://localhost:8080/speaker/event/playbackStarted> td:name "playbackStarted" .
+<http://localhost:8080/speaker/event/playbackStarted> td:title "Playback Started" .
+<http://localhost:8080/speaker/event/playbackStarted> td:description "Fires when the speaker begins playing audio content" .
+<http://localhost:8080/speaker/event/playbackStarted> td:hasNotificationSchema <http://localhost:8080/speaker/event/playbackStarted/data> .
+<http://localhost:8080/speaker/event/playbackStarted/data> a js:ObjectSchema .
+<http://localhost:8080/speaker/event/playbackStarted/data/prop/content> a js:StringSchema .
+<http://localhost:8080/speaker/event/playbackStarted/data/prop/content> js:propertyName "content" .
+<http://localhost:8080/speaker/event/playbackStarted/data/prop/content> td:description "The name or type of audio content that started playing" .
+<http://localhost:8080/speaker/event/playbackStarted/data> js:properties <http://localhost:8080/speaker/event/playbackStarted/data/prop/content> .
+
+<http://localhost:8080/smarttv> a td:Thing .
+<http://localhost:8080/smarttv> td:title "SmartTV" .
+<http://localhost:8080/smarttv> td:hasActionAffordance <http://localhost:8080/smarttv/action/turnOn> .
+<http://localhost:8080/smarttv/action/turnOn> td:name "turnOn" .
+<http://localhost:8080/smarttv/action/turnOn> td:title "Turn On" .
+<http://localhost:8080/smarttv/action/turnOn> td:description "Turns on the smart television" .
+<http://localhost:8080/smarttv> td:hasActionAffordance <http://localhost:8080/smarttv/action/turnOff> .
+<http://localhost:8080/smarttv/action/turnOff> td:name "turnOff" .
+<http://localhost:8080/smarttv/action/turnOff> td:title "Turn Off" .
+<http://localhost:8080/smarttv/action/turnOff> td:description "Turns off the smart television" .
+<http://localhost:8080/smarttv> td:hasActionAffordance <http://localhost:8080/smarttv/action/setVolume> .
+<http://localhost:8080/smarttv/action/setVolume> td:name "setVolume" .
+<http://localhost:8080/smarttv/action/setVolume> td:title "Set Volume" .
+<http://localhost:8080/smarttv/action/setVolume> td:description "Adjusts the television audio volume, for example to reduce it when the doorbell rings or a visitor arrives" .
+<http://localhost:8080/smarttv/action/setVolume> td:hasInputSchema <http://localhost:8080/smarttv/action/setVolume/input> .
+<http://localhost:8080/smarttv/action/setVolume/input> a js:NumberSchema .
+<http://localhost:8080/smarttv/action/setVolume/input> td:description "Volume level as a percentage between 0 and 100" .
+<http://localhost:8080/smarttv> td:hasActionAffordance <http://localhost:8080/smarttv/action/setChannel> .
+<http://localhost:8080/smarttv/action/setChannel> td:name "setChannel" .
+<http://localhost:8080/smarttv/action/setChannel> td:title "Set Channel" .
+<http://localhost:8080/smarttv/action/setChannel> td:description "Changes the television to a specific channel number" .
+<http://localhost:8080/smarttv/action/setChannel> td:hasInputSchema <http://localhost:8080/smarttv/action/setChannel/input> .
+<http://localhost:8080/smarttv/action/setChannel/input> a js:NumberSchema .
+<http://localhost:8080/smarttv/action/setChannel/input> td:description "The channel number to switch to" .
+<http://localhost:8080/smarttv> td:hasEventAffordance <http://localhost:8080/smarttv/event/turnedOn> .
+<http://localhost:8080/smarttv/event/turnedOn> td:name "turnedOn" .
+<http://localhost:8080/smarttv/event/turnedOn> td:title "Turned On" .
+<http://localhost:8080/smarttv/event/turnedOn> td:description "Fires when the television is switched on" .
+
+<http://localhost:8080/securitycamera> a td:Thing .
+<http://localhost:8080/securitycamera> td:title "SecurityCamera" .
+<http://localhost:8080/securitycamera> td:hasActionAffordance <http://localhost:8080/securitycamera/action/startRecording> .
+<http://localhost:8080/securitycamera/action/startRecording> td:name "startRecording" .
+<http://localhost:8080/securitycamera/action/startRecording> td:title "Start Recording" .
+<http://localhost:8080/securitycamera/action/startRecording> td:description "Starts recording video footage from the security camera" .
+<http://localhost:8080/securitycamera> td:hasActionAffordance <http://localhost:8080/securitycamera/action/stopRecording> .
+<http://localhost:8080/securitycamera/action/stopRecording> td:name "stopRecording" .
+<http://localhost:8080/securitycamera/action/stopRecording> td:title "Stop Recording" .
+<http://localhost:8080/securitycamera/action/stopRecording> td:description "Stops the current video recording on the security camera" .
+<http://localhost:8080/securitycamera> td:hasEventAffordance <http://localhost:8080/securitycamera/event/intruderDetected> .
+<http://localhost:8080/securitycamera/event/intruderDetected> td:name "intruderDetected" .
+<http://localhost:8080/securitycamera/event/intruderDetected> td:title "Intruder Detected" .
+<http://localhost:8080/securitycamera/event/intruderDetected> td:description "Fires when the camera video analysis identifies an unknown person in a restricted area or at an unexpected time of night" .
+<http://localhost:8080/securitycamera/event/intruderDetected> td:hasNotificationSchema <http://localhost:8080/securitycamera/event/intruderDetected/data> .
+<http://localhost:8080/securitycamera/event/intruderDetected/data> a js:ObjectSchema .
+<http://localhost:8080/securitycamera/event/intruderDetected/data/prop/location> a js:StringSchema .
+<http://localhost:8080/securitycamera/event/intruderDetected/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/securitycamera/event/intruderDetected/data/prop/location> td:description "The camera position or area where the intruder was detected" .
+<http://localhost:8080/securitycamera/event/intruderDetected/data/prop/timestamp> a js:StringSchema .
+<http://localhost:8080/securitycamera/event/intruderDetected/data/prop/timestamp> js:propertyName "timestamp" .
+<http://localhost:8080/securitycamera/event/intruderDetected/data/prop/timestamp> td:description "The date and time when the intruder was detected" .
+<http://localhost:8080/securitycamera/event/intruderDetected/data> js:properties <http://localhost:8080/securitycamera/event/intruderDetected/data/prop/location>, <http://localhost:8080/securitycamera/event/intruderDetected/data/prop/timestamp> .
+
+<http://localhost:8080/smokedetector> a td:Thing .
+<http://localhost:8080/smokedetector> td:title "SmokeDetector" .
+<http://localhost:8080/smokedetector> td:hasActionAffordance <http://localhost:8080/smokedetector/action/silenceAlarm> .
+<http://localhost:8080/smokedetector/action/silenceAlarm> td:name "silenceAlarm" .
+<http://localhost:8080/smokedetector/action/silenceAlarm> td:title "Silence Alarm" .
+<http://localhost:8080/smokedetector/action/silenceAlarm> td:description "Silences the smoke detector alarm sound after it has been acknowledged by the homeowner" .
+<http://localhost:8080/smokedetector> td:hasEventAffordance <http://localhost:8080/smokedetector/event/smokeDetected> .
+<http://localhost:8080/smokedetector/event/smokeDetected> td:name "smokeDetected" .
+<http://localhost:8080/smokedetector/event/smokeDetected> td:title "Smoke Detected" .
+<http://localhost:8080/smokedetector/event/smokeDetected> td:description "Fires when smoke or dangerous gases are detected in the home, indicating a possible fire or carbon monoxide leak" .
+<http://localhost:8080/smokedetector/event/smokeDetected> td:hasNotificationSchema <http://localhost:8080/smokedetector/event/smokeDetected/data> .
+<http://localhost:8080/smokedetector/event/smokeDetected/data> a js:ObjectSchema .
+<http://localhost:8080/smokedetector/event/smokeDetected/data/prop/location> a js:StringSchema .
+<http://localhost:8080/smokedetector/event/smokeDetected/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/smokedetector/event/smokeDetected/data/prop/location> td:description "The room or area of the home where smoke was detected" .
+<http://localhost:8080/smokedetector/event/smokeDetected/data/prop/level> a js:StringSchema .
+<http://localhost:8080/smokedetector/event/smokeDetected/data/prop/level> js:propertyName "level" .
+<http://localhost:8080/smokedetector/event/smokeDetected/data/prop/level> td:description "The severity of the smoke reading: low, medium, or high" .
+<http://localhost:8080/smokedetector/event/smokeDetected/data> js:properties <http://localhost:8080/smokedetector/event/smokeDetected/data/prop/location>, <http://localhost:8080/smokedetector/event/smokeDetected/data/prop/level> .
+
+<http://localhost:8080/windowsensor> a td:Thing .
+<http://localhost:8080/windowsensor> td:title "WindowSensor" .
+<http://localhost:8080/windowsensor> td:hasEventAffordance <http://localhost:8080/windowsensor/event/windowOpened> .
+<http://localhost:8080/windowsensor/event/windowOpened> td:name "windowOpened" .
+<http://localhost:8080/windowsensor/event/windowOpened> td:title "Window Opened" .
+<http://localhost:8080/windowsensor/event/windowOpened> td:description "Fires when a window is opened, reporting which room and which window it is" .
+<http://localhost:8080/windowsensor/event/windowOpened> td:hasNotificationSchema <http://localhost:8080/windowsensor/event/windowOpened/data> .
+<http://localhost:8080/windowsensor/event/windowOpened/data> a js:ObjectSchema .
+<http://localhost:8080/windowsensor/event/windowOpened/data/prop/room> a js:StringSchema .
+<http://localhost:8080/windowsensor/event/windowOpened/data/prop/room> js:propertyName "room" .
+<http://localhost:8080/windowsensor/event/windowOpened/data/prop/room> td:description "The room where the window was opened" .
+<http://localhost:8080/windowsensor/event/windowOpened/data/prop/window> a js:StringSchema .
+<http://localhost:8080/windowsensor/event/windowOpened/data/prop/window> js:propertyName "window" .
+<http://localhost:8080/windowsensor/event/windowOpened/data/prop/window> td:description "An identifier for the specific window that was opened" .
+<http://localhost:8080/windowsensor/event/windowOpened/data> js:properties <http://localhost:8080/windowsensor/event/windowOpened/data/prop/room>, <http://localhost:8080/windowsensor/event/windowOpened/data/prop/window> .
+<http://localhost:8080/windowsensor> td:hasEventAffordance <http://localhost:8080/windowsensor/event/windowClosed> .
+<http://localhost:8080/windowsensor/event/windowClosed> td:name "windowClosed" .
+<http://localhost:8080/windowsensor/event/windowClosed> td:title "Window Closed" .
+<http://localhost:8080/windowsensor/event/windowClosed> td:description "Fires when a window is closed, reporting which room and which window it is" .
+<http://localhost:8080/windowsensor/event/windowClosed> td:hasNotificationSchema <http://localhost:8080/windowsensor/event/windowClosed/data> .
+<http://localhost:8080/windowsensor/event/windowClosed/data> a js:ObjectSchema .
+<http://localhost:8080/windowsensor/event/windowClosed/data/prop/room> a js:StringSchema .
+<http://localhost:8080/windowsensor/event/windowClosed/data/prop/room> js:propertyName "room" .
+<http://localhost:8080/windowsensor/event/windowClosed/data/prop/room> td:description "The room where the window was closed" .
+<http://localhost:8080/windowsensor/event/windowClosed/data/prop/window> a js:StringSchema .
+<http://localhost:8080/windowsensor/event/windowClosed/data/prop/window> js:propertyName "window" .
+<http://localhost:8080/windowsensor/event/windowClosed/data/prop/window> td:description "An identifier for the specific window that was closed" .
+<http://localhost:8080/windowsensor/event/windowClosed/data> js:properties <http://localhost:8080/windowsensor/event/windowClosed/data/prop/room>, <http://localhost:8080/windowsensor/event/windowClosed/data/prop/window> .
+
+<http://localhost:8080/smartplug> a td:Thing .
+<http://localhost:8080/smartplug> td:title "SmartPlug" .
+<http://localhost:8080/smartplug> td:hasActionAffordance <http://localhost:8080/smartplug/action/turnOn> .
+<http://localhost:8080/smartplug/action/turnOn> td:name "turnOn" .
+<http://localhost:8080/smartplug/action/turnOn> td:title "Turn On" .
+<http://localhost:8080/smartplug/action/turnOn> td:description "Turns on the power supply to the device connected to the smart plug" .
+<http://localhost:8080/smartplug> td:hasActionAffordance <http://localhost:8080/smartplug/action/turnOff> .
+<http://localhost:8080/smartplug/action/turnOff> td:name "turnOff" .
+<http://localhost:8080/smartplug/action/turnOff> td:title "Turn Off" .
+<http://localhost:8080/smartplug/action/turnOff> td:description "Cuts power to the device connected to the smart plug, for example to switch off appliances automatically when leaving the home" .
+<http://localhost:8080/smartplug> td:hasEventAffordance <http://localhost:8080/smartplug/event/overloadDetected> .
+<http://localhost:8080/smartplug/event/overloadDetected> td:name "overloadDetected" .
+<http://localhost:8080/smartplug/event/overloadDetected> td:title "Power Overload Detected" .
+<http://localhost:8080/smartplug/event/overloadDetected> td:description "Fires when the connected device draws more electrical power than the safe limit, indicating a possible fault or unsafe appliance" .
+<http://localhost:8080/smartplug/event/overloadDetected> td:hasNotificationSchema <http://localhost:8080/smartplug/event/overloadDetected/data> .
+<http://localhost:8080/smartplug/event/overloadDetected/data> a js:ObjectSchema .
+<http://localhost:8080/smartplug/event/overloadDetected/data/prop/currentPower> a js:NumberSchema .
+<http://localhost:8080/smartplug/event/overloadDetected/data/prop/currentPower> js:propertyName "currentPower" .
+<http://localhost:8080/smartplug/event/overloadDetected/data/prop/currentPower> td:description "The current power draw of the connected device in watts" .
+<http://localhost:8080/smartplug/event/overloadDetected/data/prop/threshold> a js:NumberSchema .
+<http://localhost:8080/smartplug/event/overloadDetected/data/prop/threshold> js:propertyName "threshold" .
+<http://localhost:8080/smartplug/event/overloadDetected/data/prop/threshold> td:description "The maximum safe power draw threshold in watts" .
+<http://localhost:8080/smartplug/event/overloadDetected/data> js:properties <http://localhost:8080/smartplug/event/overloadDetected/data/prop/currentPower>, <http://localhost:8080/smartplug/event/overloadDetected/data/prop/threshold> .
+
+<http://localhost:8080/garagedoor> a td:Thing .
+<http://localhost:8080/garagedoor> td:title "GarageDoor" .
+<http://localhost:8080/garagedoor> td:hasActionAffordance <http://localhost:8080/garagedoor/action/open> .
+<http://localhost:8080/garagedoor/action/open> td:name "open" .
+<http://localhost:8080/garagedoor/action/open> td:title "Open" .
+<http://localhost:8080/garagedoor/action/open> td:description "Opens the garage door remotely, for example when the homeowner arrives home" .
+<http://localhost:8080/garagedoor> td:hasActionAffordance <http://localhost:8080/garagedoor/action/close> .
+<http://localhost:8080/garagedoor/action/close> td:name "close" .
+<http://localhost:8080/garagedoor/action/close> td:title "Close" .
+<http://localhost:8080/garagedoor/action/close> td:description "Closes the garage door remotely" .
+<http://localhost:8080/garagedoor> td:hasEventAffordance <http://localhost:8080/garagedoor/event/doorOpened> .
+<http://localhost:8080/garagedoor/event/doorOpened> td:name "doorOpened" .
+<http://localhost:8080/garagedoor/event/doorOpened> td:title "Garage Door Opened" .
+<http://localhost:8080/garagedoor/event/doorOpened> td:description "Fires when the garage door is opened, reporting how it was opened" .
+<http://localhost:8080/garagedoor/event/doorOpened> td:hasNotificationSchema <http://localhost:8080/garagedoor/event/doorOpened/data> .
+<http://localhost:8080/garagedoor/event/doorOpened/data> a js:ObjectSchema .
+<http://localhost:8080/garagedoor/event/doorOpened/data/prop/openedBy> a js:StringSchema .
+<http://localhost:8080/garagedoor/event/doorOpened/data/prop/openedBy> js:propertyName "openedBy" .
+<http://localhost:8080/garagedoor/event/doorOpened/data/prop/openedBy> td:description "How the garage door was opened, for example app, remote control, or sensor" .
+<http://localhost:8080/garagedoor/event/doorOpened/data> js:properties <http://localhost:8080/garagedoor/event/doorOpened/data/prop/openedBy> .
+<http://localhost:8080/garagedoor> td:hasEventAffordance <http://localhost:8080/garagedoor/event/doorLeftOpen> .
+<http://localhost:8080/garagedoor/event/doorLeftOpen> td:name "doorLeftOpen" .
+<http://localhost:8080/garagedoor/event/doorLeftOpen> td:title "Garage Door Left Open" .
+<http://localhost:8080/garagedoor/event/doorLeftOpen> td:description "Fires when the garage door has been left open for longer than expected, as a security and safety reminder to the homeowner" .
+<http://localhost:8080/garagedoor/event/doorLeftOpen> td:hasNotificationSchema <http://localhost:8080/garagedoor/event/doorLeftOpen/data> .
+<http://localhost:8080/garagedoor/event/doorLeftOpen/data> a js:ObjectSchema .
+<http://localhost:8080/garagedoor/event/doorLeftOpen/data/prop/duration> a js:NumberSchema .
+<http://localhost:8080/garagedoor/event/doorLeftOpen/data/prop/duration> js:propertyName "duration" .
+<http://localhost:8080/garagedoor/event/doorLeftOpen/data/prop/duration> td:description "How long the garage door has been open in minutes" .
+<http://localhost:8080/garagedoor/event/doorLeftOpen/data> js:properties <http://localhost:8080/garagedoor/event/doorLeftOpen/data/prop/duration> .
+
+<http://localhost:8080/homealarm> a td:Thing .
+<http://localhost:8080/homealarm> td:title "HomeAlarm" .
+<http://localhost:8080/homealarm> td:hasActionAffordance <http://localhost:8080/homealarm/action/arm> .
+<http://localhost:8080/homealarm/action/arm> td:name "arm" .
+<http://localhost:8080/homealarm/action/arm> td:title "Arm" .
+<http://localhost:8080/homealarm/action/arm> td:description "Arms the home intruder alarm system in the specified mode: away mode for when the home is empty, home mode for when occupants are inside, or night mode for sleeping hours" .
+<http://localhost:8080/homealarm/action/arm> td:hasInputSchema <http://localhost:8080/homealarm/action/arm/input> .
+<http://localhost:8080/homealarm/action/arm/input> a js:StringSchema .
+<http://localhost:8080/homealarm/action/arm/input> td:description "The alarm mode: away, home, or night" .
+<http://localhost:8080/homealarm> td:hasActionAffordance <http://localhost:8080/homealarm/action/disarm> .
+<http://localhost:8080/homealarm/action/disarm> td:name "disarm" .
+<http://localhost:8080/homealarm/action/disarm> td:title "Disarm" .
+<http://localhost:8080/homealarm/action/disarm> td:description "Disarms the home alarm system, for example when the homeowner arrives back" .
+<http://localhost:8080/homealarm> td:hasActionAffordance <http://localhost:8080/homealarm/action/triggerAlert> .
+<http://localhost:8080/homealarm/action/triggerAlert> td:name "triggerAlert" .
+<http://localhost:8080/homealarm/action/triggerAlert> td:title "Trigger Alert" .
+<http://localhost:8080/homealarm/action/triggerAlert> td:description "Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device" .
+<http://localhost:8080/homealarm/action/triggerAlert> td:hasInputSchema <http://localhost:8080/homealarm/action/triggerAlert/input> .
+<http://localhost:8080/homealarm/action/triggerAlert/input> a js:StringSchema .
+<http://localhost:8080/homealarm/action/triggerAlert/input> td:description "The type of alert to trigger, for example intruder, fire, or medical" .
+<http://localhost:8080/homealarm> td:hasEventAffordance <http://localhost:8080/homealarm/event/alarmTriggered> .
+<http://localhost:8080/homealarm/event/alarmTriggered> td:name "alarmTriggered" .
+<http://localhost:8080/homealarm/event/alarmTriggered> td:title "Alarm Triggered" .
+<http://localhost:8080/homealarm/event/alarmTriggered> td:description "Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached" .
+<http://localhost:8080/homealarm/event/alarmTriggered> td:hasNotificationSchema <http://localhost:8080/homealarm/event/alarmTriggered/data> .
+<http://localhost:8080/homealarm/event/alarmTriggered/data> a js:ObjectSchema .
+<http://localhost:8080/homealarm/event/alarmTriggered/data/prop/zone> a js:StringSchema .
+<http://localhost:8080/homealarm/event/alarmTriggered/data/prop/zone> js:propertyName "zone" .
+<http://localhost:8080/homealarm/event/alarmTriggered/data/prop/zone> td:description "The security zone where the alarm was triggered, for example front door or garden" .
+<http://localhost:8080/homealarm/event/alarmTriggered/data/prop/type> a js:StringSchema .
+<http://localhost:8080/homealarm/event/alarmTriggered/data/prop/type> js:propertyName "type" .
+<http://localhost:8080/homealarm/event/alarmTriggered/data/prop/type> td:description "The type of breach that triggered the alarm, for example intruder or tamper" .
+<http://localhost:8080/homealarm/event/alarmTriggered/data> js:properties <http://localhost:8080/homealarm/event/alarmTriggered/data/prop/zone>, <http://localhost:8080/homealarm/event/alarmTriggered/data/prop/type> .

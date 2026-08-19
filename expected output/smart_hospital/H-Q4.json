@@ -1,0 +1,118 @@
+[
+  {
+    "id": "5400000000000001",
+    "type": "tab",
+    "label": "H-Q4 - Waiting Room or ER Overcrowded to Alert ER Team",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "5400000000000002",
+    "type": "system-event-node",
+    "z": "5400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "capacityExceeded",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/waitingroom\", \"output\": {\"type\": \"object\", \"properties\": {\"currentCount\": {\"type\": \"number\", \"description\": \"The current number of patients in the waiting room\"}, \"capacity\": {\"type\": \"number\", \"description\": \"The maximum safe capacity of the waiting room\"}}}, \"description\": \"Fires when the number of patients in the waiting room exceeds the maximum safe capacity, indicating the area is overcrowded\", \"title\": \"Waiting Room Capacity Exceeded\", \"event\": \"capacityExceeded\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5400000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "5400000000000003",
+    "type": "function",
+    "z": "5400000000000001",
+    "name": "Build alertERTeam params (WaitingRoom)",
+    "func": "msg.payload = {\n  type: \"overcrowding\",\n  urgency: \"high\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5400000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "5400000000000004",
+    "type": "system-action-node",
+    "z": "5400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertERTeam",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"type\": \"string\", \"urgency\": \"string\"}, \"description\": \"Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding\", \"title\": \"Alert ER Team\", \"action\": \"alertERTeam\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5400000000000005",
+    "type": "system-event-node",
+    "z": "5400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "overcrowded",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"output\": {\"type\": \"object\", \"properties\": {\"currentCount\": {\"type\": \"number\", \"description\": \"The current number of patients in the emergency room\"}, \"capacity\": {\"type\": \"number\", \"description\": \"The maximum safe capacity of the emergency room\"}}}, \"description\": \"Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients\", \"title\": \"Emergency Room Overcrowded\", \"event\": \"overcrowded\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5400000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "5400000000000006",
+    "type": "function",
+    "z": "5400000000000001",
+    "name": "Build alertERTeam params (EmergencyRoom)",
+    "func": "msg.payload = {\n  type: \"overcrowding\",\n  urgency: \"high\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5400000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "5400000000000007",
+    "type": "system-action-node",
+    "z": "5400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertERTeam",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"type\": \"string\", \"urgency\": \"string\"}, \"description\": \"Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding\", \"title\": \"Alert ER Team\", \"action\": \"alertERTeam\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

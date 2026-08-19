@@ -1,0 +1,9 @@
+H-Q1: When someone attempts unauthorized access at a restricted hospital door, lock the door down.
+
+H-Q2: When the bedside dispenser runs low on a medication, order more of that drug from the pharmacy.
+
+H-Q3: When a patient presses their emergency button, alert the nurse station with the patient ID and ward, and page the on-call doctor to that location.
+
+H-Q4: When the waiting room exceeds its capacity, or when the emergency room becomes overcrowded, alert the ER team about overcrowding.
+
+H-Q5: When an ICU monitor alarm is triggered, if the severity is life-threatening page the doctor and alert the nurse; otherwise just alert the nurse.

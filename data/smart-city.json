@@ -1,0 +1,786 @@
+[
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "CCTVSystem",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {},
+    "properties": {},
+    "events": {
+      "unusualActivityDetected": {
+        "title": "Unusual Activity Detected",
+        "description": "Fires when CCTV cameras monitoring a public area detect unusual or suspicious activity that requires review by law enforcement",
+        "subscription": {},
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The location of the activity"
+            },
+            "details": {
+              "type": "string",
+              "description": "A text description of the unusual activity observed by the camera"
+            }
+          }
+        },
+        "cancellation": {},
+        "forms": [],
+        "name": "unusualActivityDetected"
+      }
+    },
+    "id": "http://localhost:8080/cctvsystem"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "CityPlanner",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "alertPlanner": {
+        "type": "",
+        "title": "Alert Planner",
+        "description": "Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "The category of the planning issue, for example landfill, waste management, or infrastructure"
+            },
+            "details": {
+              "type": "string",
+              "description": "A detailed description of the issue requiring the city planner's attention"
+            }
+          }
+        },
+        "forms": [],
+        "name": "alertPlanner"
+      }
+    },
+    "properties": {},
+    "events": {},
+    "id": "http://localhost:8080/cityplanner"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "CrossingSignal",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "activateSignal": {
+        "type": "",
+        "title": "Activate Signal",
+        "description": "Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "forms": [],
+        "name": "activateSignal"
+      },
+      "deactivateSignal": {
+        "type": "",
+        "title": "Deactivate Signal",
+        "description": "Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "forms": [],
+        "name": "deactivateSignal"
+      }
+    },
+    "properties": {},
+    "events": {},
+    "id": "http://localhost:8080/crossingsignal"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "EmergencyServices",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "alertIncident": {
+        "type": "",
+        "title": "Alert Incident",
+        "description": "Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "The type of incident that this alert is for"
+            },
+            "location": {
+              "type": "string",
+              "description": "The location in the city where the incident occurred"
+            }
+          }
+        },
+        "forms": [],
+        "name": "alertIncident"
+      }
+    },
+    "properties": {},
+    "events": {
+      "emergencyVehicleDispatched": {
+        "title": "Emergency Vehicle Dispatched",
+        "description": "Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "subscription": {},
+        "data": {
+          "type": "array",
+          "description": "A list of coordinate points along the route the emergency vehicle will take",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "description": "Latitude of the route coordinate"
+              },
+              "lng": {
+                "type": "number",
+                "description": "Longitude of the route coordinate"
+              }
+            }
+          }
+        },
+        "cancellation": {},
+        "forms": [],
+        "name": "emergencyVehicleDispatched"
+      }
+    },
+    "id": "http://localhost:8080/emergencyservices"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "EnergyDepartment",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "notifyOutage": {
+        "type": "",
+        "title": "Notify Outage",
+        "description": "Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "input": {
+          "type": "string",
+          "description": "The specific address or area of the city where the power outage occurred"
+        },
+        "forms": [],
+        "name": "notifyOutage"
+      }
+    },
+    "properties": {},
+    "events": {},
+    "id": "http://localhost:8080/energydepartment"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "EnergyMonitor",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {},
+    "properties": {},
+    "events": {
+      "powerOutageDetected": {
+        "title": "Power Outage Detected",
+        "description": "Notifies when a power outage has been detected, reporting the location and how long the outage has lasted",
+        "subscription": {},
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The location of the power outage"
+            },
+            "time": {
+              "type": "number",
+              "description": "The time in seconds since the outage was first detected"
+            }
+          }
+        },
+        "cancellation": {},
+        "forms": [],
+        "name": "powerOutageDetected"
+      },
+      "energyThresholdExceeded": {
+        "title": "Energy Threshold Exceeded",
+        "description": "Notifies when energy usage in a public building has exceeded the allowed threshold, reporting the current usage level",
+        "subscription": {},
+        "data": {
+          "type": "object",
+          "properties": {
+            "building": {
+              "type": "string",
+              "description": "The public building where energy usage exceeded the threshold"
+            },
+            "usageLevel": {
+              "type": "number",
+              "description": "The current energy usage level in kilowatts"
+            },
+            "threshold": {
+              "type": "number",
+              "description": "The maximum allowed energy usage level in kilowatts"
+            }
+          }
+        },
+        "cancellation": {},
+        "forms": [],
+        "name": "energyThresholdExceeded"
+      }
+    },
+    "id": "http://localhost:8080/energymonitor"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "FacilitiesManager",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "alertManager": {
+        "type": "",
+        "title": "Alert Manager",
+        "description": "Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "The category of the facilities issue, for example energy, maintenance, or safety"
+            },
+            "details": {
+              "type": "string",
+              "description": "A description of the specific issue the facilities manager needs to address"
+            }
+          }
+        },
+        "forms": [],
+        "name": "alertManager"
+      }
+    },
+    "properties": {},
+    "events": {},
+    "id": "http://localhost:8080/facilitiesmanager"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "PedestrianDetector",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {},
+    "properties": {},
+    "events": {
+      "motionDetected": {
+        "title": "Motion Detected",
+        "description": "Fires when a sensor at a pedestrian crossing detects people moving in the crossing area, used to trigger traffic light extensions or crossing signal activations",
+        "subscription": {},
+        "data": {
+          "type": "object",
+          "properties": {
+            "crossingId": {
+              "type": "string",
+              "description": "The identifier of the pedestrian crossing where motion was detected"
+            }
+          }
+        },
+        "cancellation": {},
+        "forms": [],
+        "name": "motionDetected"
+      }
+    },
+    "id": "http://localhost:8080/pedestriandetector"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "PublicSafetySystem",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {},
+    "properties": {},
+    "events": {
+      "safetyAlert": {
+        "title": "Safety Alert",
+        "description": "Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "subscription": {},
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The location in the city where the safety incident occurred"
+            },
+            "type": {
+              "type": "string",
+              "description": "The category of the safety incident, for example assault, accident, or disturbance"
+            }
+          }
+        },
+        "cancellation": {},
+        "forms": [],
+        "name": "safetyAlert"
+      }
+    },
+    "id": "http://localhost:8080/publicsafetysystem"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "ResidentDevice",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "alertResident": {
+        "type": "",
+        "title": "Alert Resident",
+        "description": "Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "The category of alert being sent to residents, for example power outage, safety, or environment"
+            },
+            "details": {
+              "type": "string",
+              "description": "The full message content to send to residents explaining the situation"
+            }
+          }
+        },
+        "forms": [],
+        "name": "alertResident"
+      }
+    },
+    "properties": {},
+    "events": {},
+    "id": "http://localhost:8080/residentdevice"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "TrafficController",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "optimiseLightTimings": {
+        "type": "",
+        "title": "Optimise Light Timings",
+        "description": "Automatically recalculates and applies optimal traffic light timings across the affected area to alleviate congestion",
+        "forms": [],
+        "name": "optimiseLightTimings"
+      }
+    },
+    "properties": {},
+    "events": {},
+    "id": "http://localhost:8080/trafficcontroller"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "TrafficLight",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "setLightColour": {
+        "type": "",
+        "title": "Set Light Colour",
+        "description": "Sets the light colour to one of \"red\", \"amber\", \"green\"",
+        "input": {
+          "type": "string",
+          "description": "The colour for the light to be set to. Must be either \"red\", \"amber\" or \"green\"."
+        },
+        "forms": [],
+        "name": "setLightColour"
+      },
+      "increaseCurrentLightTime": {
+        "type": "",
+        "title": "Increase Current Light Time",
+        "description": "Increases the time allocated for the currently displayed light",
+        "input": {
+          "type": "number",
+          "description": "The number of seconds for the time to be increased by"
+        },
+        "forms": [],
+        "name": "increaseCurrentLightTime"
+      },
+      "alterLightTimings": {
+        "type": "",
+        "title": "Alter Light Timings",
+        "description": "Manually sets specific durations in seconds for each light phase by providing an array of red, amber and green timing values",
+        "input": {
+          "type": "array",
+          "description": "An array of 3 timings in seconds, corresponding to red, amber, and green light timings",
+          "items": {
+            "type": "number"
+          }
+        },
+        "forms": [],
+        "name": "alterLightTimings"
+      }
+    },
+    "properties": {
+      "currentLight": {
+        "readOnly": true,
+        "type": "string",
+        "title": "Current Light",
+        "description": "The current active light name \"red\",\"amber\",\"green\"",
+        "forms": []
+      }
+    },
+    "events": {
+      "redLight": {
+        "title": "Red Light",
+        "description": "Fires when the traffic light changes to red, used to trigger pedestrian crossing activation or other red-light dependent automations",
+        "subscription": {},
+        "data": {},
+        "cancellation": {},
+        "forms": [],
+        "name": "redLight"
+      },
+      "amberLight": {
+        "title": "Amber Light",
+        "description": "Fires when the traffic light changes to amber, signalling that the light is about to change to red or green",
+        "subscription": {},
+        "data": {},
+        "cancellation": {},
+        "forms": [],
+        "name": "amberLight"
+      },
+      "greenLight": {
+        "title": "Green Light",
+        "description": "Fires when the traffic light changes to green, used to trigger pedestrian crossing deactivation or vehicle flow automations",
+        "subscription": {},
+        "data": {},
+        "cancellation": {},
+        "forms": [],
+        "name": "greenLight"
+      }
+    },
+    "id": "http://localhost:8080/trafficlight"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "TrashBin",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {},
+    "properties": {},
+    "events": {
+      "binFull": {
+        "title": "Bin Full",
+        "description": "Fires when a public waste bin is full and requires a collection vehicle to be dispatched, reporting the bin location and how long it has been full",
+        "subscription": {},
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "the location of this bin"
+            },
+            "time": {
+              "type": "integer",
+              "description": "The time in seconds since this bin was filled"
+            }
+          }
+        },
+        "cancellation": {},
+        "forms": [],
+        "name": "binFull"
+      }
+    },
+    "id": "http://localhost:8080/trashbin"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "Vehicle",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "notifyEmergency": {
+        "type": "",
+        "title": "Notify Emergency",
+        "description": "Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "input": {
+          "type": "array",
+          "description": "A list of coordinate points along the path the emergency vehicle will take",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "description": "Latitude of the route coordinate"
+              },
+              "lng": {
+                "type": "number",
+                "description": "Longitude of the route coordinate"
+              }
+            }
+          }
+        },
+        "forms": [],
+        "name": "notifyEmergency"
+      },
+      "notifyVehicle": {
+        "type": "",
+        "title": "Notify Vehicle",
+        "description": "Sends a traffic or route update to vehicle drivers and their navigation systems",
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "The type of this alert"
+            },
+            "details": {
+              "type": "string",
+              "description": "Any details to be relayed to this vehicle"
+            }
+          }
+        },
+        "forms": [],
+        "name": "notifyVehicle"
+      }
+    },
+    "properties": {},
+    "events": {
+      "trafficJamDetected": {
+        "type": "string",
+        "title": "Traffic Jam Detected",
+        "description": "Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic",
+        "forms": [],
+        "name": "trafficJamDetected",
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The location of the detected traffic jam"
+            }
+          }
+        }
+      }
+    },
+    "id": "http://localhost:8080/vehicle"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "title": "WasteDepartment",
+    "securityDefinitions": {
+      "no_sec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": "no_sec",
+    "actions": {
+      "arrangeWastePickup": {
+        "type": "",
+        "title": "Arrange Waste Pickup",
+        "description": "Notifies the waste management department to dispatch a collection vehicle to a full public bin for pickup",
+        "input": {
+          "type": "string",
+          "description": "The address or location identifier of the public waste bin that requires collection"
+        },
+        "forms": [],
+        "name": "arrangeWastePickup"
+      }
+    },
+    "properties": {},
+    "events": {},
+    "id": "http://localhost:8080/wastedepartment"
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/streetlight",
+    "title": "StreetLight",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "turnOn": {
+        "name": "turnOn",
+        "title": "Turn On",
+        "description": "Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "input": {
+          "type": "string",
+          "description": "The identifier of the street light to turn on"
+        }
+      },
+      "turnOff": {
+        "name": "turnOff",
+        "title": "Turn Off",
+        "description": "Turns off a specific street light, for example during daytime hours to save energy",
+        "input": {
+          "type": "string",
+          "description": "The identifier of the street light to turn off"
+        }
+      },
+      "setDimLevel": {
+        "name": "setDimLevel",
+        "title": "Set Dim Level",
+        "description": "Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours",
+        "input": {
+          "type": "object",
+          "properties": {
+            "lightId": {
+              "type": "string",
+              "description": "The identifier of the street light to adjust"
+            },
+            "level": {
+              "type": "number",
+              "description": "The brightness level as a percentage between 0 and 100"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "outageDetected": {
+        "name": "outageDetected",
+        "title": "Street Light Outage",
+        "description": "Fires when a street light fails or goes dark unexpectedly, reporting which light and where it is located so repairs can be arranged",
+        "data": {
+          "type": "object",
+          "properties": {
+            "lightId": {
+              "type": "string",
+              "description": "The identifier of the street light that has failed"
+            },
+            "location": {
+              "type": "string",
+              "description": "The street or area where the failed light is located"
+            }
+          }
+        }
+      }
+    }
+  }
+]

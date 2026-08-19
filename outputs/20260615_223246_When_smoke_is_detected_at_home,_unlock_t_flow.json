@@ -1,0 +1,180 @@
+[
+  {
+    "id": "cf0d3341bb24d2fd",
+    "type": "tab",
+    "label": "Smoke Detected Workflow",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "79718c0cd0da3319",
+    "type": "system-event-node",
+    "z": "cf0d3341bb24d2fd",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "smokeDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/smokedetector\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The room or area of the home where smoke was detected\"}, \"level\": {\"type\": \"string\", \"description\": \"The severity of the smoke reading: low, medium, or high\"}}}, \"description\": \"Fires when smoke or dangerous gases are detected in the home, indicating a possible fire or carbon monoxide leak\", \"title\": \"Smoke Detected\", \"event\": \"smokeDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "96aaceed677e5da3",
+        "40ded047bf7c6603",
+        "052d49b056907e69",
+        "5728ba0f1f251e42"
+      ]
+    ]
+  },
+  {
+    "id": "96aaceed677e5da3",
+    "type": "system-action-node",
+    "z": "cf0d3341bb24d2fd",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "unlock",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doorlock\", \"params\": {}, \"description\": \"Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected\", \"title\": \"Unlock\", \"action\": \"unlock\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 330,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "40ded047bf7c6603",
+    "type": "function",
+    "z": "cf0d3341bb24d2fd",
+    "name": "Extract location for turnOn",
+    "func": "msg.payload = msg.payload.location;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "4845f861e2ff395a"
+      ]
+    ]
+  },
+  {
+    "id": "4845f861e2ff395a",
+    "type": "system-action-node",
+    "z": "cf0d3341bb24d2fd",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "turnOn",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/streetlight\", \"params\": {}, \"description\": \"Turns on a specific street light, for example to restore lighting after a fault or during an emergency\", \"title\": \"Turn On\", \"action\": \"turnOn\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "052d49b056907e69",
+    "type": "function",
+    "z": "cf0d3341bb24d2fd",
+    "name": "Build alertResident params",
+    "func": "msg.payload = {\n  type: \"smoke warning\",\n  details: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 240,
+    "wires": [
+      [
+        "a97d772b479ab092"
+      ]
+    ]
+  },
+  {
+    "id": "a97d772b479ab092",
+    "type": "system-action-node",
+    "z": "cf0d3341bb24d2fd",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertResident",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/residentdevice\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard\", \"title\": \"Alert Resident\", \"action\": \"alertResident\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5728ba0f1f251e42",
+    "type": "switch",
+    "z": "cf0d3341bb24d2fd",
+    "name": "",
+    "property": "payload.level",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "high",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 330,
+    "y": 320,
+    "wires": [
+      [
+        "fde30ea0ab3fc59e"
+      ]
+    ]
+  },
+  {
+    "id": "fde30ea0ab3fc59e",
+    "type": "function",
+    "z": "cf0d3341bb24d2fd",
+    "name": "Build alertIncident params",
+    "func": "msg.payload = {\n  type: \"smoke detected\",\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 320,
+    "wires": [
+      [
+        "4252d9f478e81868"
+      ]
+    ]
+  },
+  {
+    "id": "4252d9f478e81868",
+    "type": "system-action-node",
+    "z": "cf0d3341bb24d2fd",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertIncident",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyservices\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response\", \"title\": \"Alert Incident\", \"action\": \"alertIncident\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  }
+]

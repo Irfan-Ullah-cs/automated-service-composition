@@ -1,0 +1,16 @@
+Complex Stress-Test Queries
+
+CX-Q1 - Campus, 3-output switch on mutually exclusive temperature zones
+When a room temperature alert fires in a campus building, check the reading. If it is above 35 degrees, cool the building to 18 degrees, broadcast an extreme heat warning to all campus devices, and alert the security team. If it is above 30 degrees, cool the building to 20 degrees and show a heat warning on the display board. If it falls below 16 degrees, set heating to 22 degrees and show a cold alert on the board.
+
+CX-Q2 - Hospital, AND join: both MRI scan and lab results must arrive before acting
+When a patient's MRI scan is complete and their lab results are also ready, page the doctor with the patient ID, the scan type, and the test type in a single combined message.
+
+CX-Q3 - Campus, computed fill percentage with stacked thresholds on derived value
+When the cafeteria hits rush hour, show the current student count on the campus display board. Calculate the fill percentage from the current count and capacity. If it exceeds 90 percent, trigger an emergency supply reorder and broadcast a campus-wide capacity warning. If it exceeds 70 percent, prioritise Wi-Fi traffic in the cafeteria zone.
+
+CX-Q4 - Campus, computed risk category fed into a 3-output switch with fan-out branches
+When a pollution alert fires on campus, show a warning on the display board with the pollutant name. Compute a risk category from the pollution level: above 200 is high, above 100 is medium, otherwise low. If high, maximise ventilation, broadcast an emergency evacuation warning to all devices, and alert the security team. If medium, increase ventilation to high and show a pollution warning on the board. If low, set ventilation to medium.
+
+CX-Q5 - Hospital, AND join feeding a computed severity score across two vital sign alerts
+When a patient has both a heart rate alert and a blood pressure alert, alert the nurse immediately. Count how many readings are critical: heart rate above 150, systolic above 180, and diastolic above 120 each count as one. If more than one reading is critical, page the doctor urgently and dispatch an ambulance. If exactly one reading is critical, page the doctor with urgent priority only.

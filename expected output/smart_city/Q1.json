@@ -1,0 +1,64 @@
+[
+  {
+    "id": "2000000000000001",
+    "type": "tab",
+    "label": "Q1 - Bin Full to Waste Pickup",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "2000000000000002",
+    "type": "system-event-node",
+    "z": "2000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "binFull",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/trashbin\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"the location of this bin\"}, \"time\": {\"type\": \"integer\", \"description\": \"The time in seconds since this bin was filled\"}}}, \"description\": \"Fires when a public waste bin is full and requires a collection vehicle to be dispatched, reporting the bin location and how long it has been full\", \"title\": \"Bin Full\", \"event\": \"binFull\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "2000000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "2000000000000003",
+    "type": "function",
+    "z": "2000000000000001",
+    "name": "Extract location",
+    "func": "msg.payload = msg.payload.location;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "2000000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "2000000000000004",
+    "type": "system-action-node",
+    "z": "2000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "arrangeWastePickup",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wastedepartment\", \"params\": {}, \"description\": \"Notifies the waste management department to dispatch a collection vehicle to a full public bin for pickup\", \"title\": \"Arrange Waste Pickup\", \"action\": \"arrangeWastePickup\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

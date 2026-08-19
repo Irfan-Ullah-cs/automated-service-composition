@@ -1,0 +1,245 @@
+[
+  {
+    "id": "a300000000000001",
+    "type": "tab",
+    "label": "CX-Q3 - Cafeteria Rush Hour (computed fillPercent)",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "a300000000000002",
+    "type": "system-event-node",
+    "z": "a300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "rushHour",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/cafeteriapos\", \"output\": {\"type\": \"object\", \"properties\": {\"currentCount\": {\"type\": \"number\", \"description\": \"The current number of students in the cafeteria\"}, \"capacity\": {\"type\": \"number\", \"description\": \"The comfortable service capacity of the cafeteria\"}}}, \"description\": \"Fires when the number of students in the cafeteria exceeds the comfortable service capacity, indicating a busy period that may require additional staff or queue management\", \"title\": \"Cafeteria Rush Hour\", \"event\": \"rushHour\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 110,
+    "y": 270,
+    "wires": [
+      [
+        "a300000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "a300000000000003",
+    "type": "function",
+    "z": "a300000000000001",
+    "name": "Compute fillPercent",
+    "func": "msg.payload.fillPercent = (msg.payload.currentCount / msg.payload.capacity) * 100;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 310,
+    "y": 270,
+    "wires": [
+      [
+        "a300000000000004",
+        "a300000000000006",
+        "a30000000000000b"
+      ]
+    ]
+  },
+  {
+    "id": "a300000000000004",
+    "type": "function",
+    "z": "a300000000000001",
+    "name": "Build showAnnouncement (occupancy)",
+    "func": "msg.payload = {\n  message: \"Cafeteria at \" + Math.round(msg.payload.currentCount) + \" of \" + msg.payload.capacity + \" students\",\n  location: \"cafeteria\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 130,
+    "wires": [
+      [
+        "a300000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "a300000000000005",
+    "type": "system-action-node",
+    "z": "a300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 710,
+    "y": 130,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a300000000000006",
+    "type": "switch",
+    "z": "a300000000000001",
+    "name": "",
+    "property": "payload.fillPercent",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "90",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 510,
+    "y": 270,
+    "wires": [
+      [
+        "a300000000000007",
+        "a300000000000009"
+      ]
+    ]
+  },
+  {
+    "id": "a300000000000007",
+    "type": "function",
+    "z": "a300000000000001",
+    "name": "Build reorderSupplies params",
+    "func": "msg.payload = {item: \"all food items\", quantity: 100};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 200,
+    "wires": [
+      [
+        "a300000000000008"
+      ]
+    ]
+  },
+  {
+    "id": "a300000000000008",
+    "type": "system-action-node",
+    "z": "a300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "reorderSupplies",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/cafeteriapos\", \"params\": {\"item\": \"string\", \"quantity\": \"number\"}, \"description\": \"Places an automatic reorder request for a cafeteria food item that has fallen below the minimum stock level\", \"title\": \"Reorder Supplies\", \"action\": \"reorderSupplies\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a300000000000009",
+    "type": "function",
+    "z": "a300000000000001",
+    "name": "Build broadcastMessage (full capacity)",
+    "func": "msg.payload = \"Cafeteria is at full capacity. Please use alternative facilities or return later.\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 270,
+    "wires": [
+      [
+        "a30000000000000a"
+      ]
+    ]
+  },
+  {
+    "id": "a30000000000000a",
+    "type": "system-action-node",
+    "z": "a300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "broadcastMessage",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {}, \"description\": \"Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure\", \"title\": \"Broadcast Network Message\", \"action\": \"broadcastMessage\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 270,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a30000000000000b",
+    "type": "switch",
+    "z": "a300000000000001",
+    "name": "",
+    "property": "payload.fillPercent",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "70",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 510,
+    "y": 410,
+    "wires": [
+      [
+        "a30000000000000c"
+      ]
+    ]
+  },
+  {
+    "id": "a30000000000000c",
+    "type": "function",
+    "z": "a300000000000001",
+    "name": "Build prioritiseTraffic params",
+    "func": "msg.payload = {zone: \"cafeteria\", priority: \"academic\"};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 410,
+    "wires": [
+      [
+        "a30000000000000d"
+      ]
+    ]
+  },
+  {
+    "id": "a30000000000000d",
+    "type": "system-action-node",
+    "z": "a300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "prioritiseTraffic",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {\"zone\": \"string\", \"priority\": \"string\"}, \"description\": \"Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested\", \"title\": \"Prioritise Network Traffic\", \"action\": \"prioritiseTraffic\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 410,
+    "wires": [
+      []
+    ]
+  }
+]

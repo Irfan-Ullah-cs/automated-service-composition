@@ -1,0 +1,64 @@
+[
+  {
+    "id": "6100000000000001",
+    "type": "tab",
+    "label": "C-Q1 - High Energy Consumption to HVAC Off",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "6100000000000002",
+    "type": "system-event-node",
+    "z": "6100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "highConsumption",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/energysensor\", \"output\": {\"type\": \"object\", \"properties\": {\"building\": {\"type\": \"string\", \"description\": \"The campus building where high energy consumption was detected\"}, \"level\": {\"type\": \"number\", \"description\": \"The current energy consumption level in kilowatts\"}, \"threshold\": {\"type\": \"number\", \"description\": \"The maximum allowed energy consumption level in kilowatts\"}}}, \"description\": \"Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault\", \"title\": \"High Energy Consumption\", \"event\": \"highConsumption\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6100000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "6100000000000003",
+    "type": "function",
+    "z": "6100000000000001",
+    "name": "Extract building for turnOff",
+    "func": "msg.payload = msg.payload.building;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6100000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "6100000000000004",
+    "type": "system-action-node",
+    "z": "6100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "turnOff",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {}, \"description\": \"Turns off the HVAC system for a campus building when it is no longer occupied\", \"title\": \"Turn Off\", \"action\": \"turnOff\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

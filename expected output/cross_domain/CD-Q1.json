@@ -1,0 +1,108 @@
+[
+  {
+    "id": "7100000000000001",
+    "type": "tab",
+    "label": "CD-Q1 - Ambulance Dispatched to ER Prepare and Traffic Green",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "7100000000000002",
+    "type": "system-event-node",
+    "z": "7100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "ambulanceDispatched",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/ambulancedispatch\", \"output\": {\"type\": \"object\", \"properties\": {\"vehicleId\": {\"type\": \"string\", \"description\": \"The identifier of the ambulance that was dispatched\"}, \"estimatedArrival\": {\"type\": \"number\", \"description\": \"The estimated time in minutes until the ambulance arrives at the hospital\"}}}, \"description\": \"Fires when an ambulance has been dispatched and is en route to a patient, reporting the vehicle and expected arrival time\", \"title\": \"Ambulance Dispatched\", \"event\": \"ambulanceDispatched\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7100000000000003",
+        "7100000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "7100000000000003",
+    "type": "function",
+    "z": "7100000000000001",
+    "name": "Build prepareForArrival params",
+    "func": "msg.payload = {\n  patientCount: 1,\n  condition: \"incoming patient\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7100000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "7100000000000004",
+    "type": "system-action-node",
+    "z": "7100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "prepareForArrival",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"patientCount\": \"number\", \"condition\": \"string\"}, \"description\": \"Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition\", \"title\": \"Prepare for Patient Arrival\", \"action\": \"prepareForArrival\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7100000000000005",
+    "type": "change",
+    "z": "7100000000000001",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "green",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7100000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "7100000000000006",
+    "type": "system-action-node",
+    "z": "7100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setLightColour",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/trafficlight\", \"params\": {}, \"description\": \"Sets the light colour to one of \\\"red\\\", \\\"amber\\\", \\\"green\\\"\", \"title\": \"Set Light Colour\", \"action\": \"setLightColour\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

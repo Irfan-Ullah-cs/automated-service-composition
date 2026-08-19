@@ -1,0 +1,834 @@
+[
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/smartlight",
+    "title": "SmartLight",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "turnOn": {
+        "name": "turnOn",
+        "title": "Turn On",
+        "description": "Turns on the smart light",
+        "input": {}
+      },
+      "turnOff": {
+        "name": "turnOff",
+        "title": "Turn Off",
+        "description": "Turns off the smart light",
+        "input": {}
+      },
+      "setColour": {
+        "name": "setColour",
+        "title": "Set Colour",
+        "description": "Changes the light colour, for example red for an alert, blue for calm, or white for standard lighting",
+        "input": {
+          "type": "string",
+          "description": "The colour to set, for example red, blue, green, white, or warm"
+        }
+      },
+      "setBrightness": {
+        "name": "setBrightness",
+        "title": "Set Brightness",
+        "description": "Adjusts how bright the light is, from 0 percent which is off to 100 percent which is full brightness",
+        "input": {
+          "type": "number",
+          "description": "Brightness level as a percentage between 0 and 100"
+        }
+      }
+    },
+    "events": {}
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/doorbell",
+    "title": "DoorBell",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "playRingtone": {
+        "name": "playRingtone",
+        "title": "Play Ringtone",
+        "description": "Plays a chosen ringtone through the doorbell speaker when a visitor arrives",
+        "input": {
+          "type": "string",
+          "description": "The name of the ringtone sound to play"
+        }
+      }
+    },
+    "events": {
+      "buttonPressed": {
+        "name": "buttonPressed",
+        "title": "Button Pressed",
+        "description": "Fires when a visitor presses the doorbell button at the front door",
+        "data": {}
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/motionsensor",
+    "title": "MotionSensor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {},
+    "events": {
+      "motionDetected": {
+        "name": "motionDetected",
+        "title": "Motion Detected",
+        "description": "Fires when the passive infrared sensor detects a person moving inside a room or zone of the home",
+        "data": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "type": "string",
+              "description": "The room or zone where motion was detected, for example living room or hallway"
+            }
+          }
+        }
+      },
+      "motionCleared": {
+        "name": "motionCleared",
+        "title": "Motion Cleared",
+        "description": "Fires when no further movement has been detected in the zone for a set period, meaning the area is now empty",
+        "data": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "type": "string",
+              "description": "The room or zone that is now empty"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/doorlock",
+    "title": "DoorLock",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "lock": {
+        "name": "lock",
+        "title": "Lock",
+        "description": "Locks the smart front door lock remotely",
+        "input": {}
+      },
+      "unlock": {
+        "name": "unlock",
+        "title": "Unlock",
+        "description": "Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected",
+        "input": {}
+      }
+    },
+    "events": {
+      "doorOpened": {
+        "name": "doorOpened",
+        "title": "Door Opened",
+        "description": "Fires when the front door is opened, reporting whether it was opened by key, app, or voice command",
+        "data": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "type": "string",
+              "description": "How the door was opened, for example key, app, or voice"
+            }
+          }
+        }
+      },
+      "unauthorizedAccess": {
+        "name": "unauthorizedAccess",
+        "title": "Unauthorized Access Attempt",
+        "description": "Fires when repeated failed attempts to unlock the front door are detected, indicating a possible break-in attempt",
+        "data": {
+          "type": "object",
+          "properties": {
+            "attempts": {
+              "type": "number",
+              "description": "The number of consecutive failed unlock attempts"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/washingmachine",
+    "title": "WashingMachine",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "startCycle": {
+        "name": "startCycle",
+        "title": "Start Cycle",
+        "description": "Starts a washing cycle with a chosen programme and water temperature",
+        "input": {
+          "type": "object",
+          "properties": {
+            "programme": {
+              "type": "string",
+              "description": "The wash programme to run, for example cotton, delicate, or quick wash"
+            },
+            "temperature": {
+              "type": "number",
+              "description": "The wash water temperature in degrees Celsius"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "cycleComplete": {
+        "name": "cycleComplete",
+        "title": "Cycle Complete",
+        "description": "Fires when the washing machine finishes its cycle and the laundry is ready to be collected",
+        "data": {
+          "type": "object",
+          "properties": {
+            "programme": {
+              "type": "string",
+              "description": "The name of the programme that was completed"
+            },
+            "duration": {
+              "type": "number",
+              "description": "How long the cycle took in minutes"
+            }
+          }
+        }
+      },
+      "waterLeak": {
+        "name": "waterLeak",
+        "title": "Water Leak Detected",
+        "description": "Fires when the washing machine detects water leaking underneath it, indicating a possible fault",
+        "data": {}
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/thermostat",
+    "title": "Thermostat",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "setTargetTemperature": {
+        "name": "setTargetTemperature",
+        "title": "Set Target Temperature",
+        "description": "Sets the desired temperature for the home heating system to reach and maintain",
+        "input": {
+          "type": "number",
+          "description": "The target temperature in degrees Celsius"
+        }
+      },
+      "setMode": {
+        "name": "setMode",
+        "title": "Set Mode",
+        "description": "Sets the thermostat operating mode for the central heating system",
+        "input": {
+          "type": "string",
+          "description": "The mode to set: heat, cool, auto, or off"
+        }
+      }
+    },
+    "events": {
+      "temperatureAlert": {
+        "name": "temperatureAlert",
+        "title": "Temperature Alert",
+        "description": "Fires when the home temperature rises above or drops below the acceptable comfort range, reporting the current reading and the threshold that was crossed",
+        "data": {
+          "type": "object",
+          "properties": {
+            "currentTemperature": {
+              "type": "number",
+              "description": "The current temperature inside the home in degrees Celsius"
+            },
+            "threshold": {
+              "type": "number",
+              "description": "The temperature threshold that was exceeded"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/airconditioner",
+    "title": "AirConditioner",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "turnOn": {
+        "name": "turnOn",
+        "title": "Turn On",
+        "description": "Turns on the air conditioning unit",
+        "input": {}
+      },
+      "turnOff": {
+        "name": "turnOff",
+        "title": "Turn Off",
+        "description": "Turns off the air conditioning unit, for example when a window is opened or when the room is empty",
+        "input": {}
+      },
+      "setTemperature": {
+        "name": "setTemperature",
+        "title": "Set Temperature",
+        "description": "Sets the target cooling or heating temperature for the air conditioning unit",
+        "input": {
+          "type": "number",
+          "description": "The desired room temperature in degrees Celsius"
+        }
+      },
+      "setMode": {
+        "name": "setMode",
+        "title": "Set Mode",
+        "description": "Sets the air conditioning operating mode",
+        "input": {
+          "type": "string",
+          "description": "The mode to apply: cool, heat, fan, or dry"
+        }
+      }
+    },
+    "events": {}
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/speaker",
+    "title": "Speaker",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "setVolume": {
+        "name": "setVolume",
+        "title": "Set Volume",
+        "description": "Sets the speaker output volume as a percentage from 0 which is muted to 100 which is maximum",
+        "input": {
+          "type": "number",
+          "description": "Volume level as a percentage between 0 and 100"
+        }
+      },
+      "announce": {
+        "name": "announce",
+        "title": "Announce",
+        "description": "Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle",
+        "input": {
+          "type": "string",
+          "description": "The message text to be spoken aloud"
+        }
+      },
+      "play": {
+        "name": "play",
+        "title": "Play",
+        "description": "Starts playing an audio source such as music, a radio station, or an alarm sound",
+        "input": {
+          "type": "string",
+          "description": "The name or identifier of the audio content to play"
+        }
+      },
+      "stop": {
+        "name": "stop",
+        "title": "Stop",
+        "description": "Stops any audio currently playing through the speaker",
+        "input": {}
+      }
+    },
+    "events": {
+      "playbackStarted": {
+        "name": "playbackStarted",
+        "title": "Playback Started",
+        "description": "Fires when the speaker begins playing audio content",
+        "data": {
+          "type": "object",
+          "properties": {
+            "content": {
+              "type": "string",
+              "description": "The name or type of audio content that started playing"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/smarttv",
+    "title": "SmartTV",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "turnOn": {
+        "name": "turnOn",
+        "title": "Turn On",
+        "description": "Turns on the smart television",
+        "input": {}
+      },
+      "turnOff": {
+        "name": "turnOff",
+        "title": "Turn Off",
+        "description": "Turns off the smart television",
+        "input": {}
+      },
+      "setVolume": {
+        "name": "setVolume",
+        "title": "Set Volume",
+        "description": "Adjusts the television audio volume, for example to reduce it when the doorbell rings or a visitor arrives",
+        "input": {
+          "type": "number",
+          "description": "Volume level as a percentage between 0 and 100"
+        }
+      },
+      "setChannel": {
+        "name": "setChannel",
+        "title": "Set Channel",
+        "description": "Changes the television to a specific channel number",
+        "input": {
+          "type": "number",
+          "description": "The channel number to switch to"
+        }
+      }
+    },
+    "events": {
+      "turnedOn": {
+        "name": "turnedOn",
+        "title": "Turned On",
+        "description": "Fires when the television is switched on",
+        "data": {}
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/securitycamera",
+    "title": "SecurityCamera",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "startRecording": {
+        "name": "startRecording",
+        "title": "Start Recording",
+        "description": "Starts recording video footage from the security camera",
+        "input": {}
+      },
+      "stopRecording": {
+        "name": "stopRecording",
+        "title": "Stop Recording",
+        "description": "Stops the current video recording on the security camera",
+        "input": {}
+      }
+    },
+    "events": {
+      "intruderDetected": {
+        "name": "intruderDetected",
+        "title": "Intruder Detected",
+        "description": "Fires when the camera video analysis identifies an unknown person in a restricted area or at an unexpected time of night",
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The camera position or area where the intruder was detected"
+            },
+            "timestamp": {
+              "type": "string",
+              "description": "The date and time when the intruder was detected"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/smokedetector",
+    "title": "SmokeDetector",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "silenceAlarm": {
+        "name": "silenceAlarm",
+        "title": "Silence Alarm",
+        "description": "Silences the smoke detector alarm sound after it has been acknowledged by the homeowner",
+        "input": {}
+      }
+    },
+    "events": {
+      "smokeDetected": {
+        "name": "smokeDetected",
+        "title": "Smoke Detected",
+        "description": "Fires when smoke or dangerous gases are detected in the home, indicating a possible fire or carbon monoxide leak",
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The room or area of the home where smoke was detected"
+            },
+            "level": {
+              "type": "string",
+              "description": "The severity of the smoke reading: low, medium, or high"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/windowsensor",
+    "title": "WindowSensor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {},
+    "events": {
+      "windowOpened": {
+        "name": "windowOpened",
+        "title": "Window Opened",
+        "description": "Fires when a window is opened, reporting which room and which window it is",
+        "data": {
+          "type": "object",
+          "properties": {
+            "room": {
+              "type": "string",
+              "description": "The room where the window was opened"
+            },
+            "window": {
+              "type": "string",
+              "description": "An identifier for the specific window that was opened"
+            }
+          }
+        }
+      },
+      "windowClosed": {
+        "name": "windowClosed",
+        "title": "Window Closed",
+        "description": "Fires when a window is closed, reporting which room and which window it is",
+        "data": {
+          "type": "object",
+          "properties": {
+            "room": {
+              "type": "string",
+              "description": "The room where the window was closed"
+            },
+            "window": {
+              "type": "string",
+              "description": "An identifier for the specific window that was closed"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/smartplug",
+    "title": "SmartPlug",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "turnOn": {
+        "name": "turnOn",
+        "title": "Turn On",
+        "description": "Turns on the power supply to the device connected to the smart plug",
+        "input": {}
+      },
+      "turnOff": {
+        "name": "turnOff",
+        "title": "Turn Off",
+        "description": "Cuts power to the device connected to the smart plug, for example to switch off appliances automatically when leaving the home",
+        "input": {}
+      }
+    },
+    "events": {
+      "overloadDetected": {
+        "name": "overloadDetected",
+        "title": "Power Overload Detected",
+        "description": "Fires when the connected device draws more electrical power than the safe limit, indicating a possible fault or unsafe appliance",
+        "data": {
+          "type": "object",
+          "properties": {
+            "currentPower": {
+              "type": "number",
+              "description": "The current power draw of the connected device in watts"
+            },
+            "threshold": {
+              "type": "number",
+              "description": "The maximum safe power draw threshold in watts"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/garagedoor",
+    "title": "GarageDoor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "open": {
+        "name": "open",
+        "title": "Open",
+        "description": "Opens the garage door remotely, for example when the homeowner arrives home",
+        "input": {}
+      },
+      "close": {
+        "name": "close",
+        "title": "Close",
+        "description": "Closes the garage door remotely",
+        "input": {}
+      }
+    },
+    "events": {
+      "doorOpened": {
+        "name": "doorOpened",
+        "title": "Garage Door Opened",
+        "description": "Fires when the garage door is opened, reporting how it was opened",
+        "data": {
+          "type": "object",
+          "properties": {
+            "openedBy": {
+              "type": "string",
+              "description": "How the garage door was opened, for example app, remote control, or sensor"
+            }
+          }
+        }
+      },
+      "doorLeftOpen": {
+        "name": "doorLeftOpen",
+        "title": "Garage Door Left Open",
+        "description": "Fires when the garage door has been left open for longer than expected, as a security and safety reminder to the homeowner",
+        "data": {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": "number",
+              "description": "How long the garage door has been open in minutes"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/homealarm",
+    "title": "HomeAlarm",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "arm": {
+        "name": "arm",
+        "title": "Arm",
+        "description": "Arms the home intruder alarm system in the specified mode: away mode for when the home is empty, home mode for when occupants are inside, or night mode for sleeping hours",
+        "input": {
+          "type": "string",
+          "description": "The alarm mode: away, home, or night"
+        }
+      },
+      "disarm": {
+        "name": "disarm",
+        "title": "Disarm",
+        "description": "Disarms the home alarm system, for example when the homeowner arrives back",
+        "input": {}
+      },
+      "triggerAlert": {
+        "name": "triggerAlert",
+        "title": "Trigger Alert",
+        "description": "Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device",
+        "input": {
+          "type": "string",
+          "description": "The type of alert to trigger, for example intruder, fire, or medical"
+        }
+      }
+    },
+    "events": {
+      "alarmTriggered": {
+        "name": "alarmTriggered",
+        "title": "Alarm Triggered",
+        "description": "Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached",
+        "data": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "type": "string",
+              "description": "The security zone where the alarm was triggered, for example front door or garden"
+            },
+            "type": {
+              "type": "string",
+              "description": "The type of breach that triggered the alarm, for example intruder or tamper"
+            }
+          }
+        }
+      }
+    }
+  }
+]

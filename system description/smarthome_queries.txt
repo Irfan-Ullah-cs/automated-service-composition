@@ -1,0 +1,16 @@
+SmartHome Test Queries
+
+Q1 - Data flow
+When the washing machine finishes its cycle, announce through the speaker which programme completed.
+
+Q2 - Fan-out with constant params
+When the doorbell is pressed, reduce the TV volume to 20, turn on the smart light, and announce through the speaker that there is a visitor at the door.
+
+Q3 - Event field conditional
+When a power overload is detected on a smart plug, immediately cut its power. If the current draw exceeds 3000 watts, also trigger the home alarm.
+
+Q4 - Multi-action with conditions
+When smoke is detected, announce the alert location through the speaker and unlock the front door for evacuation. If the smoke level is high, also trigger the home alarm and set the smart light to red as a visual warning.
+
+Q5 - OR triggers, different messages
+When the security camera detects an intruder, or when the home alarm is triggered by a breach, lock the front door, start recording on the security camera, and announce a security alert through the speaker.

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "c000000000000001",
+    "type": "tab",
+    "label": "SH-Q2 - Doorbell Fan-out",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "c000000000000002",
+    "type": "system-event-node",
+    "z": "c000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "buttonPressed",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/doorbell\", \"output\": {}, \"description\": \"Fires when a visitor presses the doorbell button at the front door\", \"title\": \"Button Pressed\", \"event\": \"buttonPressed\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "c000000000000003",
+        "c000000000000005",
+        "c000000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "c000000000000003",
+    "type": "change",
+    "z": "c000000000000001",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "20",
+        "tot": "num"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "c000000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "c000000000000004",
+    "type": "system-action-node",
+    "z": "c000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setVolume",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smarttv\", \"params\": {}, \"description\": \"Adjusts the television audio volume, for example to reduce it when the doorbell rings or a visitor arrives\", \"title\": \"Set Volume\", \"action\": \"setVolume\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c000000000000005",
+    "type": "system-action-node",
+    "z": "c000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "turnOn",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartlight\", \"params\": {}, \"description\": \"Turns on the smart light\", \"title\": \"Turn On\", \"action\": \"turnOn\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c000000000000006",
+    "type": "function",
+    "z": "c000000000000001",
+    "name": "Build announce message",
+    "func": "msg.payload = \"There is a visitor at the door\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "c000000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "c000000000000007",
+    "type": "system-action-node",
+    "z": "c000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "announce",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event\", \"title\": \"Announce\", \"action\": \"announce\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "id": "eae206338cffa9f2",
+    "type": "tab",
+    "label": "ICU Alarm Response Workflow",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "3287156f044b943b",
+    "type": "system-event-node",
+    "z": "eae206338cffa9f2",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "alarmTriggered",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/icumonitor\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the ICU patient whose vitals triggered the alarm\"}, \"type\": {\"type\": \"string\", \"description\": \"The type of vital sign that triggered the alarm, for example heart rate, oxygen level, or blood pressure\"}, \"severity\": {\"type\": \"string\", \"description\": \"The severity of the alarm: warning, critical, or life-threatening\"}}}, \"description\": \"Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response\", \"title\": \"ICU Alarm Triggered\", \"event\": \"alarmTriggered\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "c8ef5980cf951bca",
+        "c8e44787f6fca94d"
+      ]
+    ]
+  },
+  {
+    "id": "c8ef5980cf951bca",
+    "type": "function",
+    "z": "eae206338cffa9f2",
+    "name": "Build alertNurse params",
+    "func": "msg.payload = {\n  type: msg.payload.type,\n  patientId: msg.payload.patientId,\n  ward: \"ICU\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "d41356671e8fb790"
+      ]
+    ]
+  },
+  {
+    "id": "d41356671e8fb790",
+    "type": "system-action-node",
+    "z": "eae206338cffa9f2",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertNurse",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/nursestation\", \"params\": {\"type\": \"string\", \"patientId\": \"string\", \"ward\": \"string\"}, \"description\": \"Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event\", \"title\": \"Alert Nurse\", \"action\": \"alertNurse\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c8e44787f6fca94d",
+    "type": "switch",
+    "z": "eae206338cffa9f2",
+    "name": "",
+    "property": "payload.severity",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "life-threatening",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "6b03dd9c9c38249c"
+      ]
+    ]
+  },
+  {
+    "id": "6b03dd9c9c38249c",
+    "type": "function",
+    "z": "eae206338cffa9f2",
+    "name": "Build pageDoctor params",
+    "func": "msg.payload = {\n  urgency: \"life-threatening\",\n  location: \"ICU\",\n  message: \"Life-threatening ICU alarm triggered\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 160,
+    "wires": [
+      [
+        "f585f8d8370048bb"
+      ]
+    ]
+  },
+  {
+    "id": "f585f8d8370048bb",
+    "type": "system-action-node",
+    "z": "eae206338cffa9f2",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "pageDoctor",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  }
+]

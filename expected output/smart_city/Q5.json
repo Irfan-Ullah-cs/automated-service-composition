@@ -1,0 +1,142 @@
+[
+  {
+    "id": "309454ff44cdc631",
+    "type": "tab",
+    "label": "Q5 - Emergency Vehicle Dispatched to 4 Actions",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "bf5629a93f66647c",
+    "type": "system-event-node",
+    "z": "309454ff44cdc631",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "emergencyVehicleDispatched",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/emergencyservices\", \"output\": {\"type\": \"array\", \"description\": \"A list of coordinate points along the route\", \"items\": {\"type\": \"object\", \"properties\": {\"lat\": {\"type\": \"number\", \"description\": \"Latitude of the route coordinate\"}, \"lng\": {\"type\": \"number\", \"description\": \"Longitude of the route coordinate\"}}}}, \"description\": \"Notifies when an emergency vehicle has been detected and dispatched along a route through the city\", \"title\": \"Emergency Vehicle Dispatched\", \"event\": \"emergencyVehicleDispatched\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "c2ceaa8d0e9907f5",
+        "b957612fb26f6a3b",
+        "27c1fbd9ba1c62d4",
+        "f687f3502d0dcfc5"
+      ]
+    ]
+  },
+  {
+    "id": "c2ceaa8d0e9907f5",
+    "type": "change",
+    "z": "309454ff44cdc631",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "green",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "cb85d6c85c7dedc9"
+      ]
+    ]
+  },
+  {
+    "id": "cb85d6c85c7dedc9",
+    "type": "system-action-node",
+    "z": "309454ff44cdc631",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setLightColour",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/trafficlight\", \"params\": {}, \"description\": \"Sets the light colour to one of \\\"red\\\", \\\"amber\\\", \\\"green\\\"\", \"title\": \"Set Light Colour\", \"action\": \"setLightColour\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b957612fb26f6a3b",
+    "type": "system-action-node",
+    "z": "309454ff44cdc631",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "deactivateSignal",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/crossingsignal\", \"params\": {}, \"description\": \"Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green\", \"title\": \"Deactivate Signal\", \"action\": \"deactivateSignal\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "27c1fbd9ba1c62d4",
+    "type": "function",
+    "z": "309454ff44cdc631",
+    "name": "Build setDimLevel params",
+    "func": "msg.payload = {\n  level: 100\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "0cffc2046c267ddc"
+      ]
+    ]
+  },
+  {
+    "id": "0cffc2046c267ddc",
+    "type": "system-action-node",
+    "z": "309454ff44cdc631",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setDimLevel",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/streetlight\", \"params\": {\"lightId\": \"string\", \"level\": \"number\"}, \"description\": \"Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours\", \"title\": \"Set Dim Level\", \"action\": \"setDimLevel\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f687f3502d0dcfc5",
+    "type": "system-action-node",
+    "z": "309454ff44cdc631",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "notifyEmergency",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/vehicle\", \"params\": {}, \"description\": \"Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path\", \"title\": \"Notify Emergency\", \"action\": \"notifyEmergency\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

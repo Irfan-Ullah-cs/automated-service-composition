@@ -1,0 +1,101 @@
+[
+  {
+    "id": "6300000000000001",
+    "type": "tab",
+    "label": "C-Q3 - Elevator Fault to Disable and Display",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "6300000000000002",
+    "type": "system-event-node",
+    "z": "6300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "elevatorFault",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/elevatorsystem\", \"output\": {\"type\": \"object\", \"properties\": {\"elevatorId\": {\"type\": \"string\", \"description\": \"The identifier of the elevator that has developed a fault\"}, \"location\": {\"type\": \"string\", \"description\": \"The building and floor where the faulty elevator is located\"}, \"faultType\": {\"type\": \"string\", \"description\": \"The type of fault detected, for example door fault, mechanical failure, or software error\"}}}, \"description\": \"Fires when a campus building elevator develops a mechanical or software fault and needs to be taken out of service\", \"title\": \"Elevator Fault Detected\", \"event\": \"elevatorFault\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6300000000000003",
+        "6300000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "6300000000000003",
+    "type": "function",
+    "z": "6300000000000001",
+    "name": "Extract elevatorId for disableElevator",
+    "func": "msg.payload = msg.payload.elevatorId;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6300000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "6300000000000004",
+    "type": "system-action-node",
+    "z": "6300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "disableElevator",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/elevatorsystem\", \"params\": {}, \"description\": \"Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired\", \"title\": \"Disable Elevator\", \"action\": \"disableElevator\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6300000000000005",
+    "type": "function",
+    "z": "6300000000000001",
+    "name": "Build showAnnouncement params",
+    "func": "msg.payload = {\n  message: \"Elevator out of service: \" + msg.payload.faultType,\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6300000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "6300000000000006",
+    "type": "system-action-node",
+    "z": "6300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

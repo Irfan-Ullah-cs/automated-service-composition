@@ -1,0 +1,849 @@
+[
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/patientmonitor",
+    "title": "PatientMonitor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {},
+    "events": {
+      "heartRateAlert": {
+        "name": "heartRateAlert",
+        "title": "Heart Rate Alert",
+        "description": "Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading",
+        "data": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The unique identifier of the patient whose heart rate triggered the alert"
+            },
+            "heartRate": {
+              "type": "number",
+              "description": "The patient's current heart rate in beats per minute"
+            },
+            "threshold": {
+              "type": "number",
+              "description": "The safe heart rate threshold that was exceeded"
+            }
+          }
+        }
+      },
+      "bloodPressureAlert": {
+        "name": "bloodPressureAlert",
+        "title": "Blood Pressure Alert",
+        "description": "Fires when a patient's blood pressure reading in a standard ward reaches a dangerously high or low level",
+        "data": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The unique identifier of the patient whose blood pressure triggered the alert"
+            },
+            "systolic": {
+              "type": "number",
+              "description": "The systolic blood pressure reading in mmHg"
+            },
+            "diastolic": {
+              "type": "number",
+              "description": "The diastolic blood pressure reading in mmHg"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/nursestation",
+    "title": "NurseStation",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "alertNurse": {
+        "name": "alertNurse",
+        "title": "Alert Nurse",
+        "description": "Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event",
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "The type of alert, for example vital signs, patient fall, or medication due"
+            },
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the patient who needs attention"
+            },
+            "ward": {
+              "type": "string",
+              "description": "The hospital ward where the nurse is needed"
+            }
+          }
+        }
+      }
+    },
+    "events": {}
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/doctorpager",
+    "title": "DoctorPager",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "pageDoctor": {
+        "name": "pageDoctor",
+        "title": "Page Doctor",
+        "description": "Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location",
+        "input": {
+          "type": "object",
+          "properties": {
+            "urgency": {
+              "type": "string",
+              "description": "The urgency level of the page, for example routine, urgent, or critical"
+            },
+            "location": {
+              "type": "string",
+              "description": "The ward, room, or area where the doctor is needed"
+            },
+            "message": {
+              "type": "string",
+              "description": "A brief description of why the doctor is needed"
+            }
+          }
+        }
+      }
+    },
+    "events": {}
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/emergencycall",
+    "title": "EmergencyCall",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {},
+    "events": {
+      "emergencyPressed": {
+        "name": "emergencyPressed",
+        "title": "Emergency Button Pressed",
+        "description": "Fires when a patient presses the bedside emergency call button to request immediate assistance",
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The ward and room where the emergency button was pressed"
+            },
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the patient who pressed the emergency button"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/ambulancedispatch",
+    "title": "AmbulanceDispatch",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "dispatchAmbulance": {
+        "name": "dispatchAmbulance",
+        "title": "Dispatch Ambulance",
+        "description": "Dispatches an ambulance to a specified location with a given urgency level",
+        "input": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The address or location the ambulance should be sent to"
+            },
+            "urgency": {
+              "type": "string",
+              "description": "The urgency level of the call, for example low, high, or critical"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "ambulanceDispatched": {
+        "name": "ambulanceDispatched",
+        "title": "Ambulance Dispatched",
+        "description": "Fires when an ambulance has been dispatched and is en route to a patient, reporting the vehicle and expected arrival time",
+        "data": {
+          "type": "object",
+          "properties": {
+            "vehicleId": {
+              "type": "string",
+              "description": "The identifier of the ambulance that was dispatched"
+            },
+            "estimatedArrival": {
+              "type": "number",
+              "description": "The estimated time in minutes until the ambulance arrives at the hospital"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/medicationdispenser",
+    "title": "MedicationDispenser",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "dispenseMedication": {
+        "name": "dispenseMedication",
+        "title": "Dispense Medication",
+        "description": "Commands the bedside automated dispenser to release a specific medication dose for a patient",
+        "input": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the patient who should receive the medication"
+            },
+            "medication": {
+              "type": "string",
+              "description": "The name of the medication to dispense"
+            },
+            "dosage": {
+              "type": "number",
+              "description": "The dose amount in milligrams to dispense"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "dispensingComplete": {
+        "name": "dispensingComplete",
+        "title": "Dispensing Complete",
+        "description": "Fires when the medication dispenser has successfully released a dose to a patient",
+        "data": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the patient who received the medication"
+            },
+            "medication": {
+              "type": "string",
+              "description": "The name of the medication that was dispensed"
+            }
+          }
+        }
+      },
+      "lowStock": {
+        "name": "lowStock",
+        "title": "Low Medication Stock",
+        "description": "Fires when a medication in the bedside dispenser is running low and needs restocking from the pharmacy",
+        "data": {
+          "type": "object",
+          "properties": {
+            "medication": {
+              "type": "string",
+              "description": "The name of the medication that is running low"
+            },
+            "remaining": {
+              "type": "number",
+              "description": "The number of doses remaining in the dispenser"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/icumonitor",
+    "title": "ICUMonitor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "silenceAlarm": {
+        "name": "silenceAlarm",
+        "title": "Silence Alarm",
+        "description": "Silences the ICU monitor alarm sound after it has been acknowledged by medical staff",
+        "input": {}
+      }
+    },
+    "events": {
+      "alarmTriggered": {
+        "name": "alarmTriggered",
+        "title": "ICU Alarm Triggered",
+        "description": "Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response",
+        "data": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the ICU patient whose vitals triggered the alarm"
+            },
+            "type": {
+              "type": "string",
+              "description": "The type of vital sign that triggered the alarm, for example heart rate, oxygen level, or blood pressure"
+            },
+            "severity": {
+              "type": "string",
+              "description": "The severity of the alarm: warning, critical, or life-threatening"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/hospitaldoor",
+    "title": "HospitalDoor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "lockDown": {
+        "name": "lockDown",
+        "title": "Lock Down",
+        "description": "Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency",
+        "input": {}
+      },
+      "unlock": {
+        "name": "unlock",
+        "title": "Unlock",
+        "description": "Unlocks a restricted hospital door to allow authorized personnel or patient access",
+        "input": {}
+      }
+    },
+    "events": {
+      "unauthorizedAccess": {
+        "name": "unauthorizedAccess",
+        "title": "Unauthorized Access Attempt",
+        "description": "Fires when someone attempts to enter a restricted hospital area without a valid staff badge or authorization",
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The door or restricted area where the unauthorized access was attempted"
+            },
+            "badgeId": {
+              "type": "string",
+              "description": "The badge identifier used in the failed access attempt"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/pharmacysystem",
+    "title": "PharmacySystem",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "orderMedication": {
+        "name": "orderMedication",
+        "title": "Order Medication",
+        "description": "Places an order with the central pharmacy to prepare and deliver medication to a hospital ward",
+        "input": {
+          "type": "object",
+          "properties": {
+            "medication": {
+              "type": "string",
+              "description": "The name of the medication to order"
+            },
+            "quantity": {
+              "type": "number",
+              "description": "The number of doses to order"
+            },
+            "ward": {
+              "type": "string",
+              "description": "The ward where the medication should be delivered"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "prescriptionReady": {
+        "name": "prescriptionReady",
+        "title": "Prescription Ready",
+        "description": "Fires when the pharmacy has prepared a medication prescription and it is ready for collection or delivery to the ward",
+        "data": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the patient the prescription is for"
+            },
+            "medication": {
+              "type": "string",
+              "description": "The name of the medication that is ready"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/labsystem",
+    "title": "LabSystem",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "orderTest": {
+        "name": "orderTest",
+        "title": "Order Lab Test",
+        "description": "Requests the laboratory to run a specific clinical test on a patient sample, such as a blood test or culture",
+        "input": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the patient whose sample should be tested"
+            },
+            "testType": {
+              "type": "string",
+              "description": "The type of lab test to perform, for example full blood count, culture, or glucose level"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "resultsReady": {
+        "name": "resultsReady",
+        "title": "Lab Results Ready",
+        "description": "Fires when the laboratory has completed processing a patient test and the results are available for the doctor to review",
+        "data": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the patient whose results are ready"
+            },
+            "testType": {
+              "type": "string",
+              "description": "The type of test whose results are now available"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/waitingroom",
+    "title": "WaitingRoom",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "displayWaitTime": {
+        "name": "displayWaitTime",
+        "title": "Display Wait Time",
+        "description": "Updates the waiting room display board to show patients the current estimated waiting time in minutes",
+        "input": {
+          "type": "number",
+          "description": "The estimated waiting time in minutes to display"
+        }
+      }
+    },
+    "events": {
+      "capacityExceeded": {
+        "name": "capacityExceeded",
+        "title": "Waiting Room Capacity Exceeded",
+        "description": "Fires when the number of patients in the waiting room exceeds the maximum safe capacity, indicating the area is overcrowded",
+        "data": {
+          "type": "object",
+          "properties": {
+            "currentCount": {
+              "type": "number",
+              "description": "The current number of patients in the waiting room"
+            },
+            "capacity": {
+              "type": "number",
+              "description": "The maximum safe capacity of the waiting room"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/stafflocator",
+    "title": "StaffLocator",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "locateStaff": {
+        "name": "locateStaff",
+        "title": "Locate Staff Member",
+        "description": "Triggers the staff tracking system to find the current location of a specific staff member within the hospital",
+        "input": {
+          "type": "string",
+          "description": "The identifier of the staff member to locate"
+        }
+      }
+    },
+    "events": {
+      "staffLocated": {
+        "name": "staffLocated",
+        "title": "Staff Member Located",
+        "description": "Fires when the tracking system has found the current position of a staff member in the hospital",
+        "data": {
+          "type": "object",
+          "properties": {
+            "staffId": {
+              "type": "string",
+              "description": "The identifier of the staff member who was located"
+            },
+            "location": {
+              "type": "string",
+              "description": "The ward or room where the staff member is currently located"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/mriscanner",
+    "title": "MRIScanner",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "scheduleScan": {
+        "name": "scheduleScan",
+        "title": "Schedule MRI Scan",
+        "description": "Books an MRI scan for a patient with a specified scan type and urgency level",
+        "input": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the patient who needs the MRI scan"
+            },
+            "scanType": {
+              "type": "string",
+              "description": "The type of MRI scan required, for example brain, spine, or full body"
+            },
+            "urgency": {
+              "type": "string",
+              "description": "The scheduling urgency: routine, urgent, or emergency"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "scanComplete": {
+        "name": "scanComplete",
+        "title": "MRI Scan Complete",
+        "description": "Fires when an MRI scan has finished and the imaging results are ready for the doctor to review",
+        "data": {
+          "type": "object",
+          "properties": {
+            "patientId": {
+              "type": "string",
+              "description": "The identifier of the patient whose scan has been completed"
+            },
+            "scanType": {
+              "type": "string",
+              "description": "The type of MRI scan that was completed"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/equipmenttracker",
+    "title": "EquipmentTracker",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {},
+    "events": {
+      "equipmentMoved": {
+        "name": "equipmentMoved",
+        "title": "Equipment Moved",
+        "description": "Fires when a tracked medical device such as a wheelchair, defibrillator, or infusion pump is moved from one location to another",
+        "data": {
+          "type": "object",
+          "properties": {
+            "itemId": {
+              "type": "string",
+              "description": "The identifier of the medical equipment that was moved"
+            },
+            "from": {
+              "type": "string",
+              "description": "The location the equipment was moved from"
+            },
+            "to": {
+              "type": "string",
+              "description": "The location the equipment was moved to"
+            }
+          }
+        }
+      },
+      "equipmentNotFound": {
+        "name": "equipmentNotFound",
+        "title": "Equipment Not Found",
+        "description": "Fires when a critical medical device cannot be located in the hospital, reporting where it was last seen",
+        "data": {
+          "type": "object",
+          "properties": {
+            "itemId": {
+              "type": "string",
+              "description": "The identifier of the missing medical equipment"
+            },
+            "lastSeen": {
+              "type": "string",
+              "description": "The location where the equipment was last detected"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/emergencyroom",
+    "title": "EmergencyRoom",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "prepareForArrival": {
+        "name": "prepareForArrival",
+        "title": "Prepare for Patient Arrival",
+        "description": "Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition",
+        "input": {
+          "type": "object",
+          "properties": {
+            "patientCount": {
+              "type": "number",
+              "description": "The number of patients arriving"
+            },
+            "condition": {
+              "type": "string",
+              "description": "A brief description of the incoming patient's condition or injury type"
+            }
+          }
+        }
+      },
+      "alertERTeam": {
+        "name": "alertERTeam",
+        "title": "Alert ER Team",
+        "description": "Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding",
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "The type of situation requiring the ER team response, for example overcrowding or mass casualty"
+            },
+            "urgency": {
+              "type": "string",
+              "description": "The urgency level of the alert: low, high, or critical"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "overcrowded": {
+        "name": "overcrowded",
+        "title": "Emergency Room Overcrowded",
+        "description": "Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients",
+        "data": {
+          "type": "object",
+          "properties": {
+            "currentCount": {
+              "type": "number",
+              "description": "The current number of patients in the emergency room"
+            },
+            "capacity": {
+              "type": "number",
+              "description": "The maximum safe capacity of the emergency room"
+            }
+          }
+        }
+      }
+    }
+  }
+]

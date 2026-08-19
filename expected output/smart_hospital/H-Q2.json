@@ -1,0 +1,64 @@
+[
+  {
+    "id": "5200000000000001",
+    "type": "tab",
+    "label": "H-Q2 - Low Stock to Order Medication",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "5200000000000002",
+    "type": "system-event-node",
+    "z": "5200000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "lowStock",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/medicationdispenser\", \"output\": {\"type\": \"object\", \"properties\": {\"medication\": {\"type\": \"string\", \"description\": \"The name of the medication that is running low\"}, \"remaining\": {\"type\": \"number\", \"description\": \"The number of doses remaining in the dispenser\"}}}, \"description\": \"Fires when a medication in the bedside dispenser is running low and needs restocking from the pharmacy\", \"title\": \"Low Medication Stock\", \"event\": \"lowStock\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5200000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "5200000000000003",
+    "type": "function",
+    "z": "5200000000000001",
+    "name": "Build orderMedication params",
+    "func": "msg.payload = {\n  medication: msg.payload.medication,\n  quantity: 50\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5200000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "5200000000000004",
+    "type": "system-action-node",
+    "z": "5200000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "orderMedication",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/pharmacysystem\", \"params\": {\"medication\": \"string\", \"quantity\": \"number\", \"ward\": \"string\"}, \"description\": \"Places an order with the central pharmacy to prepare and deliver medication to a hospital ward\", \"title\": \"Order Medication\", \"action\": \"orderMedication\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

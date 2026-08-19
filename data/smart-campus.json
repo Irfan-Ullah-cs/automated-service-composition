@@ -1,0 +1,971 @@
+[
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/accesscontrol",
+    "title": "AccessControl",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "lockDoor": {
+        "name": "lockDoor",
+        "title": "Lock Door",
+        "description": "Locks a specific campus building entrance or laboratory door to prevent unauthorized entry",
+        "input": {
+          "type": "string",
+          "description": "The identifier of the door or building entrance to lock"
+        }
+      },
+      "unlockDoor": {
+        "name": "unlockDoor",
+        "title": "Unlock Door",
+        "description": "Unlocks a specific campus building entrance or laboratory door to allow authorized access",
+        "input": {
+          "type": "string",
+          "description": "The identifier of the door or building entrance to unlock"
+        }
+      }
+    },
+    "events": {
+      "unauthorizedAccess": {
+        "name": "unauthorizedAccess",
+        "title": "Unauthorized Access Attempt",
+        "description": "Fires when a person attempts to enter a campus building or restricted laboratory without a valid student or staff badge",
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The building entrance or door where the unauthorized attempt was made"
+            },
+            "badgeId": {
+              "type": "string",
+              "description": "The badge identifier used in the failed access attempt"
+            },
+            "timestamp": {
+              "type": "string",
+              "description": "The time when the unauthorized access was attempted"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/parkingsystem",
+    "title": "ParkingSystem",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "updateDisplay": {
+        "name": "updateDisplay",
+        "title": "Update Parking Display",
+        "description": "Updates the electronic sign at the campus car park entrance to show the current number of available spaces in a zone",
+        "input": {
+          "type": "object",
+          "properties": {
+            "availableSpaces": {
+              "type": "number",
+              "description": "The number of available parking spaces to display"
+            },
+            "zone": {
+              "type": "string",
+              "description": "The car park zone whose sign should be updated"
+            }
+          }
+        }
+      },
+      "closeBarrier": {
+        "name": "closeBarrier",
+        "title": "Close Barrier",
+        "description": "Lowers the entry barrier at a car park zone to prevent more vehicles from entering when the zone is full",
+        "input": {
+          "type": "string",
+          "description": "The car park zone identifier whose entry barrier should be closed"
+        }
+      }
+    },
+    "events": {
+      "parkingFull": {
+        "name": "parkingFull",
+        "title": "Parking Zone Full",
+        "description": "Fires when a campus car park zone has no remaining spaces, requiring the entry barrier to close and signs to redirect drivers",
+        "data": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "type": "string",
+              "description": "The car park zone that has become full"
+            },
+            "totalSpaces": {
+              "type": "number",
+              "description": "The total capacity of the zone that is now full"
+            }
+          }
+        }
+      },
+      "parkingAvailable": {
+        "name": "parkingAvailable",
+        "title": "Parking Space Available",
+        "description": "Fires when a car park zone that was previously full now has available spaces again, allowing the barrier to reopen",
+        "data": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "type": "string",
+              "description": "The car park zone where spaces have become available"
+            },
+            "availableSpaces": {
+              "type": "number",
+              "description": "The number of spaces that have become available"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/airqualitysensor",
+    "title": "AirQualitySensor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {},
+    "events": {
+      "pollutionAlert": {
+        "name": "pollutionAlert",
+        "title": "Pollution Alert",
+        "description": "Fires when outdoor air pollution or CO2 levels on campus grounds exceed safe limits, reporting the pollutant type and affected area",
+        "data": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "number",
+              "description": "The measured pollution level as a numeric index"
+            },
+            "location": {
+              "type": "string",
+              "description": "The area of campus where the pollution was detected"
+            },
+            "pollutant": {
+              "type": "string",
+              "description": "The type of pollutant detected, for example CO2, particulate matter, or nitrogen dioxide"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/hvac",
+    "title": "HVAC",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "setTemperature": {
+        "name": "setTemperature",
+        "title": "Set Building Temperature",
+        "description": "Sets the target temperature for the central heating and cooling system of a campus building",
+        "input": {
+          "type": "object",
+          "properties": {
+            "building": {
+              "type": "string",
+              "description": "The name or identifier of the campus building to adjust"
+            },
+            "target": {
+              "type": "number",
+              "description": "The desired temperature in degrees Celsius"
+            }
+          }
+        }
+      },
+      "setVentilation": {
+        "name": "setVentilation",
+        "title": "Set Ventilation Level",
+        "description": "Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises",
+        "input": {
+          "type": "object",
+          "properties": {
+            "building": {
+              "type": "string",
+              "description": "The name or identifier of the campus building to ventilate"
+            },
+            "level": {
+              "type": "string",
+              "description": "The ventilation intensity to set: low, medium, high, or maximum"
+            }
+          }
+        }
+      },
+      "turnOn": {
+        "name": "turnOn",
+        "title": "Turn On",
+        "description": "Turns on the HVAC system for a campus building, for example when a lecture room becomes occupied",
+        "input": {
+          "type": "string",
+          "description": "The name or identifier of the campus building whose HVAC should be turned on"
+        }
+      },
+      "turnOff": {
+        "name": "turnOff",
+        "title": "Turn Off",
+        "description": "Turns off the HVAC system for a campus building when it is no longer occupied",
+        "input": {
+          "type": "string",
+          "description": "The name or identifier of the campus building whose HVAC should be turned off"
+        }
+      }
+    },
+    "events": {}
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/lectureroom",
+    "title": "LectureRoom",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "adjustLighting": {
+        "name": "adjustLighting",
+        "title": "Adjust Room Lighting",
+        "description": "Sets the lighting level in a lecture room to a specified brightness, for example brightening when students arrive or dimming for a presentation",
+        "input": {
+          "type": "object",
+          "properties": {
+            "roomId": {
+              "type": "string",
+              "description": "The identifier of the lecture room whose lighting should be adjusted"
+            },
+            "level": {
+              "type": "number",
+              "description": "The brightness level as a percentage between 0 and 100"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "roomOccupied": {
+        "name": "roomOccupied",
+        "title": "Room Occupied",
+        "description": "Fires when students or staff enter a lecture room and it becomes occupied, reporting how many people are present",
+        "data": {
+          "type": "object",
+          "properties": {
+            "roomId": {
+              "type": "string",
+              "description": "The identifier of the lecture room that is now occupied"
+            },
+            "occupancy": {
+              "type": "number",
+              "description": "The number of people currently in the room"
+            }
+          }
+        }
+      },
+      "roomVacated": {
+        "name": "roomVacated",
+        "title": "Room Vacated",
+        "description": "Fires when a lecture room becomes empty after students and staff have left, allowing lights and HVAC to be switched off",
+        "data": {
+          "type": "object",
+          "properties": {
+            "roomId": {
+              "type": "string",
+              "description": "The identifier of the lecture room that is now empty"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/librarysystem",
+    "title": "LibrarySystem",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "sendReminder": {
+        "name": "sendReminder",
+        "title": "Send Overdue Reminder",
+        "description": "Sends an overdue loan reminder message to a student who has not returned a library book or resource",
+        "input": {
+          "type": "object",
+          "properties": {
+            "studentId": {
+              "type": "string",
+              "description": "The identifier of the student to send the reminder to"
+            },
+            "message": {
+              "type": "string",
+              "description": "The reminder message content, for example which book is overdue and by how many days"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "bookOverdue": {
+        "name": "bookOverdue",
+        "title": "Book Overdue",
+        "description": "Fires when a student has not returned a library book or resource by the due date, reporting how many days overdue it is",
+        "data": {
+          "type": "object",
+          "properties": {
+            "studentId": {
+              "type": "string",
+              "description": "The identifier of the student who has not returned the item"
+            },
+            "bookId": {
+              "type": "string",
+              "description": "The identifier of the overdue book or resource"
+            },
+            "daysOverdue": {
+              "type": "number",
+              "description": "The number of days since the return deadline passed"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/securitysystem",
+    "title": "SecuritySystem",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "alertSecurity": {
+        "name": "alertSecurity",
+        "title": "Alert Security",
+        "description": "Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location",
+        "input": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "The type of incident requiring security attention, for example intruder, leak, or equipment fault"
+            },
+            "location": {
+              "type": "string",
+              "description": "The building or area where the security team should respond"
+            }
+          }
+        }
+      },
+      "lockCampus": {
+        "name": "lockCampus",
+        "title": "Lock Campus Zone",
+        "description": "Triggers a lockdown of a specified campus zone, locking all access points to contain a serious security incident",
+        "input": {
+          "type": "string",
+          "description": "The campus zone or building to lock down"
+        }
+      }
+    },
+    "events": {
+      "intruderDetected": {
+        "name": "intruderDetected",
+        "title": "Intruder Detected",
+        "description": "Fires when the campus security system detects an unauthorized person in a restricted area of the university",
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The building or area where the intruder was detected"
+            },
+            "timestamp": {
+              "type": "string",
+              "description": "The time at which the intruder was detected"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/smartdisplay",
+    "title": "SmartDisplay",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "showAnnouncement": {
+        "name": "showAnnouncement",
+        "title": "Show Announcement",
+        "description": "Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures",
+        "input": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "description": "The announcement text to display on the board"
+            },
+            "location": {
+              "type": "string",
+              "description": "The campus location of the display board to update, for example library entrance or main canteen"
+            }
+          }
+        }
+      },
+      "clearDisplay": {
+        "name": "clearDisplay",
+        "title": "Clear Display",
+        "description": "Clears the current message from a campus announcement board and returns it to idle mode",
+        "input": {
+          "type": "string",
+          "description": "The campus location of the display board to clear"
+        }
+      }
+    },
+    "events": {}
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/energysensor",
+    "title": "EnergySensor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {},
+    "events": {
+      "highConsumption": {
+        "name": "highConsumption",
+        "title": "High Energy Consumption",
+        "description": "Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault",
+        "data": {
+          "type": "object",
+          "properties": {
+            "building": {
+              "type": "string",
+              "description": "The campus building where high energy consumption was detected"
+            },
+            "level": {
+              "type": "number",
+              "description": "The current energy consumption level in kilowatts"
+            },
+            "threshold": {
+              "type": "number",
+              "description": "The maximum allowed energy consumption level in kilowatts"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/watersensor",
+    "title": "WaterSensor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {},
+    "events": {
+      "leakDetected": {
+        "name": "leakDetected",
+        "title": "Water Leak Detected",
+        "description": "Fires when water leakage is detected in a campus building such as a burst pipe or overflowing drain, reporting the location and severity",
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The building and area where the water leak was detected"
+            },
+            "severity": {
+              "type": "string",
+              "description": "How serious the leak is: minor, moderate, or major"
+            }
+          }
+        }
+      },
+      "highFlowDetected": {
+        "name": "highFlowDetected",
+        "title": "Abnormally High Water Flow",
+        "description": "Fires when water consumption in a campus building is abnormally high over a period of time, suggesting a running tap or undetected pipe fault",
+        "data": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string",
+              "description": "The building or area with the abnormal water flow"
+            },
+            "flowRate": {
+              "type": "number",
+              "description": "The measured water flow rate in litres per minute"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/elevatorsystem",
+    "title": "ElevatorSystem",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "disableElevator": {
+        "name": "disableElevator",
+        "title": "Disable Elevator",
+        "description": "Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired",
+        "input": {
+          "type": "string",
+          "description": "The identifier of the elevator to disable"
+        }
+      },
+      "enableElevator": {
+        "name": "enableElevator",
+        "title": "Enable Elevator",
+        "description": "Returns a campus elevator to service after it has been inspected and repaired",
+        "input": {
+          "type": "string",
+          "description": "The identifier of the elevator to re-enable"
+        }
+      }
+    },
+    "events": {
+      "elevatorFault": {
+        "name": "elevatorFault",
+        "title": "Elevator Fault Detected",
+        "description": "Fires when a campus building elevator develops a mechanical or software fault and needs to be taken out of service",
+        "data": {
+          "type": "object",
+          "properties": {
+            "elevatorId": {
+              "type": "string",
+              "description": "The identifier of the elevator that has developed a fault"
+            },
+            "location": {
+              "type": "string",
+              "description": "The building and floor where the faulty elevator is located"
+            },
+            "faultType": {
+              "type": "string",
+              "description": "The type of fault detected, for example door fault, mechanical failure, or software error"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/wifisystem",
+    "title": "WiFiSystem",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "prioritiseTraffic": {
+        "name": "prioritiseTraffic",
+        "title": "Prioritise Network Traffic",
+        "description": "Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested",
+        "input": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "type": "string",
+              "description": "The campus zone or building where traffic should be prioritised"
+            },
+            "priority": {
+              "type": "string",
+              "description": "The type of traffic to prioritise, for example academic, streaming, or emergency"
+            }
+          }
+        }
+      },
+      "broadcastMessage": {
+        "name": "broadcastMessage",
+        "title": "Broadcast Network Message",
+        "description": "Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure",
+        "input": {
+          "type": "string",
+          "description": "The message to broadcast to all connected campus devices"
+        }
+      }
+    },
+    "events": {
+      "networkCongestion": {
+        "name": "networkCongestion",
+        "title": "Network Congestion Detected",
+        "description": "Fires when the campus Wi-Fi in a zone is overloaded and network utilization has exceeded the safe threshold, degrading connection quality for students and staff",
+        "data": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "type": "string",
+              "description": "The campus zone or building where network congestion is occurring"
+            },
+            "utilizationPercent": {
+              "type": "number",
+              "description": "The current network utilization as a percentage of total capacity"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/printingsystem",
+    "title": "PrintingSystem",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "alertMaintenance": {
+        "name": "alertMaintenance",
+        "title": "Alert Maintenance",
+        "description": "Submits a maintenance request to campus facilities staff to fix a printer fault such as a paper jam or toner replacement",
+        "input": {
+          "type": "object",
+          "properties": {
+            "printerId": {
+              "type": "string",
+              "description": "The identifier of the printer that needs maintenance"
+            },
+            "issue": {
+              "type": "string",
+              "description": "A description of the fault requiring attention, for example paper jam or toner empty"
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "paperJam": {
+        "name": "paperJam",
+        "title": "Paper Jam",
+        "description": "Fires when a campus printer becomes blocked by a paper jam and cannot continue printing until the jam is cleared",
+        "data": {
+          "type": "object",
+          "properties": {
+            "printerId": {
+              "type": "string",
+              "description": "The identifier of the printer that has jammed"
+            },
+            "location": {
+              "type": "string",
+              "description": "The campus building or room where the jammed printer is located"
+            }
+          }
+        }
+      },
+      "tonerLow": {
+        "name": "tonerLow",
+        "title": "Toner Low",
+        "description": "Fires when a campus printer is running low on toner and will soon be unable to print unless the cartridge is replaced",
+        "data": {
+          "type": "object",
+          "properties": {
+            "printerId": {
+              "type": "string",
+              "description": "The identifier of the printer with low toner"
+            },
+            "remaining": {
+              "type": "number",
+              "description": "The estimated percentage of toner remaining"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/environmentsensor",
+    "title": "EnvironmentSensor",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {},
+    "events": {
+      "temperatureAlert": {
+        "name": "temperatureAlert",
+        "title": "Room Temperature Alert",
+        "description": "Fires when the temperature in a campus lecture room or office rises above or falls below the comfortable working range",
+        "data": {
+          "type": "object",
+          "properties": {
+            "building": {
+              "type": "string",
+              "description": "The campus building where the temperature issue was detected"
+            },
+            "room": {
+              "type": "string",
+              "description": "The specific room or office with the temperature alert"
+            },
+            "temperature": {
+              "type": "number",
+              "description": "The current room temperature in degrees Celsius"
+            }
+          }
+        }
+      },
+      "humidityAlert": {
+        "name": "humidityAlert",
+        "title": "Room Humidity Alert",
+        "description": "Fires when the humidity level in a campus room or office exceeds the comfortable range, which can affect equipment and occupant wellbeing",
+        "data": {
+          "type": "object",
+          "properties": {
+            "building": {
+              "type": "string",
+              "description": "The campus building where the humidity issue was detected"
+            },
+            "room": {
+              "type": "string",
+              "description": "The specific room with the humidity alert"
+            },
+            "humidity": {
+              "type": "number",
+              "description": "The current relative humidity as a percentage"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "@context": [
+      "http://www.w3.org/ns/td"
+    ],
+    "@type": [
+      "Thing"
+    ],
+    "id": "http://localhost:8080/cafeteriapos",
+    "title": "CafeteriaPOS",
+    "securityDefinitions": {
+      "nosec": {
+        "scheme": "nosec"
+      }
+    },
+    "security": [
+      "nosec"
+    ],
+    "actions": {
+      "reorderSupplies": {
+        "name": "reorderSupplies",
+        "title": "Reorder Supplies",
+        "description": "Places an automatic reorder request for a cafeteria food item that has fallen below the minimum stock level",
+        "input": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string",
+              "description": "The name of the food or beverage item to reorder"
+            },
+            "quantity": {
+              "type": "number",
+              "description": "The quantity to reorder"
+            }
+          }
+        }
+      },
+      "displayMenu": {
+        "name": "displayMenu",
+        "title": "Display Menu Update",
+        "description": "Updates the cafeteria menu display to show a message such as item availability, daily specials, or wait time information",
+        "input": {
+          "type": "string",
+          "description": "The message or menu update to display in the cafeteria"
+        }
+      }
+    },
+    "events": {
+      "lowStock": {
+        "name": "lowStock",
+        "title": "Low Stock",
+        "description": "Fires when a cafeteria food or beverage item is running critically low and needs to be reordered before it sells out",
+        "data": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string",
+              "description": "The name of the food or beverage item with low stock"
+            },
+            "remaining": {
+              "type": "number",
+              "description": "The number of units remaining in stock"
+            }
+          }
+        }
+      },
+      "rushHour": {
+        "name": "rushHour",
+        "title": "Cafeteria Rush Hour",
+        "description": "Fires when the number of students in the cafeteria exceeds the comfortable service capacity, indicating a busy period that may require additional staff or queue management",
+        "data": {
+          "type": "object",
+          "properties": {
+            "currentCount": {
+              "type": "number",
+              "description": "The current number of students in the cafeteria"
+            },
+            "capacity": {
+              "type": "number",
+              "description": "The comfortable service capacity of the cafeteria"
+            }
+          }
+        }
+      }
+    }
+  }
+]

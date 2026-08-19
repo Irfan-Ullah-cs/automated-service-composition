@@ -1,0 +1,519 @@
+@prefix td: <https://www.w3.org/2019/wot/td#> .
+@prefix js: <https://www.w3.org/2019/wot/json-schema#> .
+
+<http://localhost:8080/accesscontrol> a td:Thing .
+<http://localhost:8080/accesscontrol> td:title "AccessControl" .
+<http://localhost:8080/accesscontrol> td:hasActionAffordance <http://localhost:8080/accesscontrol/action/lockDoor> .
+<http://localhost:8080/accesscontrol/action/lockDoor> td:name "lockDoor" .
+<http://localhost:8080/accesscontrol/action/lockDoor> td:title "Lock Door" .
+<http://localhost:8080/accesscontrol/action/lockDoor> td:description "Locks a specific campus building entrance or laboratory door to prevent unauthorized entry" .
+<http://localhost:8080/accesscontrol/action/lockDoor> td:hasInputSchema <http://localhost:8080/accesscontrol/action/lockDoor/input> .
+<http://localhost:8080/accesscontrol/action/lockDoor/input> a js:StringSchema .
+<http://localhost:8080/accesscontrol/action/lockDoor/input> td:description "The identifier of the door or building entrance to lock" .
+<http://localhost:8080/accesscontrol> td:hasActionAffordance <http://localhost:8080/accesscontrol/action/unlockDoor> .
+<http://localhost:8080/accesscontrol/action/unlockDoor> td:name "unlockDoor" .
+<http://localhost:8080/accesscontrol/action/unlockDoor> td:title "Unlock Door" .
+<http://localhost:8080/accesscontrol/action/unlockDoor> td:description "Unlocks a specific campus building entrance or laboratory door to allow authorized access" .
+<http://localhost:8080/accesscontrol/action/unlockDoor> td:hasInputSchema <http://localhost:8080/accesscontrol/action/unlockDoor/input> .
+<http://localhost:8080/accesscontrol/action/unlockDoor/input> a js:StringSchema .
+<http://localhost:8080/accesscontrol/action/unlockDoor/input> td:description "The identifier of the door or building entrance to unlock" .
+<http://localhost:8080/accesscontrol> td:hasEventAffordance <http://localhost:8080/accesscontrol/event/unauthorizedAccess> .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess> td:name "unauthorizedAccess" .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess> td:title "Unauthorized Access Attempt" .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess> td:description "Fires when a person attempts to enter a campus building or restricted laboratory without a valid student or staff badge" .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess> td:hasNotificationSchema <http://localhost:8080/accesscontrol/event/unauthorizedAccess/data> .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data> a js:ObjectSchema .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/location> a js:StringSchema .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/location> td:description "The building entrance or door where the unauthorized attempt was made" .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/badgeId> a js:StringSchema .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/badgeId> js:propertyName "badgeId" .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/badgeId> td:description "The badge identifier used in the failed access attempt" .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/timestamp> a js:StringSchema .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/timestamp> js:propertyName "timestamp" .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/timestamp> td:description "The time when the unauthorized access was attempted" .
+<http://localhost:8080/accesscontrol/event/unauthorizedAccess/data> js:properties <http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/location>, <http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/badgeId>, <http://localhost:8080/accesscontrol/event/unauthorizedAccess/data/prop/timestamp> .
+
+<http://localhost:8080/parkingsystem> a td:Thing .
+<http://localhost:8080/parkingsystem> td:title "ParkingSystem" .
+<http://localhost:8080/parkingsystem> td:hasActionAffordance <http://localhost:8080/parkingsystem/action/updateDisplay> .
+<http://localhost:8080/parkingsystem/action/updateDisplay> td:name "updateDisplay" .
+<http://localhost:8080/parkingsystem/action/updateDisplay> td:title "Update Parking Display" .
+<http://localhost:8080/parkingsystem/action/updateDisplay> td:description "Updates the electronic sign at the campus car park entrance to show the current number of available spaces in a zone" .
+<http://localhost:8080/parkingsystem/action/updateDisplay> td:hasInputSchema <http://localhost:8080/parkingsystem/action/updateDisplay/input> .
+<http://localhost:8080/parkingsystem/action/updateDisplay/input> a js:ObjectSchema .
+<http://localhost:8080/parkingsystem/action/updateDisplay/input/prop/availableSpaces> a js:NumberSchema .
+<http://localhost:8080/parkingsystem/action/updateDisplay/input/prop/availableSpaces> js:propertyName "availableSpaces" .
+<http://localhost:8080/parkingsystem/action/updateDisplay/input/prop/availableSpaces> td:description "The number of available parking spaces to display" .
+<http://localhost:8080/parkingsystem/action/updateDisplay/input/prop/zone> a js:StringSchema .
+<http://localhost:8080/parkingsystem/action/updateDisplay/input/prop/zone> js:propertyName "zone" .
+<http://localhost:8080/parkingsystem/action/updateDisplay/input/prop/zone> td:description "The car park zone whose sign should be updated" .
+<http://localhost:8080/parkingsystem/action/updateDisplay/input> js:properties <http://localhost:8080/parkingsystem/action/updateDisplay/input/prop/availableSpaces>, <http://localhost:8080/parkingsystem/action/updateDisplay/input/prop/zone> .
+<http://localhost:8080/parkingsystem> td:hasActionAffordance <http://localhost:8080/parkingsystem/action/closeBarrier> .
+<http://localhost:8080/parkingsystem/action/closeBarrier> td:name "closeBarrier" .
+<http://localhost:8080/parkingsystem/action/closeBarrier> td:title "Close Barrier" .
+<http://localhost:8080/parkingsystem/action/closeBarrier> td:description "Lowers the entry barrier at a car park zone to prevent more vehicles from entering when the zone is full" .
+<http://localhost:8080/parkingsystem/action/closeBarrier> td:hasInputSchema <http://localhost:8080/parkingsystem/action/closeBarrier/input> .
+<http://localhost:8080/parkingsystem/action/closeBarrier/input> a js:StringSchema .
+<http://localhost:8080/parkingsystem/action/closeBarrier/input> td:description "The car park zone identifier whose entry barrier should be closed" .
+<http://localhost:8080/parkingsystem> td:hasEventAffordance <http://localhost:8080/parkingsystem/event/parkingFull> .
+<http://localhost:8080/parkingsystem/event/parkingFull> td:name "parkingFull" .
+<http://localhost:8080/parkingsystem/event/parkingFull> td:title "Parking Zone Full" .
+<http://localhost:8080/parkingsystem/event/parkingFull> td:description "Fires when a campus car park zone has no remaining spaces, requiring the entry barrier to close and signs to redirect drivers" .
+<http://localhost:8080/parkingsystem/event/parkingFull> td:hasNotificationSchema <http://localhost:8080/parkingsystem/event/parkingFull/data> .
+<http://localhost:8080/parkingsystem/event/parkingFull/data> a js:ObjectSchema .
+<http://localhost:8080/parkingsystem/event/parkingFull/data/prop/zone> a js:StringSchema .
+<http://localhost:8080/parkingsystem/event/parkingFull/data/prop/zone> js:propertyName "zone" .
+<http://localhost:8080/parkingsystem/event/parkingFull/data/prop/zone> td:description "The car park zone that has become full" .
+<http://localhost:8080/parkingsystem/event/parkingFull/data/prop/totalSpaces> a js:NumberSchema .
+<http://localhost:8080/parkingsystem/event/parkingFull/data/prop/totalSpaces> js:propertyName "totalSpaces" .
+<http://localhost:8080/parkingsystem/event/parkingFull/data/prop/totalSpaces> td:description "The total capacity of the zone that is now full" .
+<http://localhost:8080/parkingsystem/event/parkingFull/data> js:properties <http://localhost:8080/parkingsystem/event/parkingFull/data/prop/zone>, <http://localhost:8080/parkingsystem/event/parkingFull/data/prop/totalSpaces> .
+<http://localhost:8080/parkingsystem> td:hasEventAffordance <http://localhost:8080/parkingsystem/event/parkingAvailable> .
+<http://localhost:8080/parkingsystem/event/parkingAvailable> td:name "parkingAvailable" .
+<http://localhost:8080/parkingsystem/event/parkingAvailable> td:title "Parking Space Available" .
+<http://localhost:8080/parkingsystem/event/parkingAvailable> td:description "Fires when a car park zone that was previously full now has available spaces again, allowing the barrier to reopen" .
+<http://localhost:8080/parkingsystem/event/parkingAvailable> td:hasNotificationSchema <http://localhost:8080/parkingsystem/event/parkingAvailable/data> .
+<http://localhost:8080/parkingsystem/event/parkingAvailable/data> a js:ObjectSchema .
+<http://localhost:8080/parkingsystem/event/parkingAvailable/data/prop/zone> a js:StringSchema .
+<http://localhost:8080/parkingsystem/event/parkingAvailable/data/prop/zone> js:propertyName "zone" .
+<http://localhost:8080/parkingsystem/event/parkingAvailable/data/prop/zone> td:description "The car park zone where spaces have become available" .
+<http://localhost:8080/parkingsystem/event/parkingAvailable/data/prop/availableSpaces> a js:NumberSchema .
+<http://localhost:8080/parkingsystem/event/parkingAvailable/data/prop/availableSpaces> js:propertyName "availableSpaces" .
+<http://localhost:8080/parkingsystem/event/parkingAvailable/data/prop/availableSpaces> td:description "The number of spaces that have become available" .
+<http://localhost:8080/parkingsystem/event/parkingAvailable/data> js:properties <http://localhost:8080/parkingsystem/event/parkingAvailable/data/prop/zone>, <http://localhost:8080/parkingsystem/event/parkingAvailable/data/prop/availableSpaces> .
+
+<http://localhost:8080/airqualitysensor> a td:Thing .
+<http://localhost:8080/airqualitysensor> td:title "AirQualitySensor" .
+<http://localhost:8080/airqualitysensor> td:hasEventAffordance <http://localhost:8080/airqualitysensor/event/pollutionAlert> .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert> td:name "pollutionAlert" .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert> td:title "Pollution Alert" .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert> td:description "Fires when outdoor air pollution or CO2 levels on campus grounds exceed safe limits, reporting the pollutant type and affected area" .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert> td:hasNotificationSchema <http://localhost:8080/airqualitysensor/event/pollutionAlert/data> .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data> a js:ObjectSchema .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/level> a js:NumberSchema .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/level> js:propertyName "level" .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/level> td:description "The measured pollution level as a numeric index" .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/location> a js:StringSchema .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/location> td:description "The area of campus where the pollution was detected" .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/pollutant> a js:StringSchema .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/pollutant> js:propertyName "pollutant" .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/pollutant> td:description "The type of pollutant detected, for example CO2, particulate matter, or nitrogen dioxide" .
+<http://localhost:8080/airqualitysensor/event/pollutionAlert/data> js:properties <http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/level>, <http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/location>, <http://localhost:8080/airqualitysensor/event/pollutionAlert/data/prop/pollutant> .
+
+<http://localhost:8080/hvac> a td:Thing .
+<http://localhost:8080/hvac> td:title "HVAC" .
+<http://localhost:8080/hvac> td:hasActionAffordance <http://localhost:8080/hvac/action/setTemperature> .
+<http://localhost:8080/hvac/action/setTemperature> td:name "setTemperature" .
+<http://localhost:8080/hvac/action/setTemperature> td:title "Set Building Temperature" .
+<http://localhost:8080/hvac/action/setTemperature> td:description "Sets the target temperature for the central heating and cooling system of a campus building" .
+<http://localhost:8080/hvac/action/setTemperature> td:hasInputSchema <http://localhost:8080/hvac/action/setTemperature/input> .
+<http://localhost:8080/hvac/action/setTemperature/input> a js:ObjectSchema .
+<http://localhost:8080/hvac/action/setTemperature/input/prop/building> a js:StringSchema .
+<http://localhost:8080/hvac/action/setTemperature/input/prop/building> js:propertyName "building" .
+<http://localhost:8080/hvac/action/setTemperature/input/prop/building> td:description "The name or identifier of the campus building to adjust" .
+<http://localhost:8080/hvac/action/setTemperature/input/prop/target> a js:NumberSchema .
+<http://localhost:8080/hvac/action/setTemperature/input/prop/target> js:propertyName "target" .
+<http://localhost:8080/hvac/action/setTemperature/input/prop/target> td:description "The desired temperature in degrees Celsius" .
+<http://localhost:8080/hvac/action/setTemperature/input> js:properties <http://localhost:8080/hvac/action/setTemperature/input/prop/building>, <http://localhost:8080/hvac/action/setTemperature/input/prop/target> .
+<http://localhost:8080/hvac> td:hasActionAffordance <http://localhost:8080/hvac/action/setVentilation> .
+<http://localhost:8080/hvac/action/setVentilation> td:name "setVentilation" .
+<http://localhost:8080/hvac/action/setVentilation> td:title "Set Ventilation Level" .
+<http://localhost:8080/hvac/action/setVentilation> td:description "Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises" .
+<http://localhost:8080/hvac/action/setVentilation> td:hasInputSchema <http://localhost:8080/hvac/action/setVentilation/input> .
+<http://localhost:8080/hvac/action/setVentilation/input> a js:ObjectSchema .
+<http://localhost:8080/hvac/action/setVentilation/input/prop/building> a js:StringSchema .
+<http://localhost:8080/hvac/action/setVentilation/input/prop/building> js:propertyName "building" .
+<http://localhost:8080/hvac/action/setVentilation/input/prop/building> td:description "The name or identifier of the campus building to ventilate" .
+<http://localhost:8080/hvac/action/setVentilation/input/prop/level> a js:StringSchema .
+<http://localhost:8080/hvac/action/setVentilation/input/prop/level> js:propertyName "level" .
+<http://localhost:8080/hvac/action/setVentilation/input/prop/level> td:description "The ventilation intensity to set: low, medium, high, or maximum" .
+<http://localhost:8080/hvac/action/setVentilation/input> js:properties <http://localhost:8080/hvac/action/setVentilation/input/prop/building>, <http://localhost:8080/hvac/action/setVentilation/input/prop/level> .
+<http://localhost:8080/hvac> td:hasActionAffordance <http://localhost:8080/hvac/action/turnOn> .
+<http://localhost:8080/hvac/action/turnOn> td:name "turnOn" .
+<http://localhost:8080/hvac/action/turnOn> td:title "Turn On" .
+<http://localhost:8080/hvac/action/turnOn> td:description "Turns on the HVAC system for a campus building, for example when a lecture room becomes occupied" .
+<http://localhost:8080/hvac/action/turnOn> td:hasInputSchema <http://localhost:8080/hvac/action/turnOn/input> .
+<http://localhost:8080/hvac/action/turnOn/input> a js:StringSchema .
+<http://localhost:8080/hvac/action/turnOn/input> td:description "The name or identifier of the campus building whose HVAC should be turned on" .
+<http://localhost:8080/hvac> td:hasActionAffordance <http://localhost:8080/hvac/action/turnOff> .
+<http://localhost:8080/hvac/action/turnOff> td:name "turnOff" .
+<http://localhost:8080/hvac/action/turnOff> td:title "Turn Off" .
+<http://localhost:8080/hvac/action/turnOff> td:description "Turns off the HVAC system for a campus building when it is no longer occupied" .
+<http://localhost:8080/hvac/action/turnOff> td:hasInputSchema <http://localhost:8080/hvac/action/turnOff/input> .
+<http://localhost:8080/hvac/action/turnOff/input> a js:StringSchema .
+<http://localhost:8080/hvac/action/turnOff/input> td:description "The name or identifier of the campus building whose HVAC should be turned off" .
+
+<http://localhost:8080/lectureroom> a td:Thing .
+<http://localhost:8080/lectureroom> td:title "LectureRoom" .
+<http://localhost:8080/lectureroom> td:hasActionAffordance <http://localhost:8080/lectureroom/action/adjustLighting> .
+<http://localhost:8080/lectureroom/action/adjustLighting> td:name "adjustLighting" .
+<http://localhost:8080/lectureroom/action/adjustLighting> td:title "Adjust Room Lighting" .
+<http://localhost:8080/lectureroom/action/adjustLighting> td:description "Sets the lighting level in a lecture room to a specified brightness, for example brightening when students arrive or dimming for a presentation" .
+<http://localhost:8080/lectureroom/action/adjustLighting> td:hasInputSchema <http://localhost:8080/lectureroom/action/adjustLighting/input> .
+<http://localhost:8080/lectureroom/action/adjustLighting/input> a js:ObjectSchema .
+<http://localhost:8080/lectureroom/action/adjustLighting/input/prop/roomId> a js:StringSchema .
+<http://localhost:8080/lectureroom/action/adjustLighting/input/prop/roomId> js:propertyName "roomId" .
+<http://localhost:8080/lectureroom/action/adjustLighting/input/prop/roomId> td:description "The identifier of the lecture room whose lighting should be adjusted" .
+<http://localhost:8080/lectureroom/action/adjustLighting/input/prop/level> a js:NumberSchema .
+<http://localhost:8080/lectureroom/action/adjustLighting/input/prop/level> js:propertyName "level" .
+<http://localhost:8080/lectureroom/action/adjustLighting/input/prop/level> td:description "The brightness level as a percentage between 0 and 100" .
+<http://localhost:8080/lectureroom/action/adjustLighting/input> js:properties <http://localhost:8080/lectureroom/action/adjustLighting/input/prop/roomId>, <http://localhost:8080/lectureroom/action/adjustLighting/input/prop/level> .
+<http://localhost:8080/lectureroom> td:hasEventAffordance <http://localhost:8080/lectureroom/event/roomOccupied> .
+<http://localhost:8080/lectureroom/event/roomOccupied> td:name "roomOccupied" .
+<http://localhost:8080/lectureroom/event/roomOccupied> td:title "Room Occupied" .
+<http://localhost:8080/lectureroom/event/roomOccupied> td:description "Fires when students or staff enter a lecture room and it becomes occupied, reporting how many people are present" .
+<http://localhost:8080/lectureroom/event/roomOccupied> td:hasNotificationSchema <http://localhost:8080/lectureroom/event/roomOccupied/data> .
+<http://localhost:8080/lectureroom/event/roomOccupied/data> a js:ObjectSchema .
+<http://localhost:8080/lectureroom/event/roomOccupied/data/prop/roomId> a js:StringSchema .
+<http://localhost:8080/lectureroom/event/roomOccupied/data/prop/roomId> js:propertyName "roomId" .
+<http://localhost:8080/lectureroom/event/roomOccupied/data/prop/roomId> td:description "The identifier of the lecture room that is now occupied" .
+<http://localhost:8080/lectureroom/event/roomOccupied/data/prop/occupancy> a js:NumberSchema .
+<http://localhost:8080/lectureroom/event/roomOccupied/data/prop/occupancy> js:propertyName "occupancy" .
+<http://localhost:8080/lectureroom/event/roomOccupied/data/prop/occupancy> td:description "The number of people currently in the room" .
+<http://localhost:8080/lectureroom/event/roomOccupied/data> js:properties <http://localhost:8080/lectureroom/event/roomOccupied/data/prop/roomId>, <http://localhost:8080/lectureroom/event/roomOccupied/data/prop/occupancy> .
+<http://localhost:8080/lectureroom> td:hasEventAffordance <http://localhost:8080/lectureroom/event/roomVacated> .
+<http://localhost:8080/lectureroom/event/roomVacated> td:name "roomVacated" .
+<http://localhost:8080/lectureroom/event/roomVacated> td:title "Room Vacated" .
+<http://localhost:8080/lectureroom/event/roomVacated> td:description "Fires when a lecture room becomes empty after students and staff have left, allowing lights and HVAC to be switched off" .
+<http://localhost:8080/lectureroom/event/roomVacated> td:hasNotificationSchema <http://localhost:8080/lectureroom/event/roomVacated/data> .
+<http://localhost:8080/lectureroom/event/roomVacated/data> a js:ObjectSchema .
+<http://localhost:8080/lectureroom/event/roomVacated/data/prop/roomId> a js:StringSchema .
+<http://localhost:8080/lectureroom/event/roomVacated/data/prop/roomId> js:propertyName "roomId" .
+<http://localhost:8080/lectureroom/event/roomVacated/data/prop/roomId> td:description "The identifier of the lecture room that is now empty" .
+<http://localhost:8080/lectureroom/event/roomVacated/data> js:properties <http://localhost:8080/lectureroom/event/roomVacated/data/prop/roomId> .
+
+<http://localhost:8080/librarysystem> a td:Thing .
+<http://localhost:8080/librarysystem> td:title "LibrarySystem" .
+<http://localhost:8080/librarysystem> td:hasActionAffordance <http://localhost:8080/librarysystem/action/sendReminder> .
+<http://localhost:8080/librarysystem/action/sendReminder> td:name "sendReminder" .
+<http://localhost:8080/librarysystem/action/sendReminder> td:title "Send Overdue Reminder" .
+<http://localhost:8080/librarysystem/action/sendReminder> td:description "Sends an overdue loan reminder message to a student who has not returned a library book or resource" .
+<http://localhost:8080/librarysystem/action/sendReminder> td:hasInputSchema <http://localhost:8080/librarysystem/action/sendReminder/input> .
+<http://localhost:8080/librarysystem/action/sendReminder/input> a js:ObjectSchema .
+<http://localhost:8080/librarysystem/action/sendReminder/input/prop/studentId> a js:StringSchema .
+<http://localhost:8080/librarysystem/action/sendReminder/input/prop/studentId> js:propertyName "studentId" .
+<http://localhost:8080/librarysystem/action/sendReminder/input/prop/studentId> td:description "The identifier of the student to send the reminder to" .
+<http://localhost:8080/librarysystem/action/sendReminder/input/prop/message> a js:StringSchema .
+<http://localhost:8080/librarysystem/action/sendReminder/input/prop/message> js:propertyName "message" .
+<http://localhost:8080/librarysystem/action/sendReminder/input/prop/message> td:description "The reminder message content, for example which book is overdue and by how many days" .
+<http://localhost:8080/librarysystem/action/sendReminder/input> js:properties <http://localhost:8080/librarysystem/action/sendReminder/input/prop/studentId>, <http://localhost:8080/librarysystem/action/sendReminder/input/prop/message> .
+<http://localhost:8080/librarysystem> td:hasEventAffordance <http://localhost:8080/librarysystem/event/bookOverdue> .
+<http://localhost:8080/librarysystem/event/bookOverdue> td:name "bookOverdue" .
+<http://localhost:8080/librarysystem/event/bookOverdue> td:title "Book Overdue" .
+<http://localhost:8080/librarysystem/event/bookOverdue> td:description "Fires when a student has not returned a library book or resource by the due date, reporting how many days overdue it is" .
+<http://localhost:8080/librarysystem/event/bookOverdue> td:hasNotificationSchema <http://localhost:8080/librarysystem/event/bookOverdue/data> .
+<http://localhost:8080/librarysystem/event/bookOverdue/data> a js:ObjectSchema .
+<http://localhost:8080/librarysystem/event/bookOverdue/data/prop/studentId> a js:StringSchema .
+<http://localhost:8080/librarysystem/event/bookOverdue/data/prop/studentId> js:propertyName "studentId" .
+<http://localhost:8080/librarysystem/event/bookOverdue/data/prop/studentId> td:description "The identifier of the student who has not returned the item" .
+<http://localhost:8080/librarysystem/event/bookOverdue/data/prop/bookId> a js:StringSchema .
+<http://localhost:8080/librarysystem/event/bookOverdue/data/prop/bookId> js:propertyName "bookId" .
+<http://localhost:8080/librarysystem/event/bookOverdue/data/prop/bookId> td:description "The identifier of the overdue book or resource" .
+<http://localhost:8080/librarysystem/event/bookOverdue/data/prop/daysOverdue> a js:NumberSchema .
+<http://localhost:8080/librarysystem/event/bookOverdue/data/prop/daysOverdue> js:propertyName "daysOverdue" .
+<http://localhost:8080/librarysystem/event/bookOverdue/data/prop/daysOverdue> td:description "The number of days since the return deadline passed" .
+<http://localhost:8080/librarysystem/event/bookOverdue/data> js:properties <http://localhost:8080/librarysystem/event/bookOverdue/data/prop/studentId>, <http://localhost:8080/librarysystem/event/bookOverdue/data/prop/bookId>, <http://localhost:8080/librarysystem/event/bookOverdue/data/prop/daysOverdue> .
+
+<http://localhost:8080/securitysystem> a td:Thing .
+<http://localhost:8080/securitysystem> td:title "SecuritySystem" .
+<http://localhost:8080/securitysystem> td:hasActionAffordance <http://localhost:8080/securitysystem/action/alertSecurity> .
+<http://localhost:8080/securitysystem/action/alertSecurity> td:name "alertSecurity" .
+<http://localhost:8080/securitysystem/action/alertSecurity> td:title "Alert Security" .
+<http://localhost:8080/securitysystem/action/alertSecurity> td:description "Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location" .
+<http://localhost:8080/securitysystem/action/alertSecurity> td:hasInputSchema <http://localhost:8080/securitysystem/action/alertSecurity/input> .
+<http://localhost:8080/securitysystem/action/alertSecurity/input> a js:ObjectSchema .
+<http://localhost:8080/securitysystem/action/alertSecurity/input/prop/type> a js:StringSchema .
+<http://localhost:8080/securitysystem/action/alertSecurity/input/prop/type> js:propertyName "type" .
+<http://localhost:8080/securitysystem/action/alertSecurity/input/prop/type> td:description "The type of incident requiring security attention, for example intruder, leak, or equipment fault" .
+<http://localhost:8080/securitysystem/action/alertSecurity/input/prop/location> a js:StringSchema .
+<http://localhost:8080/securitysystem/action/alertSecurity/input/prop/location> js:propertyName "location" .
+<http://localhost:8080/securitysystem/action/alertSecurity/input/prop/location> td:description "The building or area where the security team should respond" .
+<http://localhost:8080/securitysystem/action/alertSecurity/input> js:properties <http://localhost:8080/securitysystem/action/alertSecurity/input/prop/type>, <http://localhost:8080/securitysystem/action/alertSecurity/input/prop/location> .
+<http://localhost:8080/securitysystem> td:hasActionAffordance <http://localhost:8080/securitysystem/action/lockCampus> .
+<http://localhost:8080/securitysystem/action/lockCampus> td:name "lockCampus" .
+<http://localhost:8080/securitysystem/action/lockCampus> td:title "Lock Campus Zone" .
+<http://localhost:8080/securitysystem/action/lockCampus> td:description "Triggers a lockdown of a specified campus zone, locking all access points to contain a serious security incident" .
+<http://localhost:8080/securitysystem/action/lockCampus> td:hasInputSchema <http://localhost:8080/securitysystem/action/lockCampus/input> .
+<http://localhost:8080/securitysystem/action/lockCampus/input> a js:StringSchema .
+<http://localhost:8080/securitysystem/action/lockCampus/input> td:description "The campus zone or building to lock down" .
+<http://localhost:8080/securitysystem> td:hasEventAffordance <http://localhost:8080/securitysystem/event/intruderDetected> .
+<http://localhost:8080/securitysystem/event/intruderDetected> td:name "intruderDetected" .
+<http://localhost:8080/securitysystem/event/intruderDetected> td:title "Intruder Detected" .
+<http://localhost:8080/securitysystem/event/intruderDetected> td:description "Fires when the campus security system detects an unauthorized person in a restricted area of the university" .
+<http://localhost:8080/securitysystem/event/intruderDetected> td:hasNotificationSchema <http://localhost:8080/securitysystem/event/intruderDetected/data> .
+<http://localhost:8080/securitysystem/event/intruderDetected/data> a js:ObjectSchema .
+<http://localhost:8080/securitysystem/event/intruderDetected/data/prop/location> a js:StringSchema .
+<http://localhost:8080/securitysystem/event/intruderDetected/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/securitysystem/event/intruderDetected/data/prop/location> td:description "The building or area where the intruder was detected" .
+<http://localhost:8080/securitysystem/event/intruderDetected/data/prop/timestamp> a js:StringSchema .
+<http://localhost:8080/securitysystem/event/intruderDetected/data/prop/timestamp> js:propertyName "timestamp" .
+<http://localhost:8080/securitysystem/event/intruderDetected/data/prop/timestamp> td:description "The time at which the intruder was detected" .
+<http://localhost:8080/securitysystem/event/intruderDetected/data> js:properties <http://localhost:8080/securitysystem/event/intruderDetected/data/prop/location>, <http://localhost:8080/securitysystem/event/intruderDetected/data/prop/timestamp> .
+
+<http://localhost:8080/smartdisplay> a td:Thing .
+<http://localhost:8080/smartdisplay> td:title "SmartDisplay" .
+<http://localhost:8080/smartdisplay> td:hasActionAffordance <http://localhost:8080/smartdisplay/action/showAnnouncement> .
+<http://localhost:8080/smartdisplay/action/showAnnouncement> td:name "showAnnouncement" .
+<http://localhost:8080/smartdisplay/action/showAnnouncement> td:title "Show Announcement" .
+<http://localhost:8080/smartdisplay/action/showAnnouncement> td:description "Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures" .
+<http://localhost:8080/smartdisplay/action/showAnnouncement> td:hasInputSchema <http://localhost:8080/smartdisplay/action/showAnnouncement/input> .
+<http://localhost:8080/smartdisplay/action/showAnnouncement/input> a js:ObjectSchema .
+<http://localhost:8080/smartdisplay/action/showAnnouncement/input/prop/message> a js:StringSchema .
+<http://localhost:8080/smartdisplay/action/showAnnouncement/input/prop/message> js:propertyName "message" .
+<http://localhost:8080/smartdisplay/action/showAnnouncement/input/prop/message> td:description "The announcement text to display on the board" .
+<http://localhost:8080/smartdisplay/action/showAnnouncement/input/prop/location> a js:StringSchema .
+<http://localhost:8080/smartdisplay/action/showAnnouncement/input/prop/location> js:propertyName "location" .
+<http://localhost:8080/smartdisplay/action/showAnnouncement/input/prop/location> td:description "The campus location of the display board to update, for example library entrance or main canteen" .
+<http://localhost:8080/smartdisplay/action/showAnnouncement/input> js:properties <http://localhost:8080/smartdisplay/action/showAnnouncement/input/prop/message>, <http://localhost:8080/smartdisplay/action/showAnnouncement/input/prop/location> .
+<http://localhost:8080/smartdisplay> td:hasActionAffordance <http://localhost:8080/smartdisplay/action/clearDisplay> .
+<http://localhost:8080/smartdisplay/action/clearDisplay> td:name "clearDisplay" .
+<http://localhost:8080/smartdisplay/action/clearDisplay> td:title "Clear Display" .
+<http://localhost:8080/smartdisplay/action/clearDisplay> td:description "Clears the current message from a campus announcement board and returns it to idle mode" .
+<http://localhost:8080/smartdisplay/action/clearDisplay> td:hasInputSchema <http://localhost:8080/smartdisplay/action/clearDisplay/input> .
+<http://localhost:8080/smartdisplay/action/clearDisplay/input> a js:StringSchema .
+<http://localhost:8080/smartdisplay/action/clearDisplay/input> td:description "The campus location of the display board to clear" .
+
+<http://localhost:8080/energysensor> a td:Thing .
+<http://localhost:8080/energysensor> td:title "EnergySensor" .
+<http://localhost:8080/energysensor> td:hasEventAffordance <http://localhost:8080/energysensor/event/highConsumption> .
+<http://localhost:8080/energysensor/event/highConsumption> td:name "highConsumption" .
+<http://localhost:8080/energysensor/event/highConsumption> td:title "High Energy Consumption" .
+<http://localhost:8080/energysensor/event/highConsumption> td:description "Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault" .
+<http://localhost:8080/energysensor/event/highConsumption> td:hasNotificationSchema <http://localhost:8080/energysensor/event/highConsumption/data> .
+<http://localhost:8080/energysensor/event/highConsumption/data> a js:ObjectSchema .
+<http://localhost:8080/energysensor/event/highConsumption/data/prop/building> a js:StringSchema .
+<http://localhost:8080/energysensor/event/highConsumption/data/prop/building> js:propertyName "building" .
+<http://localhost:8080/energysensor/event/highConsumption/data/prop/building> td:description "The campus building where high energy consumption was detected" .
+<http://localhost:8080/energysensor/event/highConsumption/data/prop/level> a js:NumberSchema .
+<http://localhost:8080/energysensor/event/highConsumption/data/prop/level> js:propertyName "level" .
+<http://localhost:8080/energysensor/event/highConsumption/data/prop/level> td:description "The current energy consumption level in kilowatts" .
+<http://localhost:8080/energysensor/event/highConsumption/data/prop/threshold> a js:NumberSchema .
+<http://localhost:8080/energysensor/event/highConsumption/data/prop/threshold> js:propertyName "threshold" .
+<http://localhost:8080/energysensor/event/highConsumption/data/prop/threshold> td:description "The maximum allowed energy consumption level in kilowatts" .
+<http://localhost:8080/energysensor/event/highConsumption/data> js:properties <http://localhost:8080/energysensor/event/highConsumption/data/prop/building>, <http://localhost:8080/energysensor/event/highConsumption/data/prop/level>, <http://localhost:8080/energysensor/event/highConsumption/data/prop/threshold> .
+
+<http://localhost:8080/watersensor> a td:Thing .
+<http://localhost:8080/watersensor> td:title "WaterSensor" .
+<http://localhost:8080/watersensor> td:hasEventAffordance <http://localhost:8080/watersensor/event/leakDetected> .
+<http://localhost:8080/watersensor/event/leakDetected> td:name "leakDetected" .
+<http://localhost:8080/watersensor/event/leakDetected> td:title "Water Leak Detected" .
+<http://localhost:8080/watersensor/event/leakDetected> td:description "Fires when water leakage is detected in a campus building such as a burst pipe or overflowing drain, reporting the location and severity" .
+<http://localhost:8080/watersensor/event/leakDetected> td:hasNotificationSchema <http://localhost:8080/watersensor/event/leakDetected/data> .
+<http://localhost:8080/watersensor/event/leakDetected/data> a js:ObjectSchema .
+<http://localhost:8080/watersensor/event/leakDetected/data/prop/location> a js:StringSchema .
+<http://localhost:8080/watersensor/event/leakDetected/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/watersensor/event/leakDetected/data/prop/location> td:description "The building and area where the water leak was detected" .
+<http://localhost:8080/watersensor/event/leakDetected/data/prop/severity> a js:StringSchema .
+<http://localhost:8080/watersensor/event/leakDetected/data/prop/severity> js:propertyName "severity" .
+<http://localhost:8080/watersensor/event/leakDetected/data/prop/severity> td:description "How serious the leak is: minor, moderate, or major" .
+<http://localhost:8080/watersensor/event/leakDetected/data> js:properties <http://localhost:8080/watersensor/event/leakDetected/data/prop/location>, <http://localhost:8080/watersensor/event/leakDetected/data/prop/severity> .
+<http://localhost:8080/watersensor> td:hasEventAffordance <http://localhost:8080/watersensor/event/highFlowDetected> .
+<http://localhost:8080/watersensor/event/highFlowDetected> td:name "highFlowDetected" .
+<http://localhost:8080/watersensor/event/highFlowDetected> td:title "Abnormally High Water Flow" .
+<http://localhost:8080/watersensor/event/highFlowDetected> td:description "Fires when water consumption in a campus building is abnormally high over a period of time, suggesting a running tap or undetected pipe fault" .
+<http://localhost:8080/watersensor/event/highFlowDetected> td:hasNotificationSchema <http://localhost:8080/watersensor/event/highFlowDetected/data> .
+<http://localhost:8080/watersensor/event/highFlowDetected/data> a js:ObjectSchema .
+<http://localhost:8080/watersensor/event/highFlowDetected/data/prop/location> a js:StringSchema .
+<http://localhost:8080/watersensor/event/highFlowDetected/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/watersensor/event/highFlowDetected/data/prop/location> td:description "The building or area with the abnormal water flow" .
+<http://localhost:8080/watersensor/event/highFlowDetected/data/prop/flowRate> a js:NumberSchema .
+<http://localhost:8080/watersensor/event/highFlowDetected/data/prop/flowRate> js:propertyName "flowRate" .
+<http://localhost:8080/watersensor/event/highFlowDetected/data/prop/flowRate> td:description "The measured water flow rate in litres per minute" .
+<http://localhost:8080/watersensor/event/highFlowDetected/data> js:properties <http://localhost:8080/watersensor/event/highFlowDetected/data/prop/location>, <http://localhost:8080/watersensor/event/highFlowDetected/data/prop/flowRate> .
+
+<http://localhost:8080/elevatorsystem> a td:Thing .
+<http://localhost:8080/elevatorsystem> td:title "ElevatorSystem" .
+<http://localhost:8080/elevatorsystem> td:hasActionAffordance <http://localhost:8080/elevatorsystem/action/disableElevator> .
+<http://localhost:8080/elevatorsystem/action/disableElevator> td:name "disableElevator" .
+<http://localhost:8080/elevatorsystem/action/disableElevator> td:title "Disable Elevator" .
+<http://localhost:8080/elevatorsystem/action/disableElevator> td:description "Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired" .
+<http://localhost:8080/elevatorsystem/action/disableElevator> td:hasInputSchema <http://localhost:8080/elevatorsystem/action/disableElevator/input> .
+<http://localhost:8080/elevatorsystem/action/disableElevator/input> a js:StringSchema .
+<http://localhost:8080/elevatorsystem/action/disableElevator/input> td:description "The identifier of the elevator to disable" .
+<http://localhost:8080/elevatorsystem> td:hasActionAffordance <http://localhost:8080/elevatorsystem/action/enableElevator> .
+<http://localhost:8080/elevatorsystem/action/enableElevator> td:name "enableElevator" .
+<http://localhost:8080/elevatorsystem/action/enableElevator> td:title "Enable Elevator" .
+<http://localhost:8080/elevatorsystem/action/enableElevator> td:description "Returns a campus elevator to service after it has been inspected and repaired" .
+<http://localhost:8080/elevatorsystem/action/enableElevator> td:hasInputSchema <http://localhost:8080/elevatorsystem/action/enableElevator/input> .
+<http://localhost:8080/elevatorsystem/action/enableElevator/input> a js:StringSchema .
+<http://localhost:8080/elevatorsystem/action/enableElevator/input> td:description "The identifier of the elevator to re-enable" .
+<http://localhost:8080/elevatorsystem> td:hasEventAffordance <http://localhost:8080/elevatorsystem/event/elevatorFault> .
+<http://localhost:8080/elevatorsystem/event/elevatorFault> td:name "elevatorFault" .
+<http://localhost:8080/elevatorsystem/event/elevatorFault> td:title "Elevator Fault Detected" .
+<http://localhost:8080/elevatorsystem/event/elevatorFault> td:description "Fires when a campus building elevator develops a mechanical or software fault and needs to be taken out of service" .
+<http://localhost:8080/elevatorsystem/event/elevatorFault> td:hasNotificationSchema <http://localhost:8080/elevatorsystem/event/elevatorFault/data> .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data> a js:ObjectSchema .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/elevatorId> a js:StringSchema .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/elevatorId> js:propertyName "elevatorId" .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/elevatorId> td:description "The identifier of the elevator that has developed a fault" .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/location> a js:StringSchema .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/location> td:description "The building and floor where the faulty elevator is located" .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/faultType> a js:StringSchema .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/faultType> js:propertyName "faultType" .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/faultType> td:description "The type of fault detected, for example door fault, mechanical failure, or software error" .
+<http://localhost:8080/elevatorsystem/event/elevatorFault/data> js:properties <http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/elevatorId>, <http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/location>, <http://localhost:8080/elevatorsystem/event/elevatorFault/data/prop/faultType> .
+
+<http://localhost:8080/wifisystem> a td:Thing .
+<http://localhost:8080/wifisystem> td:title "WiFiSystem" .
+<http://localhost:8080/wifisystem> td:hasActionAffordance <http://localhost:8080/wifisystem/action/prioritiseTraffic> .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic> td:name "prioritiseTraffic" .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic> td:title "Prioritise Network Traffic" .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic> td:description "Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested" .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic> td:hasInputSchema <http://localhost:8080/wifisystem/action/prioritiseTraffic/input> .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic/input> a js:ObjectSchema .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic/input/prop/zone> a js:StringSchema .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic/input/prop/zone> js:propertyName "zone" .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic/input/prop/zone> td:description "The campus zone or building where traffic should be prioritised" .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic/input/prop/priority> a js:StringSchema .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic/input/prop/priority> js:propertyName "priority" .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic/input/prop/priority> td:description "The type of traffic to prioritise, for example academic, streaming, or emergency" .
+<http://localhost:8080/wifisystem/action/prioritiseTraffic/input> js:properties <http://localhost:8080/wifisystem/action/prioritiseTraffic/input/prop/zone>, <http://localhost:8080/wifisystem/action/prioritiseTraffic/input/prop/priority> .
+<http://localhost:8080/wifisystem> td:hasActionAffordance <http://localhost:8080/wifisystem/action/broadcastMessage> .
+<http://localhost:8080/wifisystem/action/broadcastMessage> td:name "broadcastMessage" .
+<http://localhost:8080/wifisystem/action/broadcastMessage> td:title "Broadcast Network Message" .
+<http://localhost:8080/wifisystem/action/broadcastMessage> td:description "Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure" .
+<http://localhost:8080/wifisystem/action/broadcastMessage> td:hasInputSchema <http://localhost:8080/wifisystem/action/broadcastMessage/input> .
+<http://localhost:8080/wifisystem/action/broadcastMessage/input> a js:StringSchema .
+<http://localhost:8080/wifisystem/action/broadcastMessage/input> td:description "The message to broadcast to all connected campus devices" .
+<http://localhost:8080/wifisystem> td:hasEventAffordance <http://localhost:8080/wifisystem/event/networkCongestion> .
+<http://localhost:8080/wifisystem/event/networkCongestion> td:name "networkCongestion" .
+<http://localhost:8080/wifisystem/event/networkCongestion> td:title "Network Congestion Detected" .
+<http://localhost:8080/wifisystem/event/networkCongestion> td:description "Fires when the campus Wi-Fi in a zone is overloaded and network utilization has exceeded the safe threshold, degrading connection quality for students and staff" .
+<http://localhost:8080/wifisystem/event/networkCongestion> td:hasNotificationSchema <http://localhost:8080/wifisystem/event/networkCongestion/data> .
+<http://localhost:8080/wifisystem/event/networkCongestion/data> a js:ObjectSchema .
+<http://localhost:8080/wifisystem/event/networkCongestion/data/prop/zone> a js:StringSchema .
+<http://localhost:8080/wifisystem/event/networkCongestion/data/prop/zone> js:propertyName "zone" .
+<http://localhost:8080/wifisystem/event/networkCongestion/data/prop/zone> td:description "The campus zone or building where network congestion is occurring" .
+<http://localhost:8080/wifisystem/event/networkCongestion/data/prop/utilizationPercent> a js:NumberSchema .
+<http://localhost:8080/wifisystem/event/networkCongestion/data/prop/utilizationPercent> js:propertyName "utilizationPercent" .
+<http://localhost:8080/wifisystem/event/networkCongestion/data/prop/utilizationPercent> td:description "The current network utilization as a percentage of total capacity" .
+<http://localhost:8080/wifisystem/event/networkCongestion/data> js:properties <http://localhost:8080/wifisystem/event/networkCongestion/data/prop/zone>, <http://localhost:8080/wifisystem/event/networkCongestion/data/prop/utilizationPercent> .
+
+<http://localhost:8080/printingsystem> a td:Thing .
+<http://localhost:8080/printingsystem> td:title "PrintingSystem" .
+<http://localhost:8080/printingsystem> td:hasActionAffordance <http://localhost:8080/printingsystem/action/alertMaintenance> .
+<http://localhost:8080/printingsystem/action/alertMaintenance> td:name "alertMaintenance" .
+<http://localhost:8080/printingsystem/action/alertMaintenance> td:title "Alert Maintenance" .
+<http://localhost:8080/printingsystem/action/alertMaintenance> td:description "Submits a maintenance request to campus facilities staff to fix a printer fault such as a paper jam or toner replacement" .
+<http://localhost:8080/printingsystem/action/alertMaintenance> td:hasInputSchema <http://localhost:8080/printingsystem/action/alertMaintenance/input> .
+<http://localhost:8080/printingsystem/action/alertMaintenance/input> a js:ObjectSchema .
+<http://localhost:8080/printingsystem/action/alertMaintenance/input/prop/printerId> a js:StringSchema .
+<http://localhost:8080/printingsystem/action/alertMaintenance/input/prop/printerId> js:propertyName "printerId" .
+<http://localhost:8080/printingsystem/action/alertMaintenance/input/prop/printerId> td:description "The identifier of the printer that needs maintenance" .
+<http://localhost:8080/printingsystem/action/alertMaintenance/input/prop/issue> a js:StringSchema .
+<http://localhost:8080/printingsystem/action/alertMaintenance/input/prop/issue> js:propertyName "issue" .
+<http://localhost:8080/printingsystem/action/alertMaintenance/input/prop/issue> td:description "A description of the fault requiring attention, for example paper jam or toner empty" .
+<http://localhost:8080/printingsystem/action/alertMaintenance/input> js:properties <http://localhost:8080/printingsystem/action/alertMaintenance/input/prop/printerId>, <http://localhost:8080/printingsystem/action/alertMaintenance/input/prop/issue> .
+<http://localhost:8080/printingsystem> td:hasEventAffordance <http://localhost:8080/printingsystem/event/paperJam> .
+<http://localhost:8080/printingsystem/event/paperJam> td:name "paperJam" .
+<http://localhost:8080/printingsystem/event/paperJam> td:title "Paper Jam" .
+<http://localhost:8080/printingsystem/event/paperJam> td:description "Fires when a campus printer becomes blocked by a paper jam and cannot continue printing until the jam is cleared" .
+<http://localhost:8080/printingsystem/event/paperJam> td:hasNotificationSchema <http://localhost:8080/printingsystem/event/paperJam/data> .
+<http://localhost:8080/printingsystem/event/paperJam/data> a js:ObjectSchema .
+<http://localhost:8080/printingsystem/event/paperJam/data/prop/printerId> a js:StringSchema .
+<http://localhost:8080/printingsystem/event/paperJam/data/prop/printerId> js:propertyName "printerId" .
+<http://localhost:8080/printingsystem/event/paperJam/data/prop/printerId> td:description "The identifier of the printer that has jammed" .
+<http://localhost:8080/printingsystem/event/paperJam/data/prop/location> a js:StringSchema .
+<http://localhost:8080/printingsystem/event/paperJam/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/printingsystem/event/paperJam/data/prop/location> td:description "The campus building or room where the jammed printer is located" .
+<http://localhost:8080/printingsystem/event/paperJam/data> js:properties <http://localhost:8080/printingsystem/event/paperJam/data/prop/printerId>, <http://localhost:8080/printingsystem/event/paperJam/data/prop/location> .
+<http://localhost:8080/printingsystem> td:hasEventAffordance <http://localhost:8080/printingsystem/event/tonerLow> .
+<http://localhost:8080/printingsystem/event/tonerLow> td:name "tonerLow" .
+<http://localhost:8080/printingsystem/event/tonerLow> td:title "Toner Low" .
+<http://localhost:8080/printingsystem/event/tonerLow> td:description "Fires when a campus printer is running low on toner and will soon be unable to print unless the cartridge is replaced" .
+<http://localhost:8080/printingsystem/event/tonerLow> td:hasNotificationSchema <http://localhost:8080/printingsystem/event/tonerLow/data> .
+<http://localhost:8080/printingsystem/event/tonerLow/data> a js:ObjectSchema .
+<http://localhost:8080/printingsystem/event/tonerLow/data/prop/printerId> a js:StringSchema .
+<http://localhost:8080/printingsystem/event/tonerLow/data/prop/printerId> js:propertyName "printerId" .
+<http://localhost:8080/printingsystem/event/tonerLow/data/prop/printerId> td:description "The identifier of the printer with low toner" .
+<http://localhost:8080/printingsystem/event/tonerLow/data/prop/remaining> a js:NumberSchema .
+<http://localhost:8080/printingsystem/event/tonerLow/data/prop/remaining> js:propertyName "remaining" .
+<http://localhost:8080/printingsystem/event/tonerLow/data/prop/remaining> td:description "The estimated percentage of toner remaining" .
+<http://localhost:8080/printingsystem/event/tonerLow/data> js:properties <http://localhost:8080/printingsystem/event/tonerLow/data/prop/printerId>, <http://localhost:8080/printingsystem/event/tonerLow/data/prop/remaining> .
+
+<http://localhost:8080/environmentsensor> a td:Thing .
+<http://localhost:8080/environmentsensor> td:title "EnvironmentSensor" .
+<http://localhost:8080/environmentsensor> td:hasEventAffordance <http://localhost:8080/environmentsensor/event/temperatureAlert> .
+<http://localhost:8080/environmentsensor/event/temperatureAlert> td:name "temperatureAlert" .
+<http://localhost:8080/environmentsensor/event/temperatureAlert> td:title "Room Temperature Alert" .
+<http://localhost:8080/environmentsensor/event/temperatureAlert> td:description "Fires when the temperature in a campus lecture room or office rises above or falls below the comfortable working range" .
+<http://localhost:8080/environmentsensor/event/temperatureAlert> td:hasNotificationSchema <http://localhost:8080/environmentsensor/event/temperatureAlert/data> .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data> a js:ObjectSchema .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/building> a js:StringSchema .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/building> js:propertyName "building" .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/building> td:description "The campus building where the temperature issue was detected" .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/room> a js:StringSchema .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/room> js:propertyName "room" .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/room> td:description "The specific room or office with the temperature alert" .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/temperature> a js:NumberSchema .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/temperature> js:propertyName "temperature" .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/temperature> td:description "The current room temperature in degrees Celsius" .
+<http://localhost:8080/environmentsensor/event/temperatureAlert/data> js:properties <http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/building>, <http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/room>, <http://localhost:8080/environmentsensor/event/temperatureAlert/data/prop/temperature> .
+<http://localhost:8080/environmentsensor> td:hasEventAffordance <http://localhost:8080/environmentsensor/event/humidityAlert> .
+<http://localhost:8080/environmentsensor/event/humidityAlert> td:name "humidityAlert" .
+<http://localhost:8080/environmentsensor/event/humidityAlert> td:title "Room Humidity Alert" .
+<http://localhost:8080/environmentsensor/event/humidityAlert> td:description "Fires when the humidity level in a campus room or office exceeds the comfortable range, which can affect equipment and occupant wellbeing" .
+<http://localhost:8080/environmentsensor/event/humidityAlert> td:hasNotificationSchema <http://localhost:8080/environmentsensor/event/humidityAlert/data> .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data> a js:ObjectSchema .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/building> a js:StringSchema .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/building> js:propertyName "building" .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/building> td:description "The campus building where the humidity issue was detected" .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/room> a js:StringSchema .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/room> js:propertyName "room" .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/room> td:description "The specific room with the humidity alert" .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/humidity> a js:NumberSchema .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/humidity> js:propertyName "humidity" .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/humidity> td:description "The current relative humidity as a percentage" .
+<http://localhost:8080/environmentsensor/event/humidityAlert/data> js:properties <http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/building>, <http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/room>, <http://localhost:8080/environmentsensor/event/humidityAlert/data/prop/humidity> .
+
+<http://localhost:8080/cafeteriapos> a td:Thing .
+<http://localhost:8080/cafeteriapos> td:title "CafeteriaPOS" .
+<http://localhost:8080/cafeteriapos> td:hasActionAffordance <http://localhost:8080/cafeteriapos/action/reorderSupplies> .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies> td:name "reorderSupplies" .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies> td:title "Reorder Supplies" .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies> td:description "Places an automatic reorder request for a cafeteria food item that has fallen below the minimum stock level" .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies> td:hasInputSchema <http://localhost:8080/cafeteriapos/action/reorderSupplies/input> .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies/input> a js:ObjectSchema .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies/input/prop/item> a js:StringSchema .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies/input/prop/item> js:propertyName "item" .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies/input/prop/item> td:description "The name of the food or beverage item to reorder" .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies/input/prop/quantity> a js:NumberSchema .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies/input/prop/quantity> js:propertyName "quantity" .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies/input/prop/quantity> td:description "The quantity to reorder" .
+<http://localhost:8080/cafeteriapos/action/reorderSupplies/input> js:properties <http://localhost:8080/cafeteriapos/action/reorderSupplies/input/prop/item>, <http://localhost:8080/cafeteriapos/action/reorderSupplies/input/prop/quantity> .
+<http://localhost:8080/cafeteriapos> td:hasActionAffordance <http://localhost:8080/cafeteriapos/action/displayMenu> .
+<http://localhost:8080/cafeteriapos/action/displayMenu> td:name "displayMenu" .
+<http://localhost:8080/cafeteriapos/action/displayMenu> td:title "Display Menu Update" .
+<http://localhost:8080/cafeteriapos/action/displayMenu> td:description "Updates the cafeteria menu display to show a message such as item availability, daily specials, or wait time information" .
+<http://localhost:8080/cafeteriapos/action/displayMenu> td:hasInputSchema <http://localhost:8080/cafeteriapos/action/displayMenu/input> .
+<http://localhost:8080/cafeteriapos/action/displayMenu/input> a js:StringSchema .
+<http://localhost:8080/cafeteriapos/action/displayMenu/input> td:description "The message or menu update to display in the cafeteria" .
+<http://localhost:8080/cafeteriapos> td:hasEventAffordance <http://localhost:8080/cafeteriapos/event/lowStock> .
+<http://localhost:8080/cafeteriapos/event/lowStock> td:name "lowStock" .
+<http://localhost:8080/cafeteriapos/event/lowStock> td:title "Low Stock" .
+<http://localhost:8080/cafeteriapos/event/lowStock> td:description "Fires when a cafeteria food or beverage item is running critically low and needs to be reordered before it sells out" .
+<http://localhost:8080/cafeteriapos/event/lowStock> td:hasNotificationSchema <http://localhost:8080/cafeteriapos/event/lowStock/data> .
+<http://localhost:8080/cafeteriapos/event/lowStock/data> a js:ObjectSchema .
+<http://localhost:8080/cafeteriapos/event/lowStock/data/prop/item> a js:StringSchema .
+<http://localhost:8080/cafeteriapos/event/lowStock/data/prop/item> js:propertyName "item" .
+<http://localhost:8080/cafeteriapos/event/lowStock/data/prop/item> td:description "The name of the food or beverage item with low stock" .
+<http://localhost:8080/cafeteriapos/event/lowStock/data/prop/remaining> a js:NumberSchema .
+<http://localhost:8080/cafeteriapos/event/lowStock/data/prop/remaining> js:propertyName "remaining" .
+<http://localhost:8080/cafeteriapos/event/lowStock/data/prop/remaining> td:description "The number of units remaining in stock" .
+<http://localhost:8080/cafeteriapos/event/lowStock/data> js:properties <http://localhost:8080/cafeteriapos/event/lowStock/data/prop/item>, <http://localhost:8080/cafeteriapos/event/lowStock/data/prop/remaining> .
+<http://localhost:8080/cafeteriapos> td:hasEventAffordance <http://localhost:8080/cafeteriapos/event/rushHour> .
+<http://localhost:8080/cafeteriapos/event/rushHour> td:name "rushHour" .
+<http://localhost:8080/cafeteriapos/event/rushHour> td:title "Cafeteria Rush Hour" .
+<http://localhost:8080/cafeteriapos/event/rushHour> td:description "Fires when the number of students in the cafeteria exceeds the comfortable service capacity, indicating a busy period that may require additional staff or queue management" .
+<http://localhost:8080/cafeteriapos/event/rushHour> td:hasNotificationSchema <http://localhost:8080/cafeteriapos/event/rushHour/data> .
+<http://localhost:8080/cafeteriapos/event/rushHour/data> a js:ObjectSchema .
+<http://localhost:8080/cafeteriapos/event/rushHour/data/prop/currentCount> a js:NumberSchema .
+<http://localhost:8080/cafeteriapos/event/rushHour/data/prop/currentCount> js:propertyName "currentCount" .
+<http://localhost:8080/cafeteriapos/event/rushHour/data/prop/currentCount> td:description "The current number of students in the cafeteria" .
+<http://localhost:8080/cafeteriapos/event/rushHour/data/prop/capacity> a js:NumberSchema .
+<http://localhost:8080/cafeteriapos/event/rushHour/data/prop/capacity> js:propertyName "capacity" .
+<http://localhost:8080/cafeteriapos/event/rushHour/data/prop/capacity> td:description "The comfortable service capacity of the cafeteria" .
+<http://localhost:8080/cafeteriapos/event/rushHour/data> js:properties <http://localhost:8080/cafeteriapos/event/rushHour/data/prop/currentCount>, <http://localhost:8080/cafeteriapos/event/rushHour/data/prop/capacity> .

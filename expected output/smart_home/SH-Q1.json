@@ -1,0 +1,64 @@
+[
+  {
+    "id": "b000000000000001",
+    "type": "tab",
+    "label": "SH-Q1 - Washing Machine Announce Programme",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "b000000000000002",
+    "type": "system-event-node",
+    "z": "b000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "cycleComplete",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/washingmachine\", \"output\": {\"type\": \"object\", \"properties\": {\"programme\": {\"type\": \"string\", \"description\": \"The name of the programme that was completed\"}, \"duration\": {\"type\": \"number\", \"description\": \"How long the cycle took in minutes\"}}}, \"description\": \"Fires when the washing machine finishes its cycle and the laundry is ready to be collected\", \"title\": \"Cycle Complete\", \"event\": \"cycleComplete\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "b000000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "b000000000000003",
+    "type": "function",
+    "z": "b000000000000001",
+    "name": "Build announce message",
+    "func": "msg.payload = \"Washing done! \" + msg.payload.programme + \" programme completed.\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "b000000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "b000000000000004",
+    "type": "system-action-node",
+    "z": "b000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "announce",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event\", \"title\": \"Announce\", \"action\": \"announce\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

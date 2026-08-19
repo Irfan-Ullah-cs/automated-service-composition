@@ -1,0 +1,11 @@
+Cross-Domain Queries (ascending complexity)
+
+1. When the hospital dispatches an ambulance, tell the emergency room to prepare and set the city traffic lights to green.
+
+2. When the city detects a power outage, notify the energy department to dispatch repair crews and alert the hospital emergency room team.
+
+3. When the home camera detects an intruder, trigger the home alarm and alert the city emergency services.
+
+4. When the public safety system reports an accident, dispatch a hospital ambulance to the scene and warn nearby drivers.
+
+5. When smoke is detected at home, unlock the front door, turn on the lights, and announce a warning. If the smoke level is high, also alert the city emergency services.

@@ -1,0 +1,186 @@
+[
+  {
+    "id": "f000000000000001",
+    "type": "tab",
+    "label": "SH-Q5 - Intruder or Alarm to Lock Record Announce",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "f000000000000002",
+    "type": "system-event-node",
+    "z": "f000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "intruderDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/securitycamera\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The camera position or area where the intruder was detected\"}, \"timestamp\": {\"type\": \"string\", \"description\": \"The date and time when the intruder was detected\"}}}, \"description\": \"Fires when the camera video analysis identifies an unknown person in a restricted area or at an unexpected time of night\", \"title\": \"Intruder Detected\", \"event\": \"intruderDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "f000000000000003",
+        "f000000000000004",
+        "f000000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "f000000000000003",
+    "type": "system-action-node",
+    "z": "f000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "lock",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doorlock\", \"params\": {}, \"description\": \"Locks the smart front door lock remotely\", \"title\": \"Lock\", \"action\": \"lock\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f000000000000004",
+    "type": "system-action-node",
+    "z": "f000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "startRecording",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/securitycamera\", \"params\": {}, \"description\": \"Starts recording video footage from the security camera\", \"title\": \"Start Recording\", \"action\": \"startRecording\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f000000000000005",
+    "type": "function",
+    "z": "f000000000000001",
+    "name": "Build announce message (Camera)",
+    "func": "msg.payload = \"Intruder detected at \" + msg.payload.location + \". Locking doors and recording.\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "f000000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "f000000000000006",
+    "type": "system-action-node",
+    "z": "f000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "announce",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event\", \"title\": \"Announce\", \"action\": \"announce\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f000000000000007",
+    "type": "system-event-node",
+    "z": "f000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "alarmTriggered",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/homealarm\", \"output\": {\"type\": \"object\", \"properties\": {\"zone\": {\"type\": \"string\", \"description\": \"The security zone where the alarm was triggered, for example front door or garden\"}, \"type\": {\"type\": \"string\", \"description\": \"The type of breach that triggered the alarm, for example intruder or tamper\"}}}, \"description\": \"Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached\", \"title\": \"Alarm Triggered\", \"event\": \"alarmTriggered\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "f000000000000008",
+        "f000000000000009",
+        "f00000000000000a"
+      ]
+    ]
+  },
+  {
+    "id": "f000000000000008",
+    "type": "system-action-node",
+    "z": "f000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "lock",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doorlock\", \"params\": {}, \"description\": \"Locks the smart front door lock remotely\", \"title\": \"Lock\", \"action\": \"lock\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f000000000000009",
+    "type": "system-action-node",
+    "z": "f000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "startRecording",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/securitycamera\", \"params\": {}, \"description\": \"Starts recording video footage from the security camera\", \"title\": \"Start Recording\", \"action\": \"startRecording\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f00000000000000a",
+    "type": "function",
+    "z": "f000000000000001",
+    "name": "Build announce message (Alarm)",
+    "func": "msg.payload = \"Security alarm triggered in \" + msg.payload.zone + \": \" + msg.payload.type + \".\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "f00000000000000b"
+      ]
+    ]
+  },
+  {
+    "id": "f00000000000000b",
+    "type": "system-action-node",
+    "z": "f000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "announce",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event\", \"title\": \"Announce\", \"action\": \"announce\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

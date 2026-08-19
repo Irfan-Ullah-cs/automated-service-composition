@@ -1,0 +1,101 @@
+[
+  {
+    "id": "5300000000000001",
+    "type": "tab",
+    "label": "H-Q3 - Emergency Call to Nurse and Doctor",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "5300000000000002",
+    "type": "system-event-node",
+    "z": "5300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "emergencyPressed",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/emergencycall\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The ward and room where the emergency button was pressed\"}, \"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the patient who pressed the emergency button\"}}}, \"description\": \"Fires when a patient presses the bedside emergency call button to request immediate assistance\", \"title\": \"Emergency Button Pressed\", \"event\": \"emergencyPressed\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5300000000000003",
+        "5300000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "5300000000000003",
+    "type": "function",
+    "z": "5300000000000001",
+    "name": "Build alertNurse params",
+    "func": "msg.payload = {\n  type: \"emergency\",\n  patientId: msg.payload.patientId,\n  ward: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5300000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "5300000000000004",
+    "type": "system-action-node",
+    "z": "5300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertNurse",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/nursestation\", \"params\": {\"type\": \"string\", \"patientId\": \"string\", \"ward\": \"string\"}, \"description\": \"Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event\", \"title\": \"Alert Nurse\", \"action\": \"alertNurse\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5300000000000005",
+    "type": "function",
+    "z": "5300000000000001",
+    "name": "Build pageDoctor params",
+    "func": "msg.payload = {\n  urgency: \"urgent\",\n  location: msg.payload.location,\n  message: \"Emergency call pressed\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5300000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "5300000000000006",
+    "type": "system-action-node",
+    "z": "5300000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "pageDoctor",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

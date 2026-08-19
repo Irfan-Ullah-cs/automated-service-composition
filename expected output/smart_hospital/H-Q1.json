@@ -1,0 +1,44 @@
+[
+  {
+    "id": "5100000000000001",
+    "type": "tab",
+    "label": "H-Q1 - Unauthorized Access to Lock Down",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "5100000000000002",
+    "type": "system-event-node",
+    "z": "5100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "unauthorizedAccess",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/hospitaldoor\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The door or restricted area where the unauthorized access was attempted\"}, \"badgeId\": {\"type\": \"string\", \"description\": \"The badge identifier used in the failed access attempt\"}}}, \"description\": \"Fires when someone attempts to enter a restricted hospital area without a valid staff badge or authorization\", \"title\": \"Unauthorized Access Attempt\", \"event\": \"unauthorizedAccess\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5100000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "5100000000000003",
+    "type": "system-action-node",
+    "z": "5100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "lockDown",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hospitaldoor\", \"params\": {}, \"description\": \"Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency\", \"title\": \"Lock Down\", \"action\": \"lockDown\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

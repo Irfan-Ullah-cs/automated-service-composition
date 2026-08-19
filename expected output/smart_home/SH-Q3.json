@@ -1,0 +1,106 @@
+[
+  {
+    "id": "d000000000000001",
+    "type": "tab",
+    "label": "SH-Q3 - Smart Plug Overload Conditional",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "d000000000000002",
+    "type": "system-event-node",
+    "z": "d000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "overloadDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/smartplug\", \"output\": {\"type\": \"object\", \"properties\": {\"currentPower\": {\"type\": \"number\", \"description\": \"The current power draw of the connected device in watts\"}, \"threshold\": {\"type\": \"number\", \"description\": \"The maximum safe power draw threshold in watts\"}}}, \"description\": \"Fires when the connected device draws more electrical power than the safe limit, indicating a possible fault or unsafe appliance\", \"title\": \"Power Overload Detected\", \"event\": \"overloadDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "d000000000000003",
+        "d000000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "d000000000000003",
+    "type": "system-action-node",
+    "z": "d000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "turnOff",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartplug\", \"params\": {}, \"description\": \"Cuts power to the device connected to the smart plug\", \"title\": \"Turn Off\", \"action\": \"turnOff\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "d000000000000004",
+    "type": "switch",
+    "z": "d000000000000001",
+    "name": "payload.currentPower gte 3000",
+    "property": "payload.currentPower",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gte",
+        "v": "3000",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "d000000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "d000000000000005",
+    "type": "function",
+    "z": "d000000000000001",
+    "name": "Build triggerAlert params",
+    "func": "msg.payload = \"electrical overload\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "d000000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "d000000000000006",
+    "type": "system-action-node",
+    "z": "d000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "triggerAlert",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/homealarm\", \"params\": {}, \"description\": \"Activates a security alert on the home alarm system\", \"title\": \"Trigger Alert\", \"action\": \"triggerAlert\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

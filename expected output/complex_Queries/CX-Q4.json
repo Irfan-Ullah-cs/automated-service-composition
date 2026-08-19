@@ -1,0 +1,345 @@
+[
+  {
+    "id": "a400000000000001",
+    "type": "tab",
+    "label": "CX-Q4 - Pollution Alert (computed riskCategory + 3-output switch)",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "a400000000000002",
+    "type": "system-event-node",
+    "z": "a400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "pollutionAlert",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/airqualitysensor\", \"output\": {\"type\": \"object\", \"properties\": {\"level\": {\"type\": \"number\", \"description\": \"The measured pollution level as a numeric index\"}, \"location\": {\"type\": \"string\", \"description\": \"The area of campus where the pollution was detected\"}, \"pollutant\": {\"type\": \"string\", \"description\": \"The type of pollutant detected, for example CO2, particulate matter, or nitrogen dioxide\"}}}, \"description\": \"Fires when outdoor air pollution or CO2 levels on campus grounds exceed safe limits, reporting the pollutant type and affected area\", \"title\": \"Pollution Alert\", \"event\": \"pollutionAlert\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 110,
+    "y": 350,
+    "wires": [
+      [
+        "a400000000000003",
+        "a400000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "a400000000000003",
+    "type": "function",
+    "z": "a400000000000001",
+    "name": "Compute riskCategory",
+    "func": "msg.payload.riskCategory = msg.payload.level > 200 ? \"high\" : msg.payload.level > 100 ? \"medium\" : \"low\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 310,
+    "y": 200,
+    "wires": [
+      [
+        "a400000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "a400000000000004",
+    "type": "function",
+    "z": "a400000000000001",
+    "name": "Build showAnnouncement (always)",
+    "func": "msg.payload = {\n  message: \"Air quality alert: \" + msg.payload.pollutant + \" detected on campus\",\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 310,
+    "y": 620,
+    "wires": [
+      [
+        "a400000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "a400000000000005",
+    "type": "system-action-node",
+    "z": "a400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 510,
+    "y": 620,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a400000000000006",
+    "type": "switch",
+    "z": "a400000000000001",
+    "name": "",
+    "property": "payload.riskCategory",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "high",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "medium",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "low",
+        "vt": "str"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 3,
+    "x": 510,
+    "y": 200,
+    "wires": [
+      [
+        "a400000000000007",
+        "a400000000000009",
+        "a40000000000000b"
+      ],
+      [
+        "a40000000000000d",
+        "a40000000000000f"
+      ],
+      [
+        "a400000000000011"
+      ]
+    ]
+  },
+  {
+    "id": "a400000000000007",
+    "type": "function",
+    "z": "a400000000000001",
+    "name": "Build setVentilation maximum",
+    "func": "msg.payload = {building: msg.payload.location, level: \"maximum\"};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 60,
+    "wires": [
+      [
+        "a400000000000008"
+      ]
+    ]
+  },
+  {
+    "id": "a400000000000008",
+    "type": "system-action-node",
+    "z": "a400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setVentilation",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"level\": \"string\"}, \"description\": \"Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises\", \"title\": \"Set Ventilation Level\", \"action\": \"setVentilation\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 60,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a400000000000009",
+    "type": "function",
+    "z": "a400000000000001",
+    "name": "Build broadcastMessage (emergency)",
+    "func": "msg.payload = \"EMERGENCY: Dangerous air quality in \" + msg.payload.location + \". Evacuate the area immediately.\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 130,
+    "wires": [
+      [
+        "a40000000000000a"
+      ]
+    ]
+  },
+  {
+    "id": "a40000000000000a",
+    "type": "system-action-node",
+    "z": "a400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "broadcastMessage",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {}, \"description\": \"Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure\", \"title\": \"Broadcast Network Message\", \"action\": \"broadcastMessage\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 130,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a40000000000000b",
+    "type": "function",
+    "z": "a400000000000001",
+    "name": "Build alertSecurity (high pollution)",
+    "func": "msg.payload = {type: \"air quality emergency\", location: msg.payload.location};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 200,
+    "wires": [
+      [
+        "a40000000000000c"
+      ]
+    ]
+  },
+  {
+    "id": "a40000000000000c",
+    "type": "system-action-node",
+    "z": "a400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertSecurity",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location\", \"title\": \"Alert Security\", \"action\": \"alertSecurity\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a40000000000000d",
+    "type": "function",
+    "z": "a400000000000001",
+    "name": "Build setVentilation high",
+    "func": "msg.payload = {building: msg.payload.location, level: \"high\"};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 340,
+    "wires": [
+      [
+        "a40000000000000e"
+      ]
+    ]
+  },
+  {
+    "id": "a40000000000000e",
+    "type": "system-action-node",
+    "z": "a400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setVentilation",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"level\": \"string\"}, \"description\": \"Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises\", \"title\": \"Set Ventilation Level\", \"action\": \"setVentilation\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 340,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a40000000000000f",
+    "type": "function",
+    "z": "a400000000000001",
+    "name": "Build showAnnouncement (pollution warning)",
+    "func": "msg.payload = {\n  message: \"Pollution warning: \" + msg.payload.pollutant + \" levels elevated\",\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 410,
+    "wires": [
+      [
+        "a400000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "a400000000000010",
+    "type": "system-action-node",
+    "z": "a400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 410,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a400000000000011",
+    "type": "function",
+    "z": "a400000000000001",
+    "name": "Build setVentilation medium",
+    "func": "msg.payload = {building: msg.payload.location, level: \"medium\"};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 550,
+    "wires": [
+      [
+        "a400000000000012"
+      ]
+    ]
+  },
+  {
+    "id": "a400000000000012",
+    "type": "system-action-node",
+    "z": "a400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setVentilation",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"level\": \"string\"}, \"description\": \"Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises\", \"title\": \"Set Ventilation Level\", \"action\": \"setVentilation\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 550,
+    "wires": [
+      []
+    ]
+  }
+]

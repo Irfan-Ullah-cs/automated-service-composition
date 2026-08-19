@@ -1,0 +1,17 @@
+SmartCity Test Queries
+
+Q1 - Single action, data flow
+When a public waste bin is full, arrange a waste collection at that location.
+
+Q2 - Property guard
+When pedestrian motion is detected at a crossing, extend the red light phase by 30 seconds only if the traffic light is currently red.
+
+Q3 - Event field conditional
+When a power outage is detected, immediately notify the energy department. If the outage has lasted more than one hour, also alert residents in the affected area.
+
+Q4 - Fan-out, 4 actions
+When CCTV detects unusual activity, alert emergency services, notify residents to stay vigilant, warn vehicles to avoid the area, and alert the facilities manager to secure public buildings.
+
+Q5 - Complex fan-out, 5 actions
+When an emergency vehicle is dispatched, change the traffic light to green, deactivate the pedestrian crossing signals, brighten the street lights, and notify nearby vehicles to clear the route.
+

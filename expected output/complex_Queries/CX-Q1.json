@@ -1,0 +1,325 @@
+[
+  {
+    "id": "a100000000000001",
+    "type": "tab",
+    "label": "CX-Q1 - Temperature Alert (3-output switch)",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "a100000000000002",
+    "type": "system-event-node",
+    "z": "a100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "temperatureAlert",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/environmentsensor\", \"output\": {\"type\": \"object\", \"properties\": {\"building\": {\"type\": \"string\", \"description\": \"The campus building where the temperature issue was detected\"}, \"room\": {\"type\": \"string\", \"description\": \"The specific room or office with the temperature alert\"}, \"temperature\": {\"type\": \"number\", \"description\": \"The current room temperature in degrees Celsius\"}}}, \"description\": \"Fires when the temperature in a campus lecture room or office rises above or falls below the comfortable working range\", \"title\": \"Room Temperature Alert\", \"event\": \"temperatureAlert\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 110,
+    "y": 410,
+    "wires": [
+      [
+        "a100000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "a100000000000003",
+    "type": "switch",
+    "z": "a100000000000001",
+    "name": "",
+    "property": "payload.temperature",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "35",
+        "vt": "num"
+      },
+      {
+        "t": "gt",
+        "v": "30",
+        "vt": "num"
+      },
+      {
+        "t": "lt",
+        "v": "16",
+        "vt": "num"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 3,
+    "x": 310,
+    "y": 410,
+    "wires": [
+      [
+        "a100000000000004",
+        "a100000000000006",
+        "a100000000000008"
+      ],
+      [
+        "a10000000000000a",
+        "a10000000000000c"
+      ],
+      [
+        "a10000000000000e",
+        "a100000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "a100000000000004",
+    "type": "function",
+    "z": "a100000000000001",
+    "name": "Build setTemperature 18C",
+    "func": "msg.payload = {building: msg.payload.building, target: 18};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 130,
+    "wires": [
+      [
+        "a100000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "a100000000000005",
+    "type": "system-action-node",
+    "z": "a100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setTemperature",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"target\": \"number\"}, \"description\": \"Sets the target temperature for the central heating and cooling system of a campus building\", \"title\": \"Set Building Temperature\", \"action\": \"setTemperature\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 710,
+    "y": 130,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a100000000000006",
+    "type": "function",
+    "z": "a100000000000001",
+    "name": "Build broadcastMessage (extreme heat)",
+    "func": "msg.payload = \"Extreme heat warning in \" + msg.payload.building + \". Evacuate or seek cool areas immediately.\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 200,
+    "wires": [
+      [
+        "a100000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "a100000000000007",
+    "type": "system-action-node",
+    "z": "a100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "broadcastMessage",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {}, \"description\": \"Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure\", \"title\": \"Broadcast Network Message\", \"action\": \"broadcastMessage\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 710,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a100000000000008",
+    "type": "function",
+    "z": "a100000000000001",
+    "name": "Build alertSecurity (extreme heat)",
+    "func": "msg.payload = {type: \"extreme heat\", location: msg.payload.building};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 270,
+    "wires": [
+      [
+        "a100000000000009"
+      ]
+    ]
+  },
+  {
+    "id": "a100000000000009",
+    "type": "system-action-node",
+    "z": "a100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertSecurity",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location\", \"title\": \"Alert Security\", \"action\": \"alertSecurity\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 710,
+    "y": 270,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a10000000000000a",
+    "type": "function",
+    "z": "a100000000000001",
+    "name": "Build setTemperature 20C",
+    "func": "msg.payload = {building: msg.payload.building, target: 20};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 480,
+    "wires": [
+      [
+        "a10000000000000b"
+      ]
+    ]
+  },
+  {
+    "id": "a10000000000000b",
+    "type": "system-action-node",
+    "z": "a100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setTemperature",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"target\": \"number\"}, \"description\": \"Sets the target temperature for the central heating and cooling system of a campus building\", \"title\": \"Set Building Temperature\", \"action\": \"setTemperature\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 710,
+    "y": 480,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a10000000000000c",
+    "type": "function",
+    "z": "a100000000000001",
+    "name": "Build showAnnouncement (heat warning)",
+    "func": "msg.payload = {message: \"Heat warning: temperature above 30C in \" + msg.payload.room, location: msg.payload.building};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 550,
+    "wires": [
+      [
+        "a10000000000000d"
+      ]
+    ]
+  },
+  {
+    "id": "a10000000000000d",
+    "type": "system-action-node",
+    "z": "a100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 710,
+    "y": 550,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a10000000000000e",
+    "type": "function",
+    "z": "a100000000000001",
+    "name": "Build setTemperature 22C",
+    "func": "msg.payload = {building: msg.payload.building, target: 22};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 690,
+    "wires": [
+      [
+        "a10000000000000f"
+      ]
+    ]
+  },
+  {
+    "id": "a10000000000000f",
+    "type": "system-action-node",
+    "z": "a100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setTemperature",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"target\": \"number\"}, \"description\": \"Sets the target temperature for the central heating and cooling system of a campus building\", \"title\": \"Set Building Temperature\", \"action\": \"setTemperature\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 710,
+    "y": 690,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a100000000000010",
+    "type": "function",
+    "z": "a100000000000001",
+    "name": "Build showAnnouncement (cold alert)",
+    "func": "msg.payload = {message: \"Cold alert: temperature below 16C in \" + msg.payload.room, location: msg.payload.building};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 510,
+    "y": 760,
+    "wires": [
+      [
+        "a100000000000011"
+      ]
+    ]
+  },
+  {
+    "id": "a100000000000011",
+    "type": "system-action-node",
+    "z": "a100000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 710,
+    "y": 760,
+    "wires": [
+      []
+    ]
+  }
+]

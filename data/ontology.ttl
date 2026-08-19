@@ -1,0 +1,129 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix td:   <https://www.w3.org/2019/wot/td#> .
+@prefix dom:  <http://example.org/domain#> .
+@prefix sc:   <http://example.org/smartcity#> .
+@prefix sh:   <http://example.org/smarthome#> .
+@prefix ho:   <http://example.org/hospital#> .
+@prefix ca:   <http://example.org/campus#> .
+@prefix :     <http://localhost:8080/> .
+
+<http://example.org/iot-ontology> a owl:Ontology ;
+    rdfs:label "IoT Service Composition Ontology" .
+
+dom:SmartCityThing a owl:Class ; rdfs:subClassOf td:Thing ; rdfs:label "Smart City Thing" .
+dom:SmartHomeThing a owl:Class ; rdfs:subClassOf td:Thing ; rdfs:label "Smart Home Thing" .
+dom:HospitalThing  a owl:Class ; rdfs:subClassOf td:Thing ; rdfs:label "Hospital Thing" .
+dom:CampusThing    a owl:Class ; rdfs:subClassOf td:Thing ; rdfs:label "Smart Campus Thing" .
+
+sc:TrafficManagement   a owl:Class ; rdfs:subClassOf dom:SmartCityThing ; rdfs:label "Traffic Management" .
+sc:EmergencyResponse   a owl:Class ; rdfs:subClassOf dom:SmartCityThing ; rdfs:label "Emergency Response" .
+sc:WasteManagement     a owl:Class ; rdfs:subClassOf dom:SmartCityThing ; rdfs:label "Waste Management" .
+sc:EnergyInfrastructure a owl:Class ; rdfs:subClassOf dom:SmartCityThing ; rdfs:label "Energy Infrastructure" .
+sc:Surveillance        a owl:Class ; rdfs:subClassOf dom:SmartCityThing ; rdfs:label "Surveillance" .
+sc:CityServices        a owl:Class ; rdfs:subClassOf dom:SmartCityThing ; rdfs:label "City Services" .
+
+sh:Security      a owl:Class ; rdfs:subClassOf dom:SmartHomeThing ; rdfs:label "Home Security" .
+sh:Climate       a owl:Class ; rdfs:subClassOf dom:SmartHomeThing ; rdfs:label "Home Climate" .
+sh:Lighting      a owl:Class ; rdfs:subClassOf dom:SmartHomeThing ; rdfs:label "Home Lighting" .
+sh:Appliances    a owl:Class ; rdfs:subClassOf dom:SmartHomeThing ; rdfs:label "Home Appliances" .
+sh:Entertainment a owl:Class ; rdfs:subClassOf dom:SmartHomeThing ; rdfs:label "Home Entertainment" .
+sh:Access        a owl:Class ; rdfs:subClassOf dom:SmartHomeThing ; rdfs:label "Home Access" .
+sh:Sensing       a owl:Class ; rdfs:subClassOf dom:SmartHomeThing ; rdfs:label "Home Sensing" .
+
+ho:PatientCare       a owl:Class ; rdfs:subClassOf dom:HospitalThing ; rdfs:label "Patient Care" .
+ho:EmergencyResponse a owl:Class ; rdfs:subClassOf dom:HospitalThing ; rdfs:label "Hospital Emergency Response" .
+ho:ClinicalSystems   a owl:Class ; rdfs:subClassOf dom:HospitalThing ; rdfs:label "Clinical Systems" .
+ho:StaffCoordination a owl:Class ; rdfs:subClassOf dom:HospitalThing ; rdfs:label "Staff Coordination" .
+ho:FacilityManagement a owl:Class ; rdfs:subClassOf dom:HospitalThing ; rdfs:label "Hospital Facility Management" .
+
+ca:Security              a owl:Class ; rdfs:subClassOf dom:CampusThing ; rdfs:label "Campus Security" .
+ca:Environment           a owl:Class ; rdfs:subClassOf dom:CampusThing ; rdfs:label "Campus Environment" .
+ca:BuildingInfrastructure a owl:Class ; rdfs:subClassOf dom:CampusThing ; rdfs:label "Building Infrastructure" .
+ca:AcademicFacilities    a owl:Class ; rdfs:subClassOf dom:CampusThing ; rdfs:label "Academic Facilities" .
+ca:CampusServices        a owl:Class ; rdfs:subClassOf dom:CampusThing ; rdfs:label "Campus Services" .
+
+:trafficlight      a sc:TrafficManagement .
+:trafficcontroller a sc:TrafficManagement .
+:crossingsignal    a sc:TrafficManagement .
+:pedestriandetector a sc:TrafficManagement .
+:vehicle           a sc:TrafficManagement .
+:streetlight       a sc:TrafficManagement .
+
+:emergencyservices  a sc:EmergencyResponse .
+:publicsafetysystem a sc:EmergencyResponse .
+
+:trashbin       a sc:WasteManagement .
+:wastedepartment a sc:WasteManagement .
+
+:energymonitor   a sc:EnergyInfrastructure .
+:energydepartment a sc:EnergyInfrastructure .
+
+:cctvsystem a sc:Surveillance .
+
+:cityplanner      a sc:CityServices .
+:facilitiesmanager a sc:CityServices .
+:residentdevice   a sc:CityServices .
+
+:doorlock       a sh:Security .
+:securitycamera a sh:Security .
+:homealarm      a sh:Security .
+:smokedetector  a sh:Security .
+
+:thermostat    a sh:Climate .
+:airconditioner a sh:Climate .
+:windowsensor  a sh:Climate .
+
+:smartlight a sh:Lighting .
+
+:washingmachine a sh:Appliances .
+:smartplug      a sh:Appliances .
+
+:smarttv a sh:Entertainment .
+:speaker a sh:Entertainment .
+
+:doorbell   a sh:Access .
+:garagedoor a sh:Access .
+
+:motionsensor a sh:Sensing .
+
+:patientmonitor    a ho:PatientCare .
+:icumonitor        a ho:PatientCare .
+:medicationdispenser a ho:PatientCare .
+
+:emergencycall    a ho:EmergencyResponse .
+:ambulancedispatch a ho:EmergencyResponse .
+:emergencyroom    a ho:EmergencyResponse .
+
+:nursestation  a ho:StaffCoordination .
+:doctorpager   a ho:StaffCoordination .
+:stafflocator  a ho:StaffCoordination .
+
+:labsystem      a ho:ClinicalSystems .
+:mriscanner     a ho:ClinicalSystems .
+:pharmacysystem a ho:ClinicalSystems .
+
+:hospitaldoor     a ho:FacilityManagement .
+:equipmenttracker a ho:FacilityManagement .
+:waitingroom      a ho:FacilityManagement .
+
+:accesscontrol  a ca:Security .
+:securitysystem a ca:Security .
+
+:airqualitysensor  a ca:Environment .
+:environmentsensor a ca:Environment .
+:watersensor       a ca:Environment .
+:energysensor      a ca:Environment .
+
+:hvac           a ca:BuildingInfrastructure .
+:elevatorsystem a ca:BuildingInfrastructure .
+:wifisystem     a ca:BuildingInfrastructure .
+
+:lectureroom   a ca:AcademicFacilities .
+:smartdisplay  a ca:AcademicFacilities .
+:librarysystem a ca:AcademicFacilities .
+
+:parkingsystem  a ca:CampusServices .
+:printingsystem a ca:CampusServices .
+:cafeteriapos   a ca:CampusServices .

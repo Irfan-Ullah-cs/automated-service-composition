@@ -1,0 +1,425 @@
+@prefix td: <https://www.w3.org/2019/wot/td#> .
+@prefix js: <https://www.w3.org/2019/wot/json-schema#> .
+
+<http://localhost:8080/patientmonitor> a td:Thing .
+<http://localhost:8080/patientmonitor> td:title "PatientMonitor" .
+<http://localhost:8080/patientmonitor> td:hasEventAffordance <http://localhost:8080/patientmonitor/event/heartRateAlert> .
+<http://localhost:8080/patientmonitor/event/heartRateAlert> td:name "heartRateAlert" .
+<http://localhost:8080/patientmonitor/event/heartRateAlert> td:title "Heart Rate Alert" .
+<http://localhost:8080/patientmonitor/event/heartRateAlert> td:description "Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading" .
+<http://localhost:8080/patientmonitor/event/heartRateAlert> td:hasNotificationSchema <http://localhost:8080/patientmonitor/event/heartRateAlert/data> .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data> a js:ObjectSchema .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/patientId> a js:StringSchema .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/patientId> td:description "The unique identifier of the patient whose heart rate triggered the alert" .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/heartRate> a js:NumberSchema .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/heartRate> js:propertyName "heartRate" .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/heartRate> td:description "The patient's current heart rate in beats per minute" .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/threshold> a js:NumberSchema .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/threshold> js:propertyName "threshold" .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/threshold> td:description "The safe heart rate threshold that was exceeded" .
+<http://localhost:8080/patientmonitor/event/heartRateAlert/data> js:properties <http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/patientId>, <http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/heartRate>, <http://localhost:8080/patientmonitor/event/heartRateAlert/data/prop/threshold> .
+<http://localhost:8080/patientmonitor> td:hasEventAffordance <http://localhost:8080/patientmonitor/event/bloodPressureAlert> .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert> td:name "bloodPressureAlert" .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert> td:title "Blood Pressure Alert" .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert> td:description "Fires when a patient's blood pressure reading in a standard ward reaches a dangerously high or low level" .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert> td:hasNotificationSchema <http://localhost:8080/patientmonitor/event/bloodPressureAlert/data> .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data> a js:ObjectSchema .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/patientId> a js:StringSchema .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/patientId> td:description "The unique identifier of the patient whose blood pressure triggered the alert" .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/systolic> a js:NumberSchema .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/systolic> js:propertyName "systolic" .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/systolic> td:description "The systolic blood pressure reading in mmHg" .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/diastolic> a js:NumberSchema .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/diastolic> js:propertyName "diastolic" .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/diastolic> td:description "The diastolic blood pressure reading in mmHg" .
+<http://localhost:8080/patientmonitor/event/bloodPressureAlert/data> js:properties <http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/patientId>, <http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/systolic>, <http://localhost:8080/patientmonitor/event/bloodPressureAlert/data/prop/diastolic> .
+
+<http://localhost:8080/nursestation> a td:Thing .
+<http://localhost:8080/nursestation> td:title "NurseStation" .
+<http://localhost:8080/nursestation> td:hasActionAffordance <http://localhost:8080/nursestation/action/alertNurse> .
+<http://localhost:8080/nursestation/action/alertNurse> td:name "alertNurse" .
+<http://localhost:8080/nursestation/action/alertNurse> td:title "Alert Nurse" .
+<http://localhost:8080/nursestation/action/alertNurse> td:description "Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event" .
+<http://localhost:8080/nursestation/action/alertNurse> td:hasInputSchema <http://localhost:8080/nursestation/action/alertNurse/input> .
+<http://localhost:8080/nursestation/action/alertNurse/input> a js:ObjectSchema .
+<http://localhost:8080/nursestation/action/alertNurse/input/prop/type> a js:StringSchema .
+<http://localhost:8080/nursestation/action/alertNurse/input/prop/type> js:propertyName "type" .
+<http://localhost:8080/nursestation/action/alertNurse/input/prop/type> td:description "The type of alert, for example vital signs, patient fall, or medication due" .
+<http://localhost:8080/nursestation/action/alertNurse/input/prop/patientId> a js:StringSchema .
+<http://localhost:8080/nursestation/action/alertNurse/input/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/nursestation/action/alertNurse/input/prop/patientId> td:description "The identifier of the patient who needs attention" .
+<http://localhost:8080/nursestation/action/alertNurse/input/prop/ward> a js:StringSchema .
+<http://localhost:8080/nursestation/action/alertNurse/input/prop/ward> js:propertyName "ward" .
+<http://localhost:8080/nursestation/action/alertNurse/input/prop/ward> td:description "The hospital ward where the nurse is needed" .
+<http://localhost:8080/nursestation/action/alertNurse/input> js:properties <http://localhost:8080/nursestation/action/alertNurse/input/prop/type>, <http://localhost:8080/nursestation/action/alertNurse/input/prop/patientId>, <http://localhost:8080/nursestation/action/alertNurse/input/prop/ward> .
+
+<http://localhost:8080/doctorpager> a td:Thing .
+<http://localhost:8080/doctorpager> td:title "DoctorPager" .
+<http://localhost:8080/doctorpager> td:hasActionAffordance <http://localhost:8080/doctorpager/action/pageDoctor> .
+<http://localhost:8080/doctorpager/action/pageDoctor> td:name "pageDoctor" .
+<http://localhost:8080/doctorpager/action/pageDoctor> td:title "Page Doctor" .
+<http://localhost:8080/doctorpager/action/pageDoctor> td:description "Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location" .
+<http://localhost:8080/doctorpager/action/pageDoctor> td:hasInputSchema <http://localhost:8080/doctorpager/action/pageDoctor/input> .
+<http://localhost:8080/doctorpager/action/pageDoctor/input> a js:ObjectSchema .
+<http://localhost:8080/doctorpager/action/pageDoctor/input/prop/urgency> a js:StringSchema .
+<http://localhost:8080/doctorpager/action/pageDoctor/input/prop/urgency> js:propertyName "urgency" .
+<http://localhost:8080/doctorpager/action/pageDoctor/input/prop/urgency> td:description "The urgency level of the page, for example routine, urgent, or critical" .
+<http://localhost:8080/doctorpager/action/pageDoctor/input/prop/location> a js:StringSchema .
+<http://localhost:8080/doctorpager/action/pageDoctor/input/prop/location> js:propertyName "location" .
+<http://localhost:8080/doctorpager/action/pageDoctor/input/prop/location> td:description "The ward, room, or area where the doctor is needed" .
+<http://localhost:8080/doctorpager/action/pageDoctor/input/prop/message> a js:StringSchema .
+<http://localhost:8080/doctorpager/action/pageDoctor/input/prop/message> js:propertyName "message" .
+<http://localhost:8080/doctorpager/action/pageDoctor/input/prop/message> td:description "A brief description of why the doctor is needed" .
+<http://localhost:8080/doctorpager/action/pageDoctor/input> js:properties <http://localhost:8080/doctorpager/action/pageDoctor/input/prop/urgency>, <http://localhost:8080/doctorpager/action/pageDoctor/input/prop/location>, <http://localhost:8080/doctorpager/action/pageDoctor/input/prop/message> .
+
+<http://localhost:8080/emergencycall> a td:Thing .
+<http://localhost:8080/emergencycall> td:title "EmergencyCall" .
+<http://localhost:8080/emergencycall> td:hasEventAffordance <http://localhost:8080/emergencycall/event/emergencyPressed> .
+<http://localhost:8080/emergencycall/event/emergencyPressed> td:name "emergencyPressed" .
+<http://localhost:8080/emergencycall/event/emergencyPressed> td:title "Emergency Button Pressed" .
+<http://localhost:8080/emergencycall/event/emergencyPressed> td:description "Fires when a patient presses the bedside emergency call button to request immediate assistance" .
+<http://localhost:8080/emergencycall/event/emergencyPressed> td:hasNotificationSchema <http://localhost:8080/emergencycall/event/emergencyPressed/data> .
+<http://localhost:8080/emergencycall/event/emergencyPressed/data> a js:ObjectSchema .
+<http://localhost:8080/emergencycall/event/emergencyPressed/data/prop/location> a js:StringSchema .
+<http://localhost:8080/emergencycall/event/emergencyPressed/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/emergencycall/event/emergencyPressed/data/prop/location> td:description "The ward and room where the emergency button was pressed" .
+<http://localhost:8080/emergencycall/event/emergencyPressed/data/prop/patientId> a js:StringSchema .
+<http://localhost:8080/emergencycall/event/emergencyPressed/data/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/emergencycall/event/emergencyPressed/data/prop/patientId> td:description "The identifier of the patient who pressed the emergency button" .
+<http://localhost:8080/emergencycall/event/emergencyPressed/data> js:properties <http://localhost:8080/emergencycall/event/emergencyPressed/data/prop/location>, <http://localhost:8080/emergencycall/event/emergencyPressed/data/prop/patientId> .
+
+<http://localhost:8080/ambulancedispatch> a td:Thing .
+<http://localhost:8080/ambulancedispatch> td:title "AmbulanceDispatch" .
+<http://localhost:8080/ambulancedispatch> td:hasActionAffordance <http://localhost:8080/ambulancedispatch/action/dispatchAmbulance> .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance> td:name "dispatchAmbulance" .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance> td:title "Dispatch Ambulance" .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance> td:description "Dispatches an ambulance to a specified location with a given urgency level" .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance> td:hasInputSchema <http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input> .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input> a js:ObjectSchema .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input/prop/location> a js:StringSchema .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input/prop/location> js:propertyName "location" .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input/prop/location> td:description "The address or location the ambulance should be sent to" .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input/prop/urgency> a js:StringSchema .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input/prop/urgency> js:propertyName "urgency" .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input/prop/urgency> td:description "The urgency level of the call, for example low, high, or critical" .
+<http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input> js:properties <http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input/prop/location>, <http://localhost:8080/ambulancedispatch/action/dispatchAmbulance/input/prop/urgency> .
+<http://localhost:8080/ambulancedispatch> td:hasEventAffordance <http://localhost:8080/ambulancedispatch/event/ambulanceDispatched> .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched> td:name "ambulanceDispatched" .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched> td:title "Ambulance Dispatched" .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched> td:description "Fires when an ambulance has been dispatched and is en route to a patient, reporting the vehicle and expected arrival time" .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched> td:hasNotificationSchema <http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data> .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data> a js:ObjectSchema .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data/prop/vehicleId> a js:StringSchema .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data/prop/vehicleId> js:propertyName "vehicleId" .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data/prop/vehicleId> td:description "The identifier of the ambulance that was dispatched" .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data/prop/estimatedArrival> a js:NumberSchema .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data/prop/estimatedArrival> js:propertyName "estimatedArrival" .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data/prop/estimatedArrival> td:description "The estimated time in minutes until the ambulance arrives at the hospital" .
+<http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data> js:properties <http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data/prop/vehicleId>, <http://localhost:8080/ambulancedispatch/event/ambulanceDispatched/data/prop/estimatedArrival> .
+
+<http://localhost:8080/medicationdispenser> a td:Thing .
+<http://localhost:8080/medicationdispenser> td:title "MedicationDispenser" .
+<http://localhost:8080/medicationdispenser> td:hasActionAffordance <http://localhost:8080/medicationdispenser/action/dispenseMedication> .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication> td:name "dispenseMedication" .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication> td:title "Dispense Medication" .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication> td:description "Commands the bedside automated dispenser to release a specific medication dose for a patient" .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication> td:hasInputSchema <http://localhost:8080/medicationdispenser/action/dispenseMedication/input> .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input> a js:ObjectSchema .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/patientId> a js:StringSchema .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/patientId> td:description "The identifier of the patient who should receive the medication" .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/medication> a js:StringSchema .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/medication> js:propertyName "medication" .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/medication> td:description "The name of the medication to dispense" .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/dosage> a js:NumberSchema .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/dosage> js:propertyName "dosage" .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/dosage> td:description "The dose amount in milligrams to dispense" .
+<http://localhost:8080/medicationdispenser/action/dispenseMedication/input> js:properties <http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/patientId>, <http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/medication>, <http://localhost:8080/medicationdispenser/action/dispenseMedication/input/prop/dosage> .
+<http://localhost:8080/medicationdispenser> td:hasEventAffordance <http://localhost:8080/medicationdispenser/event/dispensingComplete> .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete> td:name "dispensingComplete" .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete> td:title "Dispensing Complete" .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete> td:description "Fires when the medication dispenser has successfully released a dose to a patient" .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete> td:hasNotificationSchema <http://localhost:8080/medicationdispenser/event/dispensingComplete/data> .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete/data> a js:ObjectSchema .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete/data/prop/patientId> a js:StringSchema .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete/data/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete/data/prop/patientId> td:description "The identifier of the patient who received the medication" .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete/data/prop/medication> a js:StringSchema .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete/data/prop/medication> js:propertyName "medication" .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete/data/prop/medication> td:description "The name of the medication that was dispensed" .
+<http://localhost:8080/medicationdispenser/event/dispensingComplete/data> js:properties <http://localhost:8080/medicationdispenser/event/dispensingComplete/data/prop/patientId>, <http://localhost:8080/medicationdispenser/event/dispensingComplete/data/prop/medication> .
+<http://localhost:8080/medicationdispenser> td:hasEventAffordance <http://localhost:8080/medicationdispenser/event/lowStock> .
+<http://localhost:8080/medicationdispenser/event/lowStock> td:name "lowStock" .
+<http://localhost:8080/medicationdispenser/event/lowStock> td:title "Low Medication Stock" .
+<http://localhost:8080/medicationdispenser/event/lowStock> td:description "Fires when a medication in the bedside dispenser is running low and needs restocking from the pharmacy" .
+<http://localhost:8080/medicationdispenser/event/lowStock> td:hasNotificationSchema <http://localhost:8080/medicationdispenser/event/lowStock/data> .
+<http://localhost:8080/medicationdispenser/event/lowStock/data> a js:ObjectSchema .
+<http://localhost:8080/medicationdispenser/event/lowStock/data/prop/medication> a js:StringSchema .
+<http://localhost:8080/medicationdispenser/event/lowStock/data/prop/medication> js:propertyName "medication" .
+<http://localhost:8080/medicationdispenser/event/lowStock/data/prop/medication> td:description "The name of the medication that is running low" .
+<http://localhost:8080/medicationdispenser/event/lowStock/data/prop/remaining> a js:NumberSchema .
+<http://localhost:8080/medicationdispenser/event/lowStock/data/prop/remaining> js:propertyName "remaining" .
+<http://localhost:8080/medicationdispenser/event/lowStock/data/prop/remaining> td:description "The number of doses remaining in the dispenser" .
+<http://localhost:8080/medicationdispenser/event/lowStock/data> js:properties <http://localhost:8080/medicationdispenser/event/lowStock/data/prop/medication>, <http://localhost:8080/medicationdispenser/event/lowStock/data/prop/remaining> .
+
+<http://localhost:8080/icumonitor> a td:Thing .
+<http://localhost:8080/icumonitor> td:title "ICUMonitor" .
+<http://localhost:8080/icumonitor> td:hasActionAffordance <http://localhost:8080/icumonitor/action/silenceAlarm> .
+<http://localhost:8080/icumonitor/action/silenceAlarm> td:name "silenceAlarm" .
+<http://localhost:8080/icumonitor/action/silenceAlarm> td:title "Silence Alarm" .
+<http://localhost:8080/icumonitor/action/silenceAlarm> td:description "Silences the ICU monitor alarm sound after it has been acknowledged by medical staff" .
+<http://localhost:8080/icumonitor> td:hasEventAffordance <http://localhost:8080/icumonitor/event/alarmTriggered> .
+<http://localhost:8080/icumonitor/event/alarmTriggered> td:name "alarmTriggered" .
+<http://localhost:8080/icumonitor/event/alarmTriggered> td:title "ICU Alarm Triggered" .
+<http://localhost:8080/icumonitor/event/alarmTriggered> td:description "Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response" .
+<http://localhost:8080/icumonitor/event/alarmTriggered> td:hasNotificationSchema <http://localhost:8080/icumonitor/event/alarmTriggered/data> .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data> a js:ObjectSchema .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/patientId> a js:StringSchema .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/patientId> td:description "The identifier of the ICU patient whose vitals triggered the alarm" .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/type> a js:StringSchema .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/type> js:propertyName "type" .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/type> td:description "The type of vital sign that triggered the alarm, for example heart rate, oxygen level, or blood pressure" .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/severity> a js:StringSchema .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/severity> js:propertyName "severity" .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/severity> td:description "The severity of the alarm: warning, critical, or life-threatening" .
+<http://localhost:8080/icumonitor/event/alarmTriggered/data> js:properties <http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/patientId>, <http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/type>, <http://localhost:8080/icumonitor/event/alarmTriggered/data/prop/severity> .
+
+<http://localhost:8080/hospitaldoor> a td:Thing .
+<http://localhost:8080/hospitaldoor> td:title "HospitalDoor" .
+<http://localhost:8080/hospitaldoor> td:hasActionAffordance <http://localhost:8080/hospitaldoor/action/lockDown> .
+<http://localhost:8080/hospitaldoor/action/lockDown> td:name "lockDown" .
+<http://localhost:8080/hospitaldoor/action/lockDown> td:title "Lock Down" .
+<http://localhost:8080/hospitaldoor/action/lockDown> td:description "Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency" .
+<http://localhost:8080/hospitaldoor> td:hasActionAffordance <http://localhost:8080/hospitaldoor/action/unlock> .
+<http://localhost:8080/hospitaldoor/action/unlock> td:name "unlock" .
+<http://localhost:8080/hospitaldoor/action/unlock> td:title "Unlock" .
+<http://localhost:8080/hospitaldoor/action/unlock> td:description "Unlocks a restricted hospital door to allow authorized personnel or patient access" .
+<http://localhost:8080/hospitaldoor> td:hasEventAffordance <http://localhost:8080/hospitaldoor/event/unauthorizedAccess> .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess> td:name "unauthorizedAccess" .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess> td:title "Unauthorized Access Attempt" .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess> td:description "Fires when someone attempts to enter a restricted hospital area without a valid staff badge or authorization" .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess> td:hasNotificationSchema <http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data> .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data> a js:ObjectSchema .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data/prop/location> a js:StringSchema .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data/prop/location> td:description "The door or restricted area where the unauthorized access was attempted" .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data/prop/badgeId> a js:StringSchema .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data/prop/badgeId> js:propertyName "badgeId" .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data/prop/badgeId> td:description "The badge identifier used in the failed access attempt" .
+<http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data> js:properties <http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data/prop/location>, <http://localhost:8080/hospitaldoor/event/unauthorizedAccess/data/prop/badgeId> .
+
+<http://localhost:8080/pharmacysystem> a td:Thing .
+<http://localhost:8080/pharmacysystem> td:title "PharmacySystem" .
+<http://localhost:8080/pharmacysystem> td:hasActionAffordance <http://localhost:8080/pharmacysystem/action/orderMedication> .
+<http://localhost:8080/pharmacysystem/action/orderMedication> td:name "orderMedication" .
+<http://localhost:8080/pharmacysystem/action/orderMedication> td:title "Order Medication" .
+<http://localhost:8080/pharmacysystem/action/orderMedication> td:description "Places an order with the central pharmacy to prepare and deliver medication to a hospital ward" .
+<http://localhost:8080/pharmacysystem/action/orderMedication> td:hasInputSchema <http://localhost:8080/pharmacysystem/action/orderMedication/input> .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input> a js:ObjectSchema .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/medication> a js:StringSchema .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/medication> js:propertyName "medication" .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/medication> td:description "The name of the medication to order" .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/quantity> a js:NumberSchema .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/quantity> js:propertyName "quantity" .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/quantity> td:description "The number of doses to order" .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/ward> a js:StringSchema .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/ward> js:propertyName "ward" .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/ward> td:description "The ward where the medication should be delivered" .
+<http://localhost:8080/pharmacysystem/action/orderMedication/input> js:properties <http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/medication>, <http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/quantity>, <http://localhost:8080/pharmacysystem/action/orderMedication/input/prop/ward> .
+<http://localhost:8080/pharmacysystem> td:hasEventAffordance <http://localhost:8080/pharmacysystem/event/prescriptionReady> .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady> td:name "prescriptionReady" .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady> td:title "Prescription Ready" .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady> td:description "Fires when the pharmacy has prepared a medication prescription and it is ready for collection or delivery to the ward" .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady> td:hasNotificationSchema <http://localhost:8080/pharmacysystem/event/prescriptionReady/data> .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady/data> a js:ObjectSchema .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady/data/prop/patientId> a js:StringSchema .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady/data/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady/data/prop/patientId> td:description "The identifier of the patient the prescription is for" .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady/data/prop/medication> a js:StringSchema .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady/data/prop/medication> js:propertyName "medication" .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady/data/prop/medication> td:description "The name of the medication that is ready" .
+<http://localhost:8080/pharmacysystem/event/prescriptionReady/data> js:properties <http://localhost:8080/pharmacysystem/event/prescriptionReady/data/prop/patientId>, <http://localhost:8080/pharmacysystem/event/prescriptionReady/data/prop/medication> .
+
+<http://localhost:8080/labsystem> a td:Thing .
+<http://localhost:8080/labsystem> td:title "LabSystem" .
+<http://localhost:8080/labsystem> td:hasActionAffordance <http://localhost:8080/labsystem/action/orderTest> .
+<http://localhost:8080/labsystem/action/orderTest> td:name "orderTest" .
+<http://localhost:8080/labsystem/action/orderTest> td:title "Order Lab Test" .
+<http://localhost:8080/labsystem/action/orderTest> td:description "Requests the laboratory to run a specific clinical test on a patient sample, such as a blood test or culture" .
+<http://localhost:8080/labsystem/action/orderTest> td:hasInputSchema <http://localhost:8080/labsystem/action/orderTest/input> .
+<http://localhost:8080/labsystem/action/orderTest/input> a js:ObjectSchema .
+<http://localhost:8080/labsystem/action/orderTest/input/prop/patientId> a js:StringSchema .
+<http://localhost:8080/labsystem/action/orderTest/input/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/labsystem/action/orderTest/input/prop/patientId> td:description "The identifier of the patient whose sample should be tested" .
+<http://localhost:8080/labsystem/action/orderTest/input/prop/testType> a js:StringSchema .
+<http://localhost:8080/labsystem/action/orderTest/input/prop/testType> js:propertyName "testType" .
+<http://localhost:8080/labsystem/action/orderTest/input/prop/testType> td:description "The type of lab test to perform, for example full blood count, culture, or glucose level" .
+<http://localhost:8080/labsystem/action/orderTest/input> js:properties <http://localhost:8080/labsystem/action/orderTest/input/prop/patientId>, <http://localhost:8080/labsystem/action/orderTest/input/prop/testType> .
+<http://localhost:8080/labsystem> td:hasEventAffordance <http://localhost:8080/labsystem/event/resultsReady> .
+<http://localhost:8080/labsystem/event/resultsReady> td:name "resultsReady" .
+<http://localhost:8080/labsystem/event/resultsReady> td:title "Lab Results Ready" .
+<http://localhost:8080/labsystem/event/resultsReady> td:description "Fires when the laboratory has completed processing a patient test and the results are available for the doctor to review" .
+<http://localhost:8080/labsystem/event/resultsReady> td:hasNotificationSchema <http://localhost:8080/labsystem/event/resultsReady/data> .
+<http://localhost:8080/labsystem/event/resultsReady/data> a js:ObjectSchema .
+<http://localhost:8080/labsystem/event/resultsReady/data/prop/patientId> a js:StringSchema .
+<http://localhost:8080/labsystem/event/resultsReady/data/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/labsystem/event/resultsReady/data/prop/patientId> td:description "The identifier of the patient whose results are ready" .
+<http://localhost:8080/labsystem/event/resultsReady/data/prop/testType> a js:StringSchema .
+<http://localhost:8080/labsystem/event/resultsReady/data/prop/testType> js:propertyName "testType" .
+<http://localhost:8080/labsystem/event/resultsReady/data/prop/testType> td:description "The type of test whose results are now available" .
+<http://localhost:8080/labsystem/event/resultsReady/data> js:properties <http://localhost:8080/labsystem/event/resultsReady/data/prop/patientId>, <http://localhost:8080/labsystem/event/resultsReady/data/prop/testType> .
+
+<http://localhost:8080/waitingroom> a td:Thing .
+<http://localhost:8080/waitingroom> td:title "WaitingRoom" .
+<http://localhost:8080/waitingroom> td:hasActionAffordance <http://localhost:8080/waitingroom/action/displayWaitTime> .
+<http://localhost:8080/waitingroom/action/displayWaitTime> td:name "displayWaitTime" .
+<http://localhost:8080/waitingroom/action/displayWaitTime> td:title "Display Wait Time" .
+<http://localhost:8080/waitingroom/action/displayWaitTime> td:description "Updates the waiting room display board to show patients the current estimated waiting time in minutes" .
+<http://localhost:8080/waitingroom/action/displayWaitTime> td:hasInputSchema <http://localhost:8080/waitingroom/action/displayWaitTime/input> .
+<http://localhost:8080/waitingroom/action/displayWaitTime/input> a js:NumberSchema .
+<http://localhost:8080/waitingroom/action/displayWaitTime/input> td:description "The estimated waiting time in minutes to display" .
+<http://localhost:8080/waitingroom> td:hasEventAffordance <http://localhost:8080/waitingroom/event/capacityExceeded> .
+<http://localhost:8080/waitingroom/event/capacityExceeded> td:name "capacityExceeded" .
+<http://localhost:8080/waitingroom/event/capacityExceeded> td:title "Waiting Room Capacity Exceeded" .
+<http://localhost:8080/waitingroom/event/capacityExceeded> td:description "Fires when the number of patients in the waiting room exceeds the maximum safe capacity, indicating the area is overcrowded" .
+<http://localhost:8080/waitingroom/event/capacityExceeded> td:hasNotificationSchema <http://localhost:8080/waitingroom/event/capacityExceeded/data> .
+<http://localhost:8080/waitingroom/event/capacityExceeded/data> a js:ObjectSchema .
+<http://localhost:8080/waitingroom/event/capacityExceeded/data/prop/currentCount> a js:NumberSchema .
+<http://localhost:8080/waitingroom/event/capacityExceeded/data/prop/currentCount> js:propertyName "currentCount" .
+<http://localhost:8080/waitingroom/event/capacityExceeded/data/prop/currentCount> td:description "The current number of patients in the waiting room" .
+<http://localhost:8080/waitingroom/event/capacityExceeded/data/prop/capacity> a js:NumberSchema .
+<http://localhost:8080/waitingroom/event/capacityExceeded/data/prop/capacity> js:propertyName "capacity" .
+<http://localhost:8080/waitingroom/event/capacityExceeded/data/prop/capacity> td:description "The maximum safe capacity of the waiting room" .
+<http://localhost:8080/waitingroom/event/capacityExceeded/data> js:properties <http://localhost:8080/waitingroom/event/capacityExceeded/data/prop/currentCount>, <http://localhost:8080/waitingroom/event/capacityExceeded/data/prop/capacity> .
+
+<http://localhost:8080/stafflocator> a td:Thing .
+<http://localhost:8080/stafflocator> td:title "StaffLocator" .
+<http://localhost:8080/stafflocator> td:hasActionAffordance <http://localhost:8080/stafflocator/action/locateStaff> .
+<http://localhost:8080/stafflocator/action/locateStaff> td:name "locateStaff" .
+<http://localhost:8080/stafflocator/action/locateStaff> td:title "Locate Staff Member" .
+<http://localhost:8080/stafflocator/action/locateStaff> td:description "Triggers the staff tracking system to find the current location of a specific staff member within the hospital" .
+<http://localhost:8080/stafflocator/action/locateStaff> td:hasInputSchema <http://localhost:8080/stafflocator/action/locateStaff/input> .
+<http://localhost:8080/stafflocator/action/locateStaff/input> a js:StringSchema .
+<http://localhost:8080/stafflocator/action/locateStaff/input> td:description "The identifier of the staff member to locate" .
+<http://localhost:8080/stafflocator> td:hasEventAffordance <http://localhost:8080/stafflocator/event/staffLocated> .
+<http://localhost:8080/stafflocator/event/staffLocated> td:name "staffLocated" .
+<http://localhost:8080/stafflocator/event/staffLocated> td:title "Staff Member Located" .
+<http://localhost:8080/stafflocator/event/staffLocated> td:description "Fires when the tracking system has found the current position of a staff member in the hospital" .
+<http://localhost:8080/stafflocator/event/staffLocated> td:hasNotificationSchema <http://localhost:8080/stafflocator/event/staffLocated/data> .
+<http://localhost:8080/stafflocator/event/staffLocated/data> a js:ObjectSchema .
+<http://localhost:8080/stafflocator/event/staffLocated/data/prop/staffId> a js:StringSchema .
+<http://localhost:8080/stafflocator/event/staffLocated/data/prop/staffId> js:propertyName "staffId" .
+<http://localhost:8080/stafflocator/event/staffLocated/data/prop/staffId> td:description "The identifier of the staff member who was located" .
+<http://localhost:8080/stafflocator/event/staffLocated/data/prop/location> a js:StringSchema .
+<http://localhost:8080/stafflocator/event/staffLocated/data/prop/location> js:propertyName "location" .
+<http://localhost:8080/stafflocator/event/staffLocated/data/prop/location> td:description "The ward or room where the staff member is currently located" .
+<http://localhost:8080/stafflocator/event/staffLocated/data> js:properties <http://localhost:8080/stafflocator/event/staffLocated/data/prop/staffId>, <http://localhost:8080/stafflocator/event/staffLocated/data/prop/location> .
+
+<http://localhost:8080/mriscanner> a td:Thing .
+<http://localhost:8080/mriscanner> td:title "MRIScanner" .
+<http://localhost:8080/mriscanner> td:hasActionAffordance <http://localhost:8080/mriscanner/action/scheduleScan> .
+<http://localhost:8080/mriscanner/action/scheduleScan> td:name "scheduleScan" .
+<http://localhost:8080/mriscanner/action/scheduleScan> td:title "Schedule MRI Scan" .
+<http://localhost:8080/mriscanner/action/scheduleScan> td:description "Books an MRI scan for a patient with a specified scan type and urgency level" .
+<http://localhost:8080/mriscanner/action/scheduleScan> td:hasInputSchema <http://localhost:8080/mriscanner/action/scheduleScan/input> .
+<http://localhost:8080/mriscanner/action/scheduleScan/input> a js:ObjectSchema .
+<http://localhost:8080/mriscanner/action/scheduleScan/input/prop/patientId> a js:StringSchema .
+<http://localhost:8080/mriscanner/action/scheduleScan/input/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/mriscanner/action/scheduleScan/input/prop/patientId> td:description "The identifier of the patient who needs the MRI scan" .
+<http://localhost:8080/mriscanner/action/scheduleScan/input/prop/scanType> a js:StringSchema .
+<http://localhost:8080/mriscanner/action/scheduleScan/input/prop/scanType> js:propertyName "scanType" .
+<http://localhost:8080/mriscanner/action/scheduleScan/input/prop/scanType> td:description "The type of MRI scan required, for example brain, spine, or full body" .
+<http://localhost:8080/mriscanner/action/scheduleScan/input/prop/urgency> a js:StringSchema .
+<http://localhost:8080/mriscanner/action/scheduleScan/input/prop/urgency> js:propertyName "urgency" .
+<http://localhost:8080/mriscanner/action/scheduleScan/input/prop/urgency> td:description "The scheduling urgency: routine, urgent, or emergency" .
+<http://localhost:8080/mriscanner/action/scheduleScan/input> js:properties <http://localhost:8080/mriscanner/action/scheduleScan/input/prop/patientId>, <http://localhost:8080/mriscanner/action/scheduleScan/input/prop/scanType>, <http://localhost:8080/mriscanner/action/scheduleScan/input/prop/urgency> .
+<http://localhost:8080/mriscanner> td:hasEventAffordance <http://localhost:8080/mriscanner/event/scanComplete> .
+<http://localhost:8080/mriscanner/event/scanComplete> td:name "scanComplete" .
+<http://localhost:8080/mriscanner/event/scanComplete> td:title "MRI Scan Complete" .
+<http://localhost:8080/mriscanner/event/scanComplete> td:description "Fires when an MRI scan has finished and the imaging results are ready for the doctor to review" .
+<http://localhost:8080/mriscanner/event/scanComplete> td:hasNotificationSchema <http://localhost:8080/mriscanner/event/scanComplete/data> .
+<http://localhost:8080/mriscanner/event/scanComplete/data> a js:ObjectSchema .
+<http://localhost:8080/mriscanner/event/scanComplete/data/prop/patientId> a js:StringSchema .
+<http://localhost:8080/mriscanner/event/scanComplete/data/prop/patientId> js:propertyName "patientId" .
+<http://localhost:8080/mriscanner/event/scanComplete/data/prop/patientId> td:description "The identifier of the patient whose scan has been completed" .
+<http://localhost:8080/mriscanner/event/scanComplete/data/prop/scanType> a js:StringSchema .
+<http://localhost:8080/mriscanner/event/scanComplete/data/prop/scanType> js:propertyName "scanType" .
+<http://localhost:8080/mriscanner/event/scanComplete/data/prop/scanType> td:description "The type of MRI scan that was completed" .
+<http://localhost:8080/mriscanner/event/scanComplete/data> js:properties <http://localhost:8080/mriscanner/event/scanComplete/data/prop/patientId>, <http://localhost:8080/mriscanner/event/scanComplete/data/prop/scanType> .
+
+<http://localhost:8080/equipmenttracker> a td:Thing .
+<http://localhost:8080/equipmenttracker> td:title "EquipmentTracker" .
+<http://localhost:8080/equipmenttracker> td:hasEventAffordance <http://localhost:8080/equipmenttracker/event/equipmentMoved> .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved> td:name "equipmentMoved" .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved> td:title "Equipment Moved" .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved> td:description "Fires when a tracked medical device such as a wheelchair, defibrillator, or infusion pump is moved from one location to another" .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved> td:hasNotificationSchema <http://localhost:8080/equipmenttracker/event/equipmentMoved/data> .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data> a js:ObjectSchema .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/itemId> a js:StringSchema .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/itemId> js:propertyName "itemId" .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/itemId> td:description "The identifier of the medical equipment that was moved" .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/from> a js:StringSchema .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/from> js:propertyName "from" .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/from> td:description "The location the equipment was moved from" .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/to> a js:StringSchema .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/to> js:propertyName "to" .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/to> td:description "The location the equipment was moved to" .
+<http://localhost:8080/equipmenttracker/event/equipmentMoved/data> js:properties <http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/itemId>, <http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/from>, <http://localhost:8080/equipmenttracker/event/equipmentMoved/data/prop/to> .
+<http://localhost:8080/equipmenttracker> td:hasEventAffordance <http://localhost:8080/equipmenttracker/event/equipmentNotFound> .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound> td:name "equipmentNotFound" .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound> td:title "Equipment Not Found" .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound> td:description "Fires when a critical medical device cannot be located in the hospital, reporting where it was last seen" .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound> td:hasNotificationSchema <http://localhost:8080/equipmenttracker/event/equipmentNotFound/data> .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound/data> a js:ObjectSchema .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound/data/prop/itemId> a js:StringSchema .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound/data/prop/itemId> js:propertyName "itemId" .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound/data/prop/itemId> td:description "The identifier of the missing medical equipment" .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound/data/prop/lastSeen> a js:StringSchema .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound/data/prop/lastSeen> js:propertyName "lastSeen" .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound/data/prop/lastSeen> td:description "The location where the equipment was last detected" .
+<http://localhost:8080/equipmenttracker/event/equipmentNotFound/data> js:properties <http://localhost:8080/equipmenttracker/event/equipmentNotFound/data/prop/itemId>, <http://localhost:8080/equipmenttracker/event/equipmentNotFound/data/prop/lastSeen> .
+
+<http://localhost:8080/emergencyroom> a td:Thing .
+<http://localhost:8080/emergencyroom> td:title "EmergencyRoom" .
+<http://localhost:8080/emergencyroom> td:hasActionAffordance <http://localhost:8080/emergencyroom/action/prepareForArrival> .
+<http://localhost:8080/emergencyroom/action/prepareForArrival> td:name "prepareForArrival" .
+<http://localhost:8080/emergencyroom/action/prepareForArrival> td:title "Prepare for Patient Arrival" .
+<http://localhost:8080/emergencyroom/action/prepareForArrival> td:description "Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition" .
+<http://localhost:8080/emergencyroom/action/prepareForArrival> td:hasInputSchema <http://localhost:8080/emergencyroom/action/prepareForArrival/input> .
+<http://localhost:8080/emergencyroom/action/prepareForArrival/input> a js:ObjectSchema .
+<http://localhost:8080/emergencyroom/action/prepareForArrival/input/prop/patientCount> a js:NumberSchema .
+<http://localhost:8080/emergencyroom/action/prepareForArrival/input/prop/patientCount> js:propertyName "patientCount" .
+<http://localhost:8080/emergencyroom/action/prepareForArrival/input/prop/patientCount> td:description "The number of patients arriving" .
+<http://localhost:8080/emergencyroom/action/prepareForArrival/input/prop/condition> a js:StringSchema .
+<http://localhost:8080/emergencyroom/action/prepareForArrival/input/prop/condition> js:propertyName "condition" .
+<http://localhost:8080/emergencyroom/action/prepareForArrival/input/prop/condition> td:description "A brief description of the incoming patient's condition or injury type" .
+<http://localhost:8080/emergencyroom/action/prepareForArrival/input> js:properties <http://localhost:8080/emergencyroom/action/prepareForArrival/input/prop/patientCount>, <http://localhost:8080/emergencyroom/action/prepareForArrival/input/prop/condition> .
+<http://localhost:8080/emergencyroom> td:hasActionAffordance <http://localhost:8080/emergencyroom/action/alertERTeam> .
+<http://localhost:8080/emergencyroom/action/alertERTeam> td:name "alertERTeam" .
+<http://localhost:8080/emergencyroom/action/alertERTeam> td:title "Alert ER Team" .
+<http://localhost:8080/emergencyroom/action/alertERTeam> td:description "Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding" .
+<http://localhost:8080/emergencyroom/action/alertERTeam> td:hasInputSchema <http://localhost:8080/emergencyroom/action/alertERTeam/input> .
+<http://localhost:8080/emergencyroom/action/alertERTeam/input> a js:ObjectSchema .
+<http://localhost:8080/emergencyroom/action/alertERTeam/input/prop/type> a js:StringSchema .
+<http://localhost:8080/emergencyroom/action/alertERTeam/input/prop/type> js:propertyName "type" .
+<http://localhost:8080/emergencyroom/action/alertERTeam/input/prop/type> td:description "The type of situation requiring the ER team response, for example overcrowding or mass casualty" .
+<http://localhost:8080/emergencyroom/action/alertERTeam/input/prop/urgency> a js:StringSchema .
+<http://localhost:8080/emergencyroom/action/alertERTeam/input/prop/urgency> js:propertyName "urgency" .
+<http://localhost:8080/emergencyroom/action/alertERTeam/input/prop/urgency> td:description "The urgency level of the alert: low, high, or critical" .
+<http://localhost:8080/emergencyroom/action/alertERTeam/input> js:properties <http://localhost:8080/emergencyroom/action/alertERTeam/input/prop/type>, <http://localhost:8080/emergencyroom/action/alertERTeam/input/prop/urgency> .
+<http://localhost:8080/emergencyroom> td:hasEventAffordance <http://localhost:8080/emergencyroom/event/overcrowded> .
+<http://localhost:8080/emergencyroom/event/overcrowded> td:name "overcrowded" .
+<http://localhost:8080/emergencyroom/event/overcrowded> td:title "Emergency Room Overcrowded" .
+<http://localhost:8080/emergencyroom/event/overcrowded> td:description "Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients" .
+<http://localhost:8080/emergencyroom/event/overcrowded> td:hasNotificationSchema <http://localhost:8080/emergencyroom/event/overcrowded/data> .
+<http://localhost:8080/emergencyroom/event/overcrowded/data> a js:ObjectSchema .
+<http://localhost:8080/emergencyroom/event/overcrowded/data/prop/currentCount> a js:NumberSchema .
+<http://localhost:8080/emergencyroom/event/overcrowded/data/prop/currentCount> js:propertyName "currentCount" .
+<http://localhost:8080/emergencyroom/event/overcrowded/data/prop/currentCount> td:description "The current number of patients in the emergency room" .
+<http://localhost:8080/emergencyroom/event/overcrowded/data/prop/capacity> a js:NumberSchema .
+<http://localhost:8080/emergencyroom/event/overcrowded/data/prop/capacity> js:propertyName "capacity" .
+<http://localhost:8080/emergencyroom/event/overcrowded/data/prop/capacity> td:description "The maximum safe capacity of the emergency room" .
+<http://localhost:8080/emergencyroom/event/overcrowded/data> js:properties <http://localhost:8080/emergencyroom/event/overcrowded/data/prop/currentCount>, <http://localhost:8080/emergencyroom/event/overcrowded/data/prop/capacity> .

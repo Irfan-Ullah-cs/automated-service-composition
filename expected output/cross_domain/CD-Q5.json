@@ -1,0 +1,167 @@
+[
+  {
+    "id": "7500000000000001",
+    "type": "tab",
+    "label": "CD-Q5 - Home Smoke Evacuation with Conditional City Alert",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "7500000000000002",
+    "type": "system-event-node",
+    "z": "7500000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "smokeDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/smokedetector\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The room or area of the home where smoke was detected\"}, \"level\": {\"type\": \"string\", \"description\": \"The severity of the smoke reading: low, medium, or high\"}}}, \"description\": \"Fires when smoke or dangerous gases are detected in the home, indicating a possible fire or carbon monoxide leak\", \"title\": \"Smoke Detected\", \"event\": \"smokeDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7500000000000003",
+        "7500000000000004",
+        "7500000000000005",
+        "7500000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "7500000000000003",
+    "type": "system-action-node",
+    "z": "7500000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "unlock",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doorlock\", \"params\": {}, \"description\": \"Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected\", \"title\": \"Unlock\", \"action\": \"unlock\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7500000000000004",
+    "type": "system-action-node",
+    "z": "7500000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "turnOn",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartlight\", \"params\": {}, \"description\": \"Turns on the smart light\", \"title\": \"Turn On\", \"action\": \"turnOn\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7500000000000005",
+    "type": "change",
+    "z": "7500000000000001",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "Warning: smoke detected in the home. Please evacuate immediately.",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7500000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "7500000000000006",
+    "type": "system-action-node",
+    "z": "7500000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "announce",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle\", \"title\": \"Announce\", \"action\": \"announce\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7500000000000007",
+    "type": "switch",
+    "z": "7500000000000001",
+    "name": "level eq high",
+    "property": "payload.level",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "high",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7500000000000008"
+      ]
+    ]
+  },
+  {
+    "id": "7500000000000008",
+    "type": "function",
+    "z": "7500000000000001",
+    "name": "Build alertIncident params",
+    "func": "msg.payload = {\n  type: \"fire\",\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7500000000000009"
+      ]
+    ]
+  },
+  {
+    "id": "7500000000000009",
+    "type": "system-action-node",
+    "z": "7500000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertIncident",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyservices\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response\", \"title\": \"Alert Incident\", \"action\": \"alertIncident\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

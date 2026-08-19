@@ -1,0 +1,147 @@
+[
+  {
+    "id": "a200000000000001",
+    "type": "tab",
+    "label": "CX-Q2 - MRI + Lab Results (AND join)",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "a200000000000002",
+    "type": "system-event-node",
+    "z": "a200000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "scanComplete",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/mriscanner\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the patient whose scan has been completed\"}, \"scanType\": {\"type\": \"string\", \"description\": \"The type of MRI scan that was completed\"}}}, \"description\": \"Fires when an MRI scan has finished and the imaging results are ready for the doctor to review\", \"title\": \"MRI Scan Complete\", \"event\": \"scanComplete\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 110,
+    "y": 130,
+    "wires": [
+      [
+        "a200000000000003"
+      ]
+    ]
+  },
+  {
+    "id": "a200000000000003",
+    "type": "function",
+    "z": "a200000000000001",
+    "name": "Set topic: scan",
+    "func": "msg.topic = \"scan\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 310,
+    "y": 130,
+    "wires": [
+      [
+        "a200000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "a200000000000004",
+    "type": "system-event-node",
+    "z": "a200000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "resultsReady",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/labsystem\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the patient whose results are ready\"}, \"testType\": {\"type\": \"string\", \"description\": \"The type of test whose results are now available\"}}}, \"description\": \"Fires when the laboratory has completed processing a patient test and the results are available for the doctor to review\", \"title\": \"Lab Results Ready\", \"event\": \"resultsReady\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 110,
+    "y": 200,
+    "wires": [
+      [
+        "a200000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "a200000000000005",
+    "type": "function",
+    "z": "a200000000000001",
+    "name": "Set topic: lab",
+    "func": "msg.topic = \"lab\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 310,
+    "y": 200,
+    "wires": [
+      [
+        "a200000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "a200000000000006",
+    "type": "join",
+    "z": "a200000000000001",
+    "name": "",
+    "mode": "custom",
+    "build": "object",
+    "property": "payload",
+    "propertyType": "msg",
+    "key": "topic",
+    "joiner": "\\n",
+    "joinerType": "str",
+    "accumulate": false,
+    "timeout": "",
+    "count": "2",
+    "reduceRight": false,
+    "outputs": 1,
+    "x": 510,
+    "y": 165,
+    "wires": [
+      [
+        "a200000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "a200000000000007",
+    "type": "function",
+    "z": "a200000000000001",
+    "name": "Build pageDoctor from merged results",
+    "func": "msg.payload = {\n  urgency: \"routine\",\n  location: \"radiology\",\n  message: \"Results ready for patient \" + msg.payload.scan.patientId +\n           \": \" + msg.payload.scan.scanType + \" scan and \" +\n           msg.payload.lab.testType + \" lab test\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 165,
+    "wires": [
+      [
+        "a200000000000008"
+      ]
+    ]
+  },
+  {
+    "id": "a200000000000008",
+    "type": "system-action-node",
+    "z": "a200000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "pageDoctor",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 910,
+    "y": 165,
+    "wires": [
+      []
+    ]
+  }
+]

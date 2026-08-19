@@ -1,0 +1,101 @@
+[
+  {
+    "id": "7200000000000001",
+    "type": "tab",
+    "label": "CD-Q2 - Power Outage to Energy Department and Hospital ER Team",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "7200000000000002",
+    "type": "system-event-node",
+    "z": "7200000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "powerOutageDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/energymonitor\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The location of the power outage\"}, \"time\": {\"type\": \"number\", \"description\": \"The time in seconds since the outage was first detected\"}}}, \"description\": \"Notifies when a power outage has been detected, reporting the location and how long the outage has lasted\", \"title\": \"Power Outage Detected\", \"event\": \"powerOutageDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7200000000000003",
+        "7200000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "7200000000000003",
+    "type": "function",
+    "z": "7200000000000001",
+    "name": "Extract location for notifyOutage",
+    "func": "msg.payload = msg.payload.location;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7200000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "7200000000000004",
+    "type": "system-action-node",
+    "z": "7200000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "notifyOutage",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/energydepartment\", \"params\": {}, \"description\": \"Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs\", \"title\": \"Notify Outage\", \"action\": \"notifyOutage\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7200000000000005",
+    "type": "function",
+    "z": "7200000000000001",
+    "name": "Build alertERTeam params",
+    "func": "msg.payload = {\n  type: \"power outage\",\n  urgency: \"critical\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "7200000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "7200000000000006",
+    "type": "system-action-node",
+    "z": "7200000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertERTeam",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"type\": \"string\", \"urgency\": \"string\"}, \"description\": \"Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding\", \"title\": \"Alert ER Team\", \"action\": \"alertERTeam\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WoT Mock Server</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Consolas','Menlo',monospace; background:#0d1117; color:#e6edf3; height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+
+header { background:#161b22; border-bottom:1px solid #30363d; padding:9px 14px; display:flex; align-items:center; gap:10px; flex-shrink:0; }
+header h1 { font-size:13px; color:#58a6ff; font-weight:600; }
+.chip { background:#21262d; border:1px solid #30363d; border-radius:4px; padding:3px 8px; font-size:11px; color:#8b949e; }
+.chip b { color:#e6edf3; }
+.chip.pend b { color:#f0883e; }
+#pulse { width:7px; height:7px; border-radius:50%; background:#3fb950; margin-left:auto; animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.layout { display:flex; flex:1; overflow:hidden; }
+
+/* sidebar */
+.sidebar { width:215px; background:#161b22; border-right:1px solid #30363d; display:flex; flex-direction:column; flex-shrink:0; }
+.sb-head { padding:7px 9px; border-bottom:1px solid #30363d; }
+.sb-head input { width:100%; background:#0d1117; border:1px solid #30363d; color:#e6edf3; padding:5px 7px; border-radius:4px; font-size:12px; font-family:inherit; outline:none; }
+.sb-head input:focus { border-color:#58a6ff; }
+.thing-list { flex:1; overflow-y:auto; }
+.thing-list::-webkit-scrollbar { width:3px; }
+.thing-list::-webkit-scrollbar-thumb { background:#30363d; }
+.domain-hdr { padding:5px 9px 3px; font-size:10px; color:#6e7681; text-transform:uppercase; letter-spacing:.7px; background:#0d1117; border-top:1px solid #21262d; display:flex; align-items:center; gap:5px; }
+.d-dot { width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+.thing-item { padding:5px 9px; cursor:pointer; font-size:12px; color:#8b949e; display:flex; align-items:center; gap:5px; border-left:2px solid transparent; transition:background .1s,color .1s; }
+.thing-item:hover { background:#1c2128; color:#c9d1d9; }
+.thing-item.active { background:#1c2128; color:#e6edf3; border-left-color:#58a6ff; }
+.ev-badge { margin-left:auto; font-size:10px; color:#6e7681; background:#21262d; padding:1px 4px; border-radius:3px; }
+
+/* center */
+.center { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+.c-inner { flex:1; padding:14px; overflow-y:auto; }
+.c-inner::-webkit-scrollbar { width:3px; }
+.c-inner::-webkit-scrollbar-thumb { background:#30363d; }
+.empty { color:#6e7681; font-size:13px; text-align:center; margin-top:60px; }
+.thing-name { font-size:18px; font-weight:600; margin-bottom:2px; }
+.thing-meta { font-size:11px; color:#6e7681; margin-bottom:14px; }
+.thing-meta span { background:#21262d; border-radius:3px; padding:1px 6px; margin-right:4px; }
+.sec { font-size:10px; color:#6e7681; text-transform:uppercase; letter-spacing:.7px; margin-bottom:7px; }
+.ev-chips { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:14px; }
+.ev-chip { background:#21262d; border:1px solid #30363d; color:#8b949e; padding:5px 11px; border-radius:4px; cursor:pointer; font-size:12px; font-family:inherit; transition:all .12s; }
+.ev-chip:hover { background:#1c2128; color:#c9d1d9; }
+.ev-chip.on { background:#1c2128; color:#58a6ff; border-color:#58a6ff; }
+.no-ev { font-size:12px; color:#6e7681; }
+
+/* property rows */
+.prop-grid { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+.prop-row { background:#161b22; border:1px solid #30363d; border-radius:5px; padding:8px 10px; display:flex; align-items:center; gap:8px; }
+.prop-name { font-size:12px; color:#c9d1d9; min-width:120px; }
+.prop-type { font-size:10px; color:#6e7681; background:#21262d; padding:1px 5px; border-radius:3px; }
+.prop-input { flex:1; background:#0d1117; border:1px solid #30363d; color:#e6edf3; padding:4px 7px; border-radius:4px; font-size:12px; font-family:inherit; outline:none; }
+.prop-input:focus { border-color:#58a6ff; }
+.btn-set { background:#1f4a8a; border:1px solid #2a5fa0; color:#a0c8ff; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:11px; font-family:inherit; transition:background .12s; white-space:nowrap; }
+.btn-set:hover { background:#2a5fa0; }
+.prop-val { font-size:11px; color:#3fb950; min-width:60px; text-align:right; }
+
+/* fire form */
+.fire-box { background:#161b22; border:1px solid #30363d; border-radius:6px; padding:13px; }
+.fb-name { font-size:13px; color:#c9d1d9; margin-bottom:2px; }
+.fb-desc { font-size:11px; color:#6e7681; margin-bottom:12px; line-height:1.4; }
+.field { margin-bottom:9px; }
+.field label { display:block; font-size:11px; color:#8b949e; margin-bottom:3px; }
+.field label .ty { color:#6e7681; font-size:10px; margin-left:3px; }
+.field input, .field textarea { width:100%; background:#0d1117; border:1px solid #30363d; color:#e6edf3; padding:6px 7px; border-radius:4px; font-size:12px; font-family:inherit; outline:none; }
+.field input:focus, .field textarea:focus { border-color:#58a6ff; }
+.field textarea { resize:vertical; min-height:60px; }
+.fire-row { display:flex; align-items:center; gap:9px; margin-top:10px; }
+.btn-fire { background:#238636; border:1px solid #2ea043; color:#fff; padding:7px 16px; border-radius:5px; cursor:pointer; font-size:13px; font-family:inherit; font-weight:600; transition:background .12s; }
+.btn-fire:hover { background:#2ea043; }
+.fire-msg { font-size:12px; }
+.fire-msg.ok  { color:#3fb950; }
+.fire-msg.err { color:#f85149; }
+
+/* log */
+.log-panel { width:340px; background:#161b22; border-left:1px solid #30363d; display:flex; flex-direction:column; flex-shrink:0; }
+.log-hdr { padding:9px 13px; border-bottom:1px solid #30363d; display:flex; align-items:center; gap:8px; }
+.log-title { font-size:10px; color:#6e7681; text-transform:uppercase; letter-spacing:.7px; flex:1; }
+.btn-clr { background:none; border:none; color:#6e7681; cursor:pointer; font-size:11px; font-family:inherit; padding:2px 5px; border-radius:3px; }
+.btn-clr:hover { color:#f85149; background:#21262d; }
+.log-list { flex:1; overflow-y:auto; padding:7px; }
+.log-list::-webkit-scrollbar { width:3px; }
+.log-list::-webkit-scrollbar-thumb { background:#30363d; }
+.log-empty { color:#6e7681; font-size:12px; text-align:center; margin-top:20px; }
+.log-entry { background:#0d1117; border:1px solid #21262d; border-radius:5px; padding:7px 9px; margin-bottom:5px; animation:in .15s ease; }
+@keyframes in { from{opacity:0;transform:translateY(-3px)} to{opacity:1;transform:translateY(0)} }
+.log-hd { display:flex; align-items:baseline; gap:3px; margin-bottom:3px; }
+.ld { color:#58a6ff; font-size:12px; }
+.ls { color:#6e7681; font-size:12px; }
+.la { color:#e6edf3; font-size:12px; }
+.lt { margin-left:auto; font-size:10px; color:#6e7681; }
+.lp { font-size:11px; color:#6e7681; white-space:pre-wrap; word-break:break-all; }
+.lp.nop { font-style:italic; }
+
+.col-SmartCity{color:#f0883e} .dot-SmartCity{background:#f0883e}
+.col-SmartHome{color:#58a6ff} .dot-SmartHome{background:#58a6ff}
+.col-Hospital {color:#3fb950} .dot-Hospital {background:#3fb950}
+.col-Campus   {color:#bc8cff} .dot-Campus   {background:#bc8cff}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ WoT Mock Server</h1>
+  <div class="chip"><b>localhost:8080</b></div>
+  <div class="chip">Things <b id="s-things">…</b></div>
+  <div class="chip">Actions fired <b id="s-actions">0</b></div>
+  <div class="chip pend">Pending <b id="s-pending">0</b></div>
+  <div id="pulse"></div>
+</header>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="sb-head">
+      <input id="search" placeholder="Search things…" oninput="filter(this.value)">
+    </div>
+    <div class="thing-list" id="tlist"></div>
+  </div>
+
+  <div class="center">
+    <div class="c-inner" id="center">
+      <div class="empty">← Select a Thing to trigger events or set properties</div>
+    </div>
+  </div>
+
+  <div class="log-panel">
+    <div class="log-hdr">
+      <div class="log-title">Action Log</div>
+      <button class="btn-clr" onclick="clearLog()">Clear</button>
+    </div>
+    <div class="log-list" id="log-list">
+      <div class="log-empty">Waiting for actions…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let allThings = [], selThing = null, selEvent = null;
+const logEntries = [];
+const propCache  = {};  // device:prop → current displayed value
+
+async function init() {
+  const res = await fetch('/admin/things');
+  allThings = await res.json();
+  document.getElementById('s-things').textContent = allThings.length;
+  renderSidebar(allThings);
+  const lr = await fetch('/admin/log');
+  (await lr.json()).reverse().forEach(e => logEntries.push(e));
+  renderLog();
+  const es = new EventSource('/admin/stream');
+  es.onmessage = e => {
+    const msg = JSON.parse(e.data);
+    if (msg.type === 'action') {
+      logEntries.unshift(msg);
+      if (logEntries.length > 200) logEntries.pop();
+      renderLog();
+      document.getElementById('s-actions').textContent = logEntries.length;
+    }
+    if (msg.type === 'trigger') {
+      document.getElementById('s-pending').textContent =
+        parseInt(document.getElementById('s-pending').textContent||'0') + 1;
+    }
+    if (msg.type === 'property') {
+      propCache[msg.key] = msg.value;
+      const el = document.getElementById(`pval-${msg.key.replace(':','-')}`);
+      if (el) el.textContent = JSON.stringify(msg.value);
+    }
+  };
+}
+
+function filter(q) {
+  renderSidebar(q ? allThings.filter(t => t.title.toLowerCase().includes(q.toLowerCase())) : allThings);
+}
+
+function renderSidebar(list) {
+  const c = document.getElementById('tlist');
+  c.innerHTML = '';
+  const order  = ['SmartCity','SmartHome','Hospital','Campus'];
+  const groups = {};
+  for (const t of list) { (groups[t.domain] = groups[t.domain]||[]).push(t); }
+  for (const d of order) {
+    if (!groups[d]) continue;
+    const h = document.createElement('div');
+    h.className = 'domain-hdr';
+    h.innerHTML = `<span class="d-dot dot-${d}"></span>${d} (${groups[d].length})`;
+    c.appendChild(h);
+    for (const t of groups[d]) {
+      const el = document.createElement('div');
+      el.className = 'thing-item' + (selThing?.key===t.key?' active':'');
+      el.innerHTML = `${t.title}<span class="ev-badge">${t.events.length}e ${t.props.length}p</span>`;
+      el.onclick = () => pick(t);
+      c.appendChild(el);
+    }
+  }
+}
+
+function pick(thing) {
+  selThing = thing; selEvent = null;
+  renderSidebar(allThings.filter(t =>
+    !document.getElementById('search').value ||
+    t.title.toLowerCase().includes(document.getElementById('search').value.toLowerCase())
+  ));
+  renderCenter();
+}
+
+async function renderCenter() {
+  const th = selThing;
+  const center = document.getElementById('center');
+
+  // load current property values
+  const propVals = {};
+  for (const p of th.props) {
+    try {
+      const r = await fetch(`/things/${th.key}/properties/${p.name}`);
+      const d = await r.json();
+      propVals[p.name] = d.value;
+    } catch(e) { propVals[p.name] = null; }
+  }
+
+  const chips = th.events.length === 0
+    ? '<span class="no-ev">No events</span>'
+    : th.events.map(e =>
+        `<button class="ev-chip${selEvent?.name===e.name?' on':''}" onclick="pickEv('${e.name}')">${e.name}</button>`
+      ).join('');
+
+  const propsHtml = th.props.length === 0 ? '' : `
+    <div class="sec">Properties — set values for property-guard flows</div>
+    <div class="prop-grid">
+      ${th.props.map(p => {
+        const k = `${th.key}-${p.name}`;
+        const cur = propVals[p.name];
+        const inputType = (p.type === 'number' || p.type === 'integer') ? 'number' : 'text';
+        return `<div class="prop-row">
+          <span class="prop-name">${p.name}</span>
+          <span class="prop-type">${p.type}</span>
+          <input class="prop-input" type="${inputType}" id="pi-${k}"
+            value="${cur !== null && cur !== undefined ? cur : ''}"
+            placeholder="${p.type === 'boolean' ? 'true / false' : p.type}">
+          <button class="btn-set" onclick="setProp('${th.key}','${p.name}','${p.type}','${k}')">Set</button>
+          <span class="prop-val" id="pval-${k}">${cur !== null && cur !== undefined ? JSON.stringify(cur) : '—'}</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+
+  center.innerHTML = `
+    <div class="thing-name col-${th.domain}">${th.title}</div>
+    <div class="thing-meta">
+      <span>${th.domain}</span>
+      <span>${th.events.length} events</span>
+      <span>${th.actions.length} actions</span>
+      <span>${th.props.length} properties</span>
+    </div>
+    ${propsHtml}
+    <div class="sec">Events — select to build payload and fire</div>
+    <div class="ev-chips">${chips}</div>
+    <div id="fire-area"></div>`;
+
+  if (selEvent) renderForm();
+}
+
+async function setProp(device, propName, propType, k) {
+  const el = document.getElementById(`pi-${k}`);
+  if (!el) return;
+  let val = el.value.trim();
+  let parsed;
+  try {
+    if (propType === 'number' || propType === 'integer') parsed = parseFloat(val);
+    else if (propType === 'boolean') parsed = val === 'true';
+    else parsed = val;
+  } catch(e) { parsed = val; }
+  const r = await fetch(`/things/${device}/properties/${propName}`, {
+    method: 'PUT', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({value: parsed})
+  });
+  if (r.ok) {
+    const valEl = document.getElementById(`pval-${k}`);
+    if (valEl) valEl.textContent = JSON.stringify(parsed);
+  }
+}
+
+function pickEv(name) {
+  selEvent = selThing.events.find(e => e.name === name);
+  document.querySelectorAll('.ev-chip').forEach(b =>
+    b.classList.toggle('on', b.textContent.trim() === name));
+  renderForm();
+}
+
+function renderForm() {
+  const area = document.getElementById('fire-area');
+  if (!area || !selEvent) return;
+  const ev = selEvent;
+  const data = ev.data || {};
+  let fields = '', mode = 'empty';
+
+  if (data.type === 'object' && data.properties && Object.keys(data.properties).length > 0) {
+    mode = 'obj';
+    for (const [prop, def] of Object.entries(data.properties)) {
+      const inp = (def.type==='number'||def.type==='integer') ? 'number' : 'text';
+      fields += `<div class="field">
+        <label>${prop}<span class="ty">${def.type}</span></label>
+        <input type="${inp}" id="f_${prop}" placeholder="${(def.description||'').substring(0,70)}" ${inp==='number'?'step="any"':''}>
+      </div>`;
+    }
+  } else if (data.type === 'array') {
+    mode = 'raw';
+    fields = `<div class="field">
+      <label>Payload<span class="ty">array (JSON)</span></label>
+      <textarea id="f_raw">[{"lat":45.7,"lng":4.8}]</textarea>
+    </div>`;
+  } else {
+    fields = `<p style="font-size:12px;color:#6e7681;margin-bottom:8px">No payload — fires empty event.</p>`;
+  }
+
+  area.innerHTML = `<div class="fire-box">
+    <div class="fb-name">${ev.name}</div>
+    <div class="fb-desc">${(ev.description||'').substring(0,150)}</div>
+    ${fields}
+    <div class="fire-row">
+      <button class="btn-fire" onclick="fire('${mode}')">▶ Fire</button>
+      <span id="fire-msg" class="fire-msg"></span>
+    </div>
+  </div>`;
+}
+
+async function fire(mode) {
+  if (!selThing || !selEvent) return;
+  let payload = {};
+  try {
+    if (mode === 'obj') {
+      for (const [prop, def] of Object.entries(selEvent.data.properties)) {
+        const el = document.getElementById(`f_${prop}`);
+        if (!el) continue;
+        const v = el.value.trim();
+        if (v === '') continue;
+        payload[prop] = (def.type==='number'||def.type==='integer') ? parseFloat(v) : v;
+      }
+    } else if (mode === 'raw') {
+      payload = JSON.parse(document.getElementById('f_raw').value || '[]');
+    }
+  } catch(e) { msg('err','Invalid JSON: '+e.message); return; }
+
+  try {
+    const r = await fetch(`/admin/trigger/${selThing.key}/${selEvent.name}`, {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    });
+    if (r.ok) msg('ok','✓ Queued — Node-RED picks it up on next poll (~5 s)');
+    else { const e=await r.json(); msg('err','✗ '+e.error); }
+  } catch(e) { msg('err','✗ '+e.message); }
+}
+
+function msg(type, text) {
+  const el = document.getElementById('fire-msg');
+  if (!el) return;
+  el.className='fire-msg '+type; el.textContent=text;
+  setTimeout(()=>el.textContent='', 5000);
+}
+
+function renderLog() {
+  const c = document.getElementById('log-list');
+  document.getElementById('s-actions').textContent = logEntries.length;
+  if (logEntries.length===0) { c.innerHTML='<div class="log-empty">Waiting for actions…</div>'; return; }
+  c.innerHTML = logEntries.slice(0,80).map(e => {
+    const t = new Date(e.ts).toLocaleTimeString();
+    const params = e.params;
+    const isEmpty = params === null || params === undefined ||
+                    (typeof params === 'object' && !Array.isArray(params) && Object.keys(params).length === 0);
+    const paramsHtml = isEmpty
+      ? `<div class="lp nop">(no params)</div>`
+      : `<div class="lp">${JSON.stringify(params, null, 2)}</div>`;
+    return `<div class="log-entry">
+      <div class="log-hd">
+        <span class="ld">${e.device}</span><span class="ls">.</span>
+        <span class="la">${e.action}</span><span class="lt">${t}</span>
+      </div>
+      ${paramsHtml}
+    </div>`;
+  }).join('');
+}
+
+async function clearLog() {
+  await fetch('/admin/log',{method:'DELETE'});
+  logEntries.length=0; renderLog();
+}
+
+setInterval(async () => {
+  const r = await fetch('/admin/pending');
+  const p = await r.json();
+  document.getElementById('s-pending').textContent = Object.keys(p).length;
+}, 3000);
+
+init();
+</script>
+</body>
+</html>

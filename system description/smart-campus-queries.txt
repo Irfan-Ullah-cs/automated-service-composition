@@ -1,0 +1,9 @@
+C-Q1: When energy consumption in a campus building exceeds its allowed limit, turn off that building's HVAC to bring usage back under control.
+
+C-Q2: When a library book becomes overdue, send a reminder to the student who borrowed it.
+
+C-Q3: When a campus elevator develops a fault, take it out of service and show an out-of-service notice on the display board at that location.
+
+C-Q4: When an intruder is detected on campus, lock down the affected zone, lock the building's main door, alert the security team to the location, show a warning on the display board there, and disable the elevators in that building.
+
+C-Q5: When campus Wi-Fi in a zone becomes congested, prioritise academic traffic there; if utilisation exceeds 90 percent, also broadcast a message warning students of slow connections.

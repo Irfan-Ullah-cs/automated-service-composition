@@ -1,0 +1,126 @@
+[
+  {
+    "id": "5000000000000001",
+    "type": "tab",
+    "label": "Q3 - Power Outage with Time Condition",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "5000000000000002",
+    "type": "system-event-node",
+    "z": "5000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "powerOutageDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/energymonitor\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The location of the power outage\"}, \"time\": {\"type\": \"number\", \"description\": \"The time in seconds since the outage was first detected\"}}}, \"description\": \"Notifies when a power outage has been detected, reporting the location and how long the outage has lasted\", \"title\": \"Power Outage Detected\", \"event\": \"powerOutageDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5000000000000003",
+        "5000000000000005"
+      ]
+    ]
+  },
+  {
+    "id": "5000000000000003",
+    "type": "function",
+    "z": "5000000000000001",
+    "name": "Extract location for notifyOutage",
+    "func": "msg.payload = msg.payload.location;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5000000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "5000000000000004",
+    "type": "system-action-node",
+    "z": "5000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "notifyOutage",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/energydepartment\", \"params\": {}, \"description\": \"Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs\", \"title\": \"Notify Outage\", \"action\": \"notifyOutage\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5000000000000005",
+    "type": "switch",
+    "z": "5000000000000001",
+    "name": "payload.time gte 3600",
+    "property": "payload.time",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gte",
+        "v": "3600",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5000000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "5000000000000006",
+    "type": "function",
+    "z": "5000000000000001",
+    "name": "Build alertResident params",
+    "func": "msg.payload = {\n  type: \"power outage\",\n  details: \"Power outage at \" + msg.payload.location + \". Outage duration exceeds 1 hour.\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "5000000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "5000000000000007",
+    "type": "system-action-node",
+    "z": "5000000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertResident",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/residentdevice\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard\", \"title\": \"Alert Resident\", \"action\": \"alertResident\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]

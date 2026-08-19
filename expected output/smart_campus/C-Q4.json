@@ -1,0 +1,212 @@
+[
+  {
+    "id": "6400000000000001",
+    "type": "tab",
+    "label": "C-Q4 - Intruder Lockdown Fan-out",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "6400000000000002",
+    "type": "system-event-node",
+    "z": "6400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "intruderDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The building or area where the intruder was detected\"}, \"timestamp\": {\"type\": \"string\", \"description\": \"The time at which the intruder was detected\"}}}, \"description\": \"Fires when the campus security system detects an unauthorized person in a restricted area of the university\", \"title\": \"Intruder Detected\", \"event\": \"intruderDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6400000000000003",
+        "6400000000000005",
+        "6400000000000007",
+        "6400000000000009",
+        "6400000000000011"
+      ]
+    ]
+  },
+  {
+    "id": "6400000000000003",
+    "type": "function",
+    "z": "6400000000000001",
+    "name": "Extract location for lockCampus",
+    "func": "msg.payload = msg.payload.location;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6400000000000004"
+      ]
+    ]
+  },
+  {
+    "id": "6400000000000004",
+    "type": "system-action-node",
+    "z": "6400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "lockCampus",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"params\": {}, \"description\": \"Triggers a lockdown of a specified campus zone, locking all access points to contain a serious security incident\", \"title\": \"Lock Campus Zone\", \"action\": \"lockCampus\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6400000000000005",
+    "type": "function",
+    "z": "6400000000000001",
+    "name": "Extract location for lockDoor",
+    "func": "msg.payload = msg.payload.location;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6400000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "6400000000000006",
+    "type": "system-action-node",
+    "z": "6400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "lockDoor",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/accesscontrol\", \"params\": {}, \"description\": \"Locks a specific campus building entrance or laboratory door to prevent unauthorized entry\", \"title\": \"Lock Door\", \"action\": \"lockDoor\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6400000000000007",
+    "type": "function",
+    "z": "6400000000000001",
+    "name": "Build alertSecurity params",
+    "func": "msg.payload = {\n  type: \"intruder\",\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6400000000000008"
+      ]
+    ]
+  },
+  {
+    "id": "6400000000000008",
+    "type": "system-action-node",
+    "z": "6400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertSecurity",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location\", \"title\": \"Alert Security\", \"action\": \"alertSecurity\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6400000000000009",
+    "type": "function",
+    "z": "6400000000000001",
+    "name": "Build showAnnouncement params",
+    "func": "msg.payload = {\n  message: \"Security alert, area locked down\",\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6400000000000010"
+      ]
+    ]
+  },
+  {
+    "id": "6400000000000010",
+    "type": "system-action-node",
+    "z": "6400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6400000000000011",
+    "type": "function",
+    "z": "6400000000000001",
+    "name": "Extract location for disableElevator",
+    "func": "msg.payload = msg.payload.location;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 0,
+    "y": 0,
+    "wires": [
+      [
+        "6400000000000012"
+      ]
+    ]
+  },
+  {
+    "id": "6400000000000012",
+    "type": "system-action-node",
+    "z": "6400000000000001",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "disableElevator",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/elevatorsystem\", \"params\": {}, \"description\": \"Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired\", \"title\": \"Disable Elevator\", \"action\": \"disableElevator\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 0,
+    "y": 0,
+    "wires": [
+      []
+    ]
+  }
+]
