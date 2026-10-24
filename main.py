@@ -35,9 +35,11 @@ def run(query: str) -> dict:
     }
 
     _section("1. DOMAIN CLASSIFICATION")
-    domains = classify(query)
+    domains = classify(query, _connector, threshold=3)
     print(f"   {domains}")
     output["stages"]["1_classification"] = {"domains": domains}
+    import sys; sys.exit()
+
 
     _section("2. CANDIDATE THINGS")
     candidates = get_candidates(domains, _connector)
