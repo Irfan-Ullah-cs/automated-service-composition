@@ -1,16 +1,16 @@
 [
   {
-    "id": "a500000000000001",
+    "id": "b500000000000001",
     "type": "tab",
-    "label": "CX-Q5 - Dual Vitals (AND join + computed criticalCount)",
+    "label": "CX-Q5 - Dual Vitals AND (nurse always, 1=doctor, 2+=doctor+ambulance)",
     "disabled": false,
     "info": "",
     "env": []
   },
   {
-    "id": "a500000000000002",
+    "id": "b500000000000002",
     "type": "system-event-node",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "",
     "thingDirectoryURI": "http://localhost:8080/thingdirectory",
     "thingEvent": "heartRateAlert",
@@ -18,17 +18,13 @@
     "outputToMsg": true,
     "redeploy": "true",
     "x": 110,
-    "y": 130,
-    "wires": [
-      [
-        "a500000000000003"
-      ]
-    ]
+    "y": 80,
+    "wires": [["b500000000000003"]]
   },
   {
-    "id": "a500000000000003",
+    "id": "b500000000000003",
     "type": "function",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "Set topic: hr",
     "func": "msg.topic = \"hr\";\nreturn msg;",
     "outputs": 1,
@@ -38,17 +34,13 @@
     "finalize": "",
     "libs": [],
     "x": 310,
-    "y": 130,
-    "wires": [
-      [
-        "a500000000000006"
-      ]
-    ]
+    "y": 80,
+    "wires": [["b500000000000006"]]
   },
   {
-    "id": "a500000000000004",
+    "id": "b500000000000004",
     "type": "system-event-node",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "",
     "thingDirectoryURI": "http://localhost:8080/thingdirectory",
     "thingEvent": "bloodPressureAlert",
@@ -57,16 +49,12 @@
     "redeploy": "true",
     "x": 110,
     "y": 200,
-    "wires": [
-      [
-        "a500000000000005"
-      ]
-    ]
+    "wires": [["b500000000000005"]]
   },
   {
-    "id": "a500000000000005",
+    "id": "b500000000000005",
     "type": "function",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "Set topic: bp",
     "func": "msg.topic = \"bp\";\nreturn msg;",
     "outputs": 1,
@@ -77,16 +65,12 @@
     "libs": [],
     "x": 310,
     "y": 200,
-    "wires": [
-      [
-        "a500000000000006"
-      ]
-    ]
+    "wires": [["b500000000000006"]]
   },
   {
-    "id": "a500000000000006",
+    "id": "b500000000000006",
     "type": "join",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "",
     "mode": "custom",
     "build": "object",
@@ -101,20 +85,15 @@
     "reduceRight": false,
     "outputs": 1,
     "x": 510,
-    "y": 165,
-    "wires": [
-      [
-        "a500000000000007",
-        "a500000000000009"
-      ]
-    ]
+    "y": 140,
+    "wires": [["b500000000000007", "b50000000000000f"]]
   },
   {
-    "id": "a500000000000007",
+    "id": "b50000000000000f",
     "type": "function",
-    "z": "a500000000000001",
-    "name": "Build alertNurse (always)",
-    "func": "msg.payload = {\n  type: \"multiple vitals alert\",\n  patientId: msg.payload.hr.patientId,\n  ward: \"ICU\"\n};\nreturn msg;",
+    "z": "b500000000000001",
+    "name": "Build alertNurse params",
+    "func": "msg.payload = {\n  type: \"dual vital signs alert\",\n  patientId: msg.payload.hr.patientId,\n  ward: \"general\"\n};\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -122,17 +101,13 @@
     "finalize": "",
     "libs": [],
     "x": 710,
-    "y": 130,
-    "wires": [
-      [
-        "a500000000000008"
-      ]
-    ]
+    "y": 260,
+    "wires": [["b500000000000010"]]
   },
   {
-    "id": "a500000000000008",
+    "id": "b500000000000010",
     "type": "system-action-node",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "",
     "thingDirectoryURI": "http://localhost:8080/thingdirectory",
     "thingAction": "alertNurse",
@@ -140,15 +115,13 @@
     "outputToMsg": false,
     "redeploy": "false",
     "x": 910,
-    "y": 130,
-    "wires": [
-      []
-    ]
+    "y": 260,
+    "wires": [[]]
   },
   {
-    "id": "a500000000000009",
+    "id": "b500000000000007",
     "type": "function",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "Compute criticalCount",
     "func": "var count = 0;\nif (msg.payload.hr.heartRate > 150) count++;\nif (msg.payload.bp.systolic > 180) count++;\nif (msg.payload.bp.diastolic > 120) count++;\nmsg.payload.criticalCount = count;\nreturn msg;",
     "outputs": 1,
@@ -158,46 +131,33 @@
     "finalize": "",
     "libs": [],
     "x": 710,
-    "y": 200,
-    "wires": [
-      [
-        "a50000000000000a",
-        "a50000000000000f"
-      ]
-    ]
+    "y": 140,
+    "wires": [["b500000000000008"]]
   },
   {
-    "id": "a50000000000000a",
+    "id": "b500000000000008",
     "type": "switch",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "",
     "property": "payload.criticalCount",
     "propertyType": "msg",
     "rules": [
-      {
-        "t": "gt",
-        "v": "1",
-        "vt": "num"
-      }
+      { "t": "gt", "v": "1", "vt": "num" },
+      { "t": "eq", "v": "1", "vt": "num" }
     ],
-    "checkall": "true",
+    "checkall": "false",
     "repair": false,
-    "outputs": 1,
+    "outputs": 2,
     "x": 910,
-    "y": 130,
-    "wires": [
-      [
-        "a50000000000000b",
-        "a50000000000000d"
-      ]
-    ]
+    "y": 140,
+    "wires": [["b500000000000009", "b50000000000000d"], ["b50000000000000b"]]
   },
   {
-    "id": "a50000000000000b",
+    "id": "b500000000000009",
     "type": "function",
-    "z": "a500000000000001",
-    "name": "Build pageDoctor (critical)",
-    "func": "msg.payload = {\n  urgency: \"critical\",\n  location: \"ICU\",\n  message: \"Multiple critical vitals for patient \" + msg.payload.hr.patientId\n};\nreturn msg;",
+    "z": "b500000000000001",
+    "name": "Build pageDoctor params (2+ critical)",
+    "func": "msg.payload = {\n  urgency: \"urgent\",\n  location: \"general ward\",\n  message: \"Two or more critical readings for patient \" + msg.payload.hr.patientId\n};\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -205,35 +165,29 @@
     "finalize": "",
     "libs": [],
     "x": 1110,
-    "y": 60,
-    "wires": [
-      [
-        "a50000000000000c"
-      ]
-    ]
+    "y": 80,
+    "wires": [["b50000000000000a"]]
   },
   {
-    "id": "a50000000000000c",
+    "id": "b50000000000000a",
     "type": "system-action-node",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "",
     "thingDirectoryURI": "http://localhost:8080/thingdirectory",
     "thingAction": "pageDoctor",
     "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
     "outputToMsg": false,
     "redeploy": "false",
-    "x": 1310,
-    "y": 60,
-    "wires": [
-      []
-    ]
+    "x": 1330,
+    "y": 80,
+    "wires": [[]]
   },
   {
-    "id": "a50000000000000d",
+    "id": "b50000000000000d",
     "type": "function",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "Build dispatchAmbulance params",
-    "func": "msg.payload = {location: \"hospital ICU\", urgency: \"critical\"};\nreturn msg;",
+    "func": "msg.payload = {\n  location: \"general ward\",\n  urgency: \"urgent\"\n};\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -241,60 +195,29 @@
     "finalize": "",
     "libs": [],
     "x": 1110,
-    "y": 130,
-    "wires": [
-      [
-        "a50000000000000e"
-      ]
-    ]
+    "y": 140,
+    "wires": [["b50000000000000e"]]
   },
   {
-    "id": "a50000000000000e",
+    "id": "b50000000000000e",
     "type": "system-action-node",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "",
     "thingDirectoryURI": "http://localhost:8080/thingdirectory",
     "thingAction": "dispatchAmbulance",
     "thingActionValue": "{\"uri\": \"http://localhost:8080/ambulancedispatch\", \"params\": {\"location\": \"string\", \"urgency\": \"string\"}, \"description\": \"Dispatches an ambulance to a specified location with a given urgency level\", \"title\": \"Dispatch Ambulance\", \"action\": \"dispatchAmbulance\"}",
     "outputToMsg": false,
     "redeploy": "false",
-    "x": 1310,
-    "y": 130,
-    "wires": [
-      []
-    ]
+    "x": 1330,
+    "y": 140,
+    "wires": [[]]
   },
   {
-    "id": "a50000000000000f",
-    "type": "switch",
-    "z": "a500000000000001",
-    "name": "",
-    "property": "payload.criticalCount",
-    "propertyType": "msg",
-    "rules": [
-      {
-        "t": "eq",
-        "v": "1",
-        "vt": "num"
-      }
-    ],
-    "checkall": "true",
-    "repair": false,
-    "outputs": 1,
-    "x": 910,
-    "y": 270,
-    "wires": [
-      [
-        "a500000000000010"
-      ]
-    ]
-  },
-  {
-    "id": "a500000000000010",
+    "id": "b50000000000000b",
     "type": "function",
-    "z": "a500000000000001",
-    "name": "Build pageDoctor (urgent)",
-    "func": "msg.payload = {\n  urgency: \"urgent\",\n  location: \"ICU\",\n  message: \"One critical vital for patient \" + msg.payload.hr.patientId\n};\nreturn msg;",
+    "z": "b500000000000001",
+    "name": "Build pageDoctor params (1 critical)",
+    "func": "msg.payload = {\n  urgency: \"urgent\",\n  location: \"general ward\",\n  message: \"One critical reading for patient \" + msg.payload.hr.patientId\n};\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -302,27 +225,21 @@
     "finalize": "",
     "libs": [],
     "x": 1110,
-    "y": 270,
-    "wires": [
-      [
-        "a500000000000011"
-      ]
-    ]
+    "y": 200,
+    "wires": [["b50000000000000c"]]
   },
   {
-    "id": "a500000000000011",
+    "id": "b50000000000000c",
     "type": "system-action-node",
-    "z": "a500000000000001",
+    "z": "b500000000000001",
     "name": "",
     "thingDirectoryURI": "http://localhost:8080/thingdirectory",
     "thingAction": "pageDoctor",
     "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
     "outputToMsg": false,
     "redeploy": "false",
-    "x": 1310,
-    "y": 270,
-    "wires": [
-      []
-    ]
+    "x": 1330,
+    "y": 200,
+    "wires": [[]]
   }
 ]

@@ -8,12 +8,8 @@ _client = anthropic.Anthropic()
 
 MODEL = "claude-sonnet-4-6"
 
-# Temperature 0 makes the pipeline deterministic: the same query produces the
-# same composition and the same flow on every run. That is what makes a manual
-# comparison against the expected flows meaningful, and it stops the domain
-# classifier from returning a different domain set across runs. Raise it only if
-# you deliberately want to study output variation.
-DEFAULT_TEMPERATURE = 0.5
+# Temperature 0 reduces run-to-run variation, but outputs can still differ between runs.
+DEFAULT_TEMPERATURE = 0
 
 
 def chat(prompt: str, system: str = "", max_tokens: int = 2000,
@@ -30,4 +26,6 @@ def chat(prompt: str, system: str = "", max_tokens: int = 2000,
         kwargs["system"] = system
 
     response = _client.messages.create(**kwargs)
+    if response.stop_reason == "max_tokens":
+        raise RuntimeError(f"LLM output was cut off at max_tokens={max_tokens}")
     return response.content[0].text.strip()

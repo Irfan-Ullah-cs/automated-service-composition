@@ -14,11 +14,12 @@ _PROPERTY_READ_RE = re.compile(
     r"-\s+(\w+)\.(\w+)\s+\[GUARD:\s*([\w.]+),\s*CHECK:\s*(==|>=|<=|>|<|!=)\s*[\"']?([^\"'\]]+)[\"']?\]"
 )
 _CONDITION_RE = re.compile(
-    r"(?:event|computed)\.(\w+)\s*(>=|<=|==|>|<|!=)\s*(.+?)\s*->\s*(\w+)\.(\w+)"
+    r"(?:event|computed)\.([\w.]+)\s*(>=|<=|==|>|<|!=)\s*(.+?)\s*->\s*(\w+)\.(\w+)"
 )
 _DATAFLOW_RE = re.compile(
-    r"(?:\[FOR:\s*(\w+)\]\s+)?event\.(\w+)\s*->\s*(\w+)\.(\w+)\.(\w+)"
+    r"(?:\[FOR:\s*(\w+)\]\s+)?event\.([\w.]+)\s*->\s*(\w+)\.(\w+)\.(\w+)"
 )
+_SECTION_END = r"(?=\n\s*(?:TRIGGER|PROPERTY_READS|COMPUTE|ACTIONS|DATA_FLOW|CONDITIONS)\b|\Z)"
 _PARAM_RE = re.compile(r'(\w+)\s*=\s*(?:"([^"]*)"|([\w.{}]+))')
 _COMPUTE_FIELD_RE = re.compile(r"^\s*-\s+(\w+)\s*=\s*(.+?)\s*$", re.MULTILINE)
 _EXCL_BRANCH_RE = re.compile(
@@ -65,6 +66,11 @@ def _parse_excl_actions(actions_str: str) -> List[ExclusiveBranchAction]:
     return result
 
 
+def _section(raw_text: str, header: str) -> str:
+    m = re.search(rf"(?:^|\n)\s*{header}:(.*?){_SECTION_END}", raw_text, re.DOTALL)
+    return m.group(1) if m else ""
+
+
 def parse(raw_text: str) -> Composition:
     composition = Composition(raw_text=raw_text)
 
@@ -77,7 +83,7 @@ def parse(raw_text: str) -> Composition:
             thing=m.group(2), event=m.group(3), outputs={}, for_label=m.group(1),
         ))
 
-    for m in _ACTION_RE.finditer(raw_text):
+    for m in _ACTION_RE.finditer(_section(raw_text, "ACTIONS")):
         composition.actions.append(Action(
             thing=m.group(2), action=m.group(3),
             params=_parse_params(m.group(4)), for_trigger=m.group(1),
@@ -103,7 +109,7 @@ def parse(raw_text: str) -> Composition:
                     ComputedField(name=m.group(1), expression=m.group(2).strip())
                 )
 
-    for m in _CONDITION_RE.finditer(raw_text):
+    for m in _CONDITION_RE.finditer(_section(raw_text, "CONDITIONS")):
         field_name = m.group(1)
         prefix = "computed" if _is_computed(raw_text, field_name) else "event"
         composition.conditions.append(Condition(
@@ -113,7 +119,7 @@ def parse(raw_text: str) -> Composition:
             then_action=f"{m.group(4)}.{m.group(5)}",
         ))
 
-    for m in _DATAFLOW_RE.finditer(raw_text):
+    for m in _DATAFLOW_RE.finditer(_section(raw_text, "DATA_FLOW")):
         composition.data_flows.append(DataFlow(
             for_trigger=m.group(1) or "", source_field=m.group(2),
             target_thing=m.group(3), target_action=m.group(4), target_param=m.group(5),

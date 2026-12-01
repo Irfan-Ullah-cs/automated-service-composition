@@ -51,7 +51,7 @@
     "propertyType": "msg",
     "rules": [
       {
-        "t": "gte",
+        "t": "gt",
         "v": "3000",
         "vt": "num"
       }

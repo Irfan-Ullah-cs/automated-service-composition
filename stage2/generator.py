@@ -143,72 +143,8 @@ def _replace_ids(nodes: list) -> list:
     return json.loads(text)
 
 
-def _build_lookups(composition, tds):
-    event_map = {}
-    action_map = {}
-    prop_map = {}
-    if not composition or not tds:
-        return event_map, action_map, prop_map
-    for t in composition.triggers:
-        td = tds.get(t.thing)
-        if td:
-            event_map[t.event] = (t.thing, td)
-    for a in composition.actions:
-        td = tds.get(a.thing)
-        if td:
-            action_map[a.action] = (a.thing, td)
-    for pr in getattr(composition, "property_reads", []):
-        td = tds.get(pr.thing)
-        if td:
-            prop_map[pr.property_name] = (pr.thing, td)
-    for eb in getattr(composition, "exclusive_branches", []):
-        for ba in eb.actions:
-            td = tds.get(ba.thing)
-            if td:
-                action_map[ba.action] = (ba.thing, td)
-    return event_map, action_map, prop_map
-
-
-def _rebuild_event_value(event_name, thing_title, td):
-    ev = td.get("events", {}).get(event_name, {})
-    return json.dumps({
-        "uri": td.get("id", f"http://localhost:8080/{thing_title.lower()}"),
-        "output": ev.get("data", {}),
-        "description": ev.get("description", ""),
-        "title": ev.get("title", event_name),
-        "event": event_name,
-    })
-
-
-def _rebuild_action_value(action_name, thing_title, td):
-    adef = td.get("actions", {}).get(action_name, {})
-    ischema = adef.get("input", {})
-    params = {}
-    if ischema.get("type") == "object":
-        params = {k: v.get("type", "string") for k, v in ischema.get("properties", {}).items()}
-    return json.dumps({
-        "uri": td.get("id", f"http://localhost:8080/{thing_title.lower()}"),
-        "params": params,
-        "description": adef.get("description", ""),
-        "title": adef.get("title", action_name),
-        "action": action_name,
-    })
-
-
-def _rebuild_property_value(prop_name, thing_title, td):
-    pdef = td.get("properties", {}).get(prop_name, {})
-    return json.dumps({
-        "uri": td.get("id", f"http://localhost:8080/{thing_title.lower()}"),
-        "type": pdef.get("type", "string"),
-        "description": pdef.get("description", ""),
-        "title": pdef.get("title", prop_name),
-        "property": prop_name,
-    })
-
-
-def _fix_fields(nodes: list, composition=None, tds=None) -> list:
+def _fix_fields(nodes: list) -> list:
     tab_id = next((n["id"] for n in nodes if n["type"] == "tab"), None)
-    event_map, action_map, prop_map = _build_lookups(composition, tds)
 
     for node in nodes:
         t = node["type"]
@@ -231,10 +167,6 @@ def _fix_fields(nodes: list, composition=None, tds=None) -> list:
                     node["thingEvent"] = json.loads(node["thingEventValue"]).get("event", "")
                 except Exception:
                     pass
-            event_name = node.get("thingEvent", "")
-            if event_name in event_map:
-                thing_title, td = event_map[event_name]
-                node["thingEventValue"] = _rebuild_event_value(event_name, thing_title, td)
 
         elif t == "system-action-node":
             node["name"] = ""
@@ -247,10 +179,6 @@ def _fix_fields(nodes: list, composition=None, tds=None) -> list:
                     node["thingAction"] = json.loads(node["thingActionValue"]).get("action", "")
                 except Exception:
                     pass
-            action_name = node.get("thingAction", "")
-            if action_name in action_map:
-                thing_title, td = action_map[action_name]
-                node["thingActionValue"] = _rebuild_action_value(action_name, thing_title, td)
 
         elif t == "system-property-node":
             node["name"] = ""
@@ -262,10 +190,6 @@ def _fix_fields(nodes: list, composition=None, tds=None) -> list:
                     node["thingProperty"] = json.loads(node["thingPropertyValue"]).get("property", "")
                 except Exception:
                     pass
-            prop_name = node.get("thingProperty", "")
-            if prop_name in prop_map:
-                thing_title, td = prop_map[prop_name]
-                node["thingPropertyValue"] = _rebuild_property_value(prop_name, thing_title, td)
 
         elif t == "join":
             node.setdefault("mode", "custom")
@@ -354,16 +278,16 @@ def _assign_coordinates(nodes: list) -> list:
     return ([tab] if tab else []) + non_tab
 
 
-def _post_process(nodes: list, composition=None, tds=None) -> list:
+def _post_process(nodes: list) -> list:
     nodes = _replace_ids(nodes)
-    nodes = _fix_fields(nodes, composition, tds)
+    nodes = _fix_fields(nodes)
     nodes = _assign_coordinates(nodes)
     return nodes
 
 
 def generate(composition: Composition, thing_descriptions: Dict[str, dict]) -> str:
     prompt = _build_prompt(composition, thing_descriptions)
-    raw = chat(prompt, system=SYSTEM_PROMPT, max_tokens=4000)
+    raw = chat(prompt, system=SYSTEM_PROMPT, max_tokens=8000)
 
     try:
         json_str = _extract_json(raw)
@@ -371,5 +295,5 @@ def generate(composition: Composition, thing_descriptions: Dict[str, dict]) -> s
     except (ValueError, json.JSONDecodeError) as e:
         raise RuntimeError(f"Stage 2 LLM output is not valid JSON: {e}\n\nRaw output:\n{raw}")
 
-    nodes = _post_process(nodes, composition, thing_descriptions)
+    nodes = _post_process(nodes)
     return json.dumps(nodes, indent=2)

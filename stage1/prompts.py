@@ -1,5 +1,5 @@
 FEW_SHOT_EXAMPLES = """
-EXAMPLE 1 — Single trigger, single action, no params
+EXAMPLE 1 - Single trigger, single action, no params
 Query: When a window is opened in the house, turn off the air conditioner.
 
 TRIGGER: WindowSensor.windowOpened [OUTPUTS: room: string, window: string]
@@ -11,7 +11,7 @@ DATA_FLOW: none
 CONDITIONS: none
 
 
-EXAMPLE 2 — Single trigger, one action, data flow into a parameter
+EXAMPLE 2 - Single trigger, one action, data flow into a parameter
 Query: When a campus printer jams, raise a maintenance request for that printer.
 
 TRIGGER: PrintingSystem.paperJam [OUTPUTS: printerId: string, location: string]
@@ -24,21 +24,7 @@ DATA_FLOW:
 CONDITIONS: none
 
 
-EXAMPLE 3 — Single trigger, two actions, one with a data flow
-Query: When a vehicle detects a traffic jam, optimise the traffic light timings and send a route update to other vehicles.
-
-TRIGGER: Vehicle.trafficJamDetected [OUTPUTS: location: string]
-PROPERTY_READS: none
-COMPUTE: none
-ACTIONS:
-1. TrafficController.optimiseLightTimings
-2. Vehicle.notifyVehicle [PARAMS: type="traffic jam", details={{event.location}}]
-DATA_FLOW:
-- event.location -> Vehicle.notifyVehicle.details
-CONDITIONS: none
-
-
-EXAMPLE 4 — Degree word selects the level action, not on/off; number stays unquoted
+EXAMPLE 3 - Degree word selects the level action, not on/off; number stays unquoted
 Query: When the TV turns on in the evening, dim the smart light to 30 percent.
 
 TRIGGER: SmartTV.turnedOn
@@ -50,71 +36,71 @@ DATA_FLOW: none
 CONDITIONS: none
 
 
-EXAMPLE 5 — One action always, one action only if a string field matches
-Query: When an air quality sensor reports pollution, show a warning on the display board; if the pollutant is CO2, also raise the building ventilation.
+EXAMPLE 4 - One action always, one action only if a string field matches
+Query: When the front door is opened, disarm the home alarm; if it was opened with the app, also play a welcome chime on the speaker.
 
-TRIGGER: AirQualitySensor.pollutionAlert [OUTPUTS: level: number, location: string, pollutant: string]
+TRIGGER: DoorLock.doorOpened [OUTPUTS: method: string]
 PROPERTY_READS: none
 COMPUTE: none
 ACTIONS:
-1. SmartDisplay.showAnnouncement [PARAMS: message="Air quality warning", location={{event.location}}]
-2. HVAC.setVentilation [PARAMS: building={{event.location}}, level="high"]
-DATA_FLOW:
-- event.location -> SmartDisplay.showAnnouncement.location
-- event.location -> HVAC.setVentilation.building
+1. HomeAlarm.disarm
+2. Speaker.play [PARAMS: value="welcome chime"]
+DATA_FLOW: none
 CONDITIONS:
-- event.pollutant == CO2 -> HVAC.setVentilation
+- event.method == app -> Speaker.play
 
 
-EXAMPLE 6 — One action always, one action only if a number crosses a threshold
-Query: When a patient monitor reports a blood pressure alert, alert the nurse; if the systolic reading is 180 or above, also page the doctor.
+EXAMPLE 5 - One action always, one action only if a number crosses a threshold
+Query: When spaces become available in a campus car park zone, update the zone's sign with the number of free spaces; if more than 50 spaces are free, also clear the notice on the display board at that zone.
 
-TRIGGER: PatientMonitor.bloodPressureAlert [OUTPUTS: patientId: string, systolic: number, diastolic: number]
+TRIGGER: ParkingSystem.parkingAvailable [OUTPUTS: zone: string, availableSpaces: number]
 PROPERTY_READS: none
 COMPUTE: none
 ACTIONS:
-1. NurseStation.alertNurse [PARAMS: type="blood pressure", patientId={{event.patientId}}, ward="cardiology"]
-2. DoctorPager.pageDoctor [PARAMS: urgency="urgent", location="cardiology", message="High blood pressure"]
+1. ParkingSystem.updateDisplay [PARAMS: availableSpaces={{event.availableSpaces}}, zone={{event.zone}}]
+2. SmartDisplay.clearDisplay [PARAMS: value={{event.zone}}]
 DATA_FLOW:
-- event.patientId -> NurseStation.alertNurse.patientId
+- event.availableSpaces -> ParkingSystem.updateDisplay.availableSpaces
+- event.zone -> ParkingSystem.updateDisplay.zone
+- event.zone -> SmartDisplay.clearDisplay.value
 CONDITIONS:
-- event.systolic >= 180 -> DoctorPager.pageDoctor
+- event.availableSpaces > 50 -> SmartDisplay.clearDisplay
 
 
-EXAMPLE 7 — Two independent triggers (OR), each into its own action
-Query: When a window is left open, or when the garage door is left open, announce a reminder through the speaker.
+EXAMPLE 6 - Two independent triggers (OR), each into its own action
+Query: When the washing machine detects a water leak, or when the garage door is opened, play a ringtone on the doorbell, using an alarm tone for the leak and a chime for the garage.
 
-TRIGGER [FOR: A]: WindowSensor.windowOpened [OUTPUTS: room: string, window: string]
-TRIGGER [FOR: B]: GarageDoor.doorLeftOpen [OUTPUTS: duration: number]
+TRIGGER [FOR: A]: WashingMachine.waterLeak
+TRIGGER [FOR: B]: GarageDoor.doorOpened [OUTPUTS: openedBy: string]
 PROPERTY_READS: none
 COMPUTE: none
 ACTIONS:
-1. [FOR: A] Speaker.announce [PARAMS: value="A window has been left open"]
-2. [FOR: B] Speaker.announce [PARAMS: value="The garage door has been left open"]
+1. [FOR: A] DoorBell.playRingtone [PARAMS: value="alarm"]
+2. [FOR: B] DoorBell.playRingtone [PARAMS: value="chime"]
 DATA_FLOW: none
 CONDITIONS: none
 
 
-EXAMPLE 8 — Single trigger, large fan-out with data flow and a numeric parameter
-Query: When a lab result is ready, alert the nurse, page the doctor, schedule a follow-up MRI for the patient, and update the waiting room board.
+EXAMPLE 7 - Single trigger, large fan-out with data flow and a numeric parameter
+Query: When a prescription is ready at the pharmacy, dispense a 250 mg dose of that medication to the patient, order a drug level test for the patient, show a 10 minute wait on the waiting room board, and locate the duty pharmacist.
 
-TRIGGER: LabSystem.resultsReady [OUTPUTS: patientId: string, testType: string]
+TRIGGER: PharmacySystem.prescriptionReady [OUTPUTS: patientId: string, medication: string]
 PROPERTY_READS: none
 COMPUTE: none
 ACTIONS:
-1. NurseStation.alertNurse [PARAMS: type="lab result", patientId={{event.patientId}}, ward="general"]
-2. DoctorPager.pageDoctor [PARAMS: urgency="routine", location="general ward", message={{event.testType}}]
-3. MRIScanner.scheduleScan [PARAMS: patientId={{event.patientId}}, scanType="follow-up", urgency="routine"]
-4. WaitingRoom.displayWaitTime [PARAMS: value=15]
+1. MedicationDispenser.dispenseMedication [PARAMS: patientId={{event.patientId}}, medication={{event.medication}}, dosage=250]
+2. LabSystem.orderTest [PARAMS: patientId={{event.patientId}}, testType="drug level"]
+3. WaitingRoom.displayWaitTime [PARAMS: value=10]
+4. StaffLocator.locateStaff [PARAMS: value="duty pharmacist"]
 DATA_FLOW:
-- event.patientId -> NurseStation.alertNurse.patientId
-- event.testType -> DoctorPager.pageDoctor.message
-- event.patientId -> MRIScanner.scheduleScan.patientId
+- event.patientId -> MedicationDispenser.dispenseMedication.patientId
+- event.medication -> MedicationDispenser.dispenseMedication.medication
+- event.patientId -> LabSystem.orderTest.patientId
 CONDITIONS: none
 
 
-EXAMPLE 9 — TRIGGER_RELATION: AND — both events must arrive before acting
-Query: When a window is opened in the home and the thermostat fires a temperature alert at the same time, turn off the air conditioner and set the thermostat to auto mode.
+EXAMPLE 8 - TRIGGER_RELATION: AND - both events must arrive; fields are read through their labels
+Query: When a window is opened in the home and the thermostat fires a temperature alert at the same time, turn off the air conditioner and set the thermostat target to the threshold it reported.
 
 TRIGGER_RELATION: AND
 TRIGGER [FOR: window]: WindowSensor.windowOpened [OUTPUTS: room: string, window: string]
@@ -123,26 +109,53 @@ PROPERTY_READS: none
 COMPUTE: none
 ACTIONS:
 1. AirConditioner.turnOff
-2. Thermostat.setMode [PARAMS: value="auto"]
+2. Thermostat.setTargetTemperature [PARAMS: value={{event.temp.threshold}}]
+DATA_FLOW:
+- event.temp.threshold -> Thermostat.setTargetTemperature.value
+CONDITIONS: none
+
+
+EXAMPLE 9 - PROPERTY_READS - device state is checked before the action runs
+Query: When a vehicle reports a traffic jam, optimise the traffic light timings, but only if the traffic light is currently green.
+
+TRIGGER: Vehicle.trafficJamDetected [OUTPUTS: location: string]
+PROPERTY_READS:
+- TrafficLight.currentLight [GUARD: TrafficController.optimiseLightTimings, CHECK: == "green"]
+COMPUTE: none
+ACTIONS:
+1. TrafficController.optimiseLightTimings
 DATA_FLOW: none
 CONDITIONS: none
 
 
-EXAMPLE 10 — COMPUTE + CONDITIONS [EXCLUSIVE] — derived field drives 3-way exclusive branch
-Query: When abnormally high water flow is detected in a campus building, always show a water flow warning on the display board. Compute a severity level from the flow rate. If above 100 litres per minute, also alert security and show a flood warning. If above 50, alert security only. Otherwise show a low-priority notice on the board.
+EXAMPLE 10 - CONDITIONS [EXCLUSIVE] on an event field - only the first matching branch fires
+Query: When the garage door is left open, check how long it has been open. If more than 60 minutes, arm the home alarm in away mode and close the garage door. If more than 20 minutes, just close the garage door. If more than 10 minutes, play a reminder ringtone on the doorbell.
 
-TRIGGER: WaterSensor.highFlowDetected [OUTPUTS: location: string, flowRate: number]
+TRIGGER: GarageDoor.doorLeftOpen [OUTPUTS: duration: number]
+PROPERTY_READS: none
+COMPUTE: none
+ACTIONS: none
+DATA_FLOW: none
+CONDITIONS [EXCLUSIVE]:
+- event.duration > 60 -> HomeAlarm.arm [PARAMS: value="away"] + GarageDoor.close
+- event.duration > 20 -> GarageDoor.close
+- event.duration > 10 -> DoorBell.playRingtone [PARAMS: value="reminder"]
+
+
+EXAMPLE 11 - COMPUTE + one action always + CONDITIONS [EXCLUSIVE] on the computed field
+Query: When energy usage in a public building exceeds its threshold, always alert the city planner about the building. Compute how far over the threshold the usage is as a percentage. If it is more than 50 percent over, switch off all street lights around the building. If it is 50 percent over or less, switch off only the decorative street lights.
+
+TRIGGER: EnergyMonitor.energyThresholdExceeded [OUTPUTS: building: string, usageLevel: number, threshold: number]
 PROPERTY_READS: none
 COMPUTE:
-- flowSeverity = event.flowRate > 100 ? "critical" : event.flowRate > 50 ? "high" : "low"
+- overrunPercent = (event.usageLevel - event.threshold) / event.threshold * 100
 ACTIONS:
-1. SmartDisplay.showAnnouncement [PARAMS: message="Water flow alert detected", location={{event.location}}]
+1. CityPlanner.alertPlanner [PARAMS: type="energy", details={{event.building}}]
 DATA_FLOW:
-- event.location -> SmartDisplay.showAnnouncement.location
+- event.building -> CityPlanner.alertPlanner.details
 CONDITIONS [EXCLUSIVE]:
-- computed.flowSeverity == critical -> SecuritySystem.alertSecurity [PARAMS: type="flood", location={{event.location}}] + SmartDisplay.showAnnouncement [PARAMS: message="Flood warning: critical water flow detected", location={{event.location}}]
-- computed.flowSeverity == high -> SecuritySystem.alertSecurity [PARAMS: type="high water flow", location={{event.location}}]
-- computed.flowSeverity == low -> SmartDisplay.showAnnouncement [PARAMS: message="Low-priority water flow notice", location={{event.location}}]
+- computed.overrunPercent > 50 -> StreetLight.turnOff [PARAMS: value="all"]
+- computed.overrunPercent <= 50 -> StreetLight.turnOff [PARAMS: value="decorative"]
 """
 
 
@@ -161,7 +174,8 @@ Output rules:
 - Use only the events, actions, and properties listed above. Never invent services, parameters, or field names.
 - Use TRIGGER for the event that starts the workflow.
 - Use ACTIONS for every action that should run unconditionally. Write ACTIONS: none if all actions are inside CONDITIONS [EXCLUSIVE].
-- An action listed under ACTIONS runs every time the trigger fires. If an action should run only in a certain case, still list it under ACTIONS and add a matching line under CONDITIONS. The query word "otherwise" or "just" means the other action has no condition and runs always.
+- An action listed under ACTIONS runs every time the trigger fires. With CONDITIONS, an action that should run only in a certain case is still listed under ACTIONS, with a matching line under CONDITIONS. The query word "otherwise" or "just" means the other action has no condition and runs always.
+- With CONDITIONS [EXCLUSIVE], branch actions are never listed under ACTIONS. They appear only in their branch. ACTIONS holds only the actions that run on every event.
 - Use [FOR: label] on both TRIGGER and ACTIONS lines when the query has multiple independent triggers (OR scenario).
 - Use TRIGGER_RELATION: AND at the top when the query requires BOTH triggers to arrive before acting. Default is OR — omit TRIGGER_RELATION for OR flows. In AND flows each TRIGGER must have a [FOR: label].
 - Use PROPERTY_READS when the query requires checking device state before acting. Format:

@@ -12,5 +12,5 @@ When the cafeteria hits rush hour, show the current student count on the campus 
 CX-Q4 - Campus, computed risk category fed into a 3-output switch with fan-out branches
 When a pollution alert fires on campus, show a warning on the display board with the pollutant name. Compute a risk category from the pollution level: above 200 is high, above 100 is medium, otherwise low. If high, maximise ventilation, broadcast an emergency evacuation warning to all devices, and alert the security team. If medium, increase ventilation to high and show a pollution warning on the board. If low, set ventilation to medium.
 
-CX-Q5 - Hospital, AND join feeding a computed severity score across two vital sign alerts
+CX-Q5 - 
 When a patient has both a heart rate alert and a blood pressure alert, alert the nurse immediately. Count how many readings are critical: heart rate above 150, systolic above 180, and diastolic above 120 each count as one. If more than one reading is critical, page the doctor urgently and dispatch an ambulance. If exactly one reading is critical, page the doctor with urgent priority only.

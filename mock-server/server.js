@@ -159,10 +159,10 @@ app.get('/admin/things', (_req, res) => {
       name: n, title: d.title || n, description: d.description || '', data: d.data || {},
     })),
     actions: Object.entries(td.actions  || {}).map(([n, d]) => ({
-      name: n, title: d.title || n, description: d.description || '',
+      name: n, title: d.title || n, description: d.description || '', input: d.input || {},
     })),
     props: Object.entries(td.properties || {}).map(([n, d]) => ({
-      name: n, title: d.title || n, type: d.type || 'string', readOnly: !!d.readOnly,
+      name: n, title: d.title || n, type: d.type || 'string', readOnly: !!d.readOnly, description: d.description || '',
     })),
   })));
 });

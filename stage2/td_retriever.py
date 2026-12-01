@@ -24,20 +24,30 @@ _connector = GraphDBConnector(GRAPHDB_URL, REPOSITORY)
 _CACHE: Dict[str, Optional[dict]] = {}
 
 
-def _fetch_thing_triples(title: str) -> Dict[str, Dict[str, list]]:
+def _fetch_many_thing_triples(titles: list) -> Dict[str, Dict[str, Dict[str, list]]]:
+    """One batched SPARQL query for all requested titles, read explicitly from
+    each Thing's own named graph (GRAPH ?g) instead of one query per Thing."""
+    if not titles:
+        return {}
+
+    values = " ".join(f'"{t}"' for t in titles)
     query = f"""
 PREFIX td: <{TD}>
-SELECT ?s ?p ?o WHERE {{
-    ?thing a td:Thing ; td:title "{title}" .
-    ?s ?p ?o .
-    FILTER(?s = ?thing || STRSTARTS(STR(?s), CONCAT(STR(?thing), "/")))
+SELECT ?title ?s ?p ?o WHERE {{
+    VALUES ?title {{ {values} }}
+    GRAPH ?g {{
+        ?thing a td:Thing ; td:title ?title .
+        ?s ?p ?o .
+        FILTER(?s = ?thing || STRSTARTS(STR(?s), CONCAT(STR(?thing), "/")))
+    }}
 }}
 """
     rows = _connector.query(query)
-    g: Dict[str, Dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    by_title: Dict[str, Dict[str, Dict[str, list]]] = {}
     for r in rows:
+        g = by_title.setdefault(r["title"], defaultdict(lambda: defaultdict(list)))
         g[r["s"]][r["p"]].append(r["o"])
-    return g
+    return by_title
 
 
 def _first(g, s, p, default=None):
@@ -153,7 +163,8 @@ def _build_td(g) -> Optional[dict]:
 def get_td(thing_title: str) -> Optional[dict]:
     if thing_title in _CACHE:
         return _CACHE[thing_title]
-    g = _fetch_thing_triples(thing_title)
+    by_title = _fetch_many_thing_triples([thing_title])
+    g = by_title.get(thing_title)
     td = _build_td(g) if g else None
     _CACHE[thing_title] = td
     return td
@@ -174,7 +185,14 @@ def get_all_tds(composition: Composition) -> Dict[str, dict]:
     for eb in getattr(composition, "exclusive_branches", []):
         for ba in eb.actions:
             needed.add(ba.thing)
-    return {title: get_td(title) for title in needed}
+
+    to_fetch = [title for title in needed if title not in _CACHE]
+    by_title = _fetch_many_thing_triples(to_fetch)
+    for title in to_fetch:
+        g = by_title.get(title)
+        _CACHE[title] = _build_td(g) if g else None
+
+    return {title: _CACHE[title] for title in needed}
 
 
 if __name__ == "__main__":

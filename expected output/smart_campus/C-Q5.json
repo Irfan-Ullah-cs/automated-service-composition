@@ -71,7 +71,7 @@
     "propertyType": "msg",
     "rules": [
       {
-        "t": "gte",
+        "t": "gt",
         "v": "90",
         "vt": "num"
       }

@@ -38,8 +38,6 @@ def run(query: str) -> dict:
     domains = classify(query, _connector, threshold=3)
     print(f"   {domains}")
     output["stages"]["1_classification"] = {"domains": domains}
-    import sys; sys.exit()
-
 
     _section("2. CANDIDATE THINGS")
     candidates = get_candidates(domains, _connector)
@@ -80,6 +78,11 @@ def run(query: str) -> dict:
         print(f"   FLOW{for_tag}  event.{df.source_field} -> {df.target_thing}.{df.target_action}.{df.target_param}")
     for c in composition.conditions:
         print(f"   COND     {c.source} {c.operator} {c.value} -> {c.then_action}")
+    for cf in composition.computed_fields:
+        print(f"   COMPUTE  {cf.name} = {cf.expression}")
+    for eb in composition.exclusive_branches:
+        acts = " + ".join(f"{a.thing}.{a.action}" for a in eb.actions)
+        print(f"   EXCL     {eb.source} {eb.operator} {eb.value} -> {acts}")
 
     output["stages"]["5_parsed_composition"] = {
         "triggers": [{"thing": t.thing, "event": t.event, "for_label": t.for_label} for t in composition.triggers],
@@ -87,6 +90,11 @@ def run(query: str) -> dict:
         "actions": [{"thing": a.thing, "action": a.action, "params": a.params, "for_trigger": a.for_trigger} for a in composition.actions],
         "data_flows": [{"for_trigger": df.for_trigger, "source_field": df.source_field, "target": f"{df.target_thing}.{df.target_action}.{df.target_param}"} for df in composition.data_flows],
         "conditions": [{"source": c.source, "operator": c.operator, "value": c.value, "then": c.then_action} for c in composition.conditions],
+        "trigger_relation": composition.trigger_relation,
+        "computed_fields": [{"name": cf.name, "expression": cf.expression} for cf in composition.computed_fields],
+        "exclusive_branches": [{"source": eb.source, "operator": eb.operator, "value": eb.value,
+                                "actions": [{"thing": a.thing, "action": a.action, "params": a.params} for a in eb.actions]}
+                               for eb in composition.exclusive_branches],
     }
 
     _section("6. THING DESCRIPTIONS")

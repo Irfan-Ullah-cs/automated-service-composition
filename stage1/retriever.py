@@ -98,7 +98,7 @@ def _build_chunk(title: str, aff_type: str, aff_name: str, data: Dict) -> str:
     if props:
         parts = ", ".join(f"{n}: {t}" for n, t in props)
         schema_str = f" [{label}: {parts}]"
-    elif sc and sc not in ("object", "array"):
+    elif sc and sc != "object":
         schema_str = f" [{label}: value: {sc}]"
     else:
         schema_str = ""
