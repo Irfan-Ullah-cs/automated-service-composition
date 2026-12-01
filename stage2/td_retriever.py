@@ -1,6 +1,5 @@
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 from collections import defaultdict
-from models import Composition
 from graphdb.connector import GraphDBConnector
 
 GRAPHDB_URL = "http://localhost:7200"
@@ -170,29 +169,13 @@ def get_td(thing_title: str) -> Optional[dict]:
     return td
 
 
-def get_all_tds(composition: Composition) -> Dict[str, dict]:
-    needed = set()
-    for t in composition.triggers:
-        needed.add(t.thing)
-    for a in composition.actions:
-        needed.add(a.thing)
-    for pr in composition.property_reads:
-        needed.add(pr.thing)
-    for c in composition.conditions:
-        if c.source.startswith("property:"):
-            thing = c.source.split(":")[1].split(".")[0]
-            needed.add(thing)
-    for eb in getattr(composition, "exclusive_branches", []):
-        for ba in eb.actions:
-            needed.add(ba.thing)
-
-    to_fetch = [title for title in needed if title not in _CACHE]
+def get_tds(titles: List[str]) -> Dict[str, Optional[dict]]:
+    to_fetch = [t for t in titles if t not in _CACHE]
     by_title = _fetch_many_thing_triples(to_fetch)
     for title in to_fetch:
         g = by_title.get(title)
         _CACHE[title] = _build_td(g) if g else None
-
-    return {title: _CACHE[title] for title in needed}
+    return {title: _CACHE[title] for title in titles}
 
 
 if __name__ == "__main__":

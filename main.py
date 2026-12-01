@@ -1,4 +1,5 @@
 import sys
+import re
 import json
 import os
 from datetime import datetime
@@ -11,13 +12,14 @@ from stage1.classifier import classify
 from stage1.sparql_filter import get_candidates
 from stage1.retriever import SemanticRetriever
 from stage1.composer import compose
-from stage1.parser import parse
-from stage2.td_retriever import get_all_tds
+from stage2.td_retriever import get_tds
 from stage2.generator import generate
 
 GRAPHDB_URL = "http://localhost:7200"
 REPOSITORY = "iot-composition"
 OUTPUT_DIR = "outputs"
+
+_THING_REF_RE = re.compile(r"\b([A-Z]\w*)\.[a-z]\w*")
 
 _connector = GraphDBConnector(GRAPHDB_URL, REPOSITORY)
 _retriever = SemanticRetriever()
@@ -63,42 +65,17 @@ def run(query: str) -> dict:
     print(f"   {raw_composition}")
     output["stages"]["4_raw_composition"] = raw_composition
 
-    _section("5. PARSED")
-    composition = parse(raw_composition)
-    for t in composition.triggers:
-        label = f" [FOR: {t.for_label}]" if t.for_label else ""
-        print(f"   TRIGGER  {t.thing}.{t.event}{label}")
-    for pr in composition.property_reads:
-        print(f"   PROPERTY {pr.thing}.{pr.property_name} guards {pr.guard_action} CHECK {pr.check_operator} {pr.check_value}")
-    for a in composition.actions:
-        for_tag = f" [FOR: {a.for_trigger}]" if a.for_trigger else ""
-        print(f"   ACTION   {a.thing}.{a.action}{for_tag}  params={a.params}")
-    for df in composition.data_flows:
-        for_tag = f" [FOR: {df.for_trigger}]" if df.for_trigger else ""
-        print(f"   FLOW{for_tag}  event.{df.source_field} -> {df.target_thing}.{df.target_action}.{df.target_param}")
-    for c in composition.conditions:
-        print(f"   COND     {c.source} {c.operator} {c.value} -> {c.then_action}")
-    for cf in composition.computed_fields:
-        print(f"   COMPUTE  {cf.name} = {cf.expression}")
-    for eb in composition.exclusive_branches:
-        acts = " + ".join(f"{a.thing}.{a.action}" for a in eb.actions)
-        print(f"   EXCL     {eb.source} {eb.operator} {eb.value} -> {acts}")
-
-    output["stages"]["5_parsed_composition"] = {
-        "triggers": [{"thing": t.thing, "event": t.event, "for_label": t.for_label} for t in composition.triggers],
-        "property_reads": [{"thing": pr.thing, "property": pr.property_name, "guard": pr.guard_action, "check": f"{pr.check_operator} {pr.check_value}"} for pr in composition.property_reads],
-        "actions": [{"thing": a.thing, "action": a.action, "params": a.params, "for_trigger": a.for_trigger} for a in composition.actions],
-        "data_flows": [{"for_trigger": df.for_trigger, "source_field": df.source_field, "target": f"{df.target_thing}.{df.target_action}.{df.target_param}"} for df in composition.data_flows],
-        "conditions": [{"source": c.source, "operator": c.operator, "value": c.value, "then": c.then_action} for c in composition.conditions],
-        "trigger_relation": composition.trigger_relation,
-        "computed_fields": [{"name": cf.name, "expression": cf.expression} for cf in composition.computed_fields],
-        "exclusive_branches": [{"source": eb.source, "operator": eb.operator, "value": eb.value,
-                                "actions": [{"thing": a.thing, "action": a.action, "params": a.params} for a in eb.actions]}
-                               for eb in composition.exclusive_branches],
-    }
+    _section("5. THINGS USED")
+    referenced = sorted({m.group(1) for m in _THING_REF_RE.finditer(raw_composition)})
+    things = [t for t in referenced if t in candidates]
+    unknown = [t for t in referenced if t not in candidates]
+    print(f"   {things}")
+    if unknown:
+        print(f"   NOT IN CANDIDATES: {unknown}")
+    output["stages"]["5_things_used"] = {"things": things, "not_in_candidates": unknown}
 
     _section("6. THING DESCRIPTIONS")
-    thing_descriptions = get_all_tds(composition)
+    thing_descriptions = get_tds(things)
     for title, td in thing_descriptions.items():
         status = "OK" if td else "MISSING"
         print(f"   [{status}] {title}")
@@ -107,7 +84,7 @@ def run(query: str) -> dict:
     }
 
     _section("7. NODE-RED FLOW")
-    node_red_raw = generate(composition, thing_descriptions)
+    node_red_raw = generate(raw_composition, thing_descriptions)
 
     try:
         node_red_json = json.loads(node_red_raw)

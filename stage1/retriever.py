@@ -118,7 +118,7 @@ class SemanticRetriever:
         connector: GraphDBConnector,
         num_domains: int = 1,
         base_k_events: int = 6,
-        base_k_actions: int = 9,
+        base_k_actions: int = 12,
         base_k_properties: int = 3,
     ) -> Tuple[List[str], List[str], List[str]]:
         if not candidates:

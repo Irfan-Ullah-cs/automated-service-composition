@@ -1,73 +1,11 @@
 import os
 import re
 import json
-from typing import Dict, Optional
-from models import Composition, DataFlow
+from typing import Dict
 from llm import chat
 from stage2.prompts import FEW_SHOT_EXAMPLES, RULES, SYSTEM_PROMPT
 
 THING_DIR = "http://localhost:8080/thingdirectory"
-
-
-def _format_composition(composition: Composition) -> str:
-    lines = [f"TRIGGER_RELATION: {composition.trigger_relation}"]
-
-    lines.append("\nTRIGGERS:")
-    for t in composition.triggers:
-        label = f" [FOR: {t.for_label}]" if t.for_label else ""
-        outputs = ", ".join(f"{k}({v})" for k, v in t.outputs.items()) if t.outputs else "none"
-        lines.append(f"  {label} {t.thing}.{t.event} → outputs: {outputs}")
-
-    lines.append("\nPROPERTY READS:")
-    if composition.property_reads:
-        for pr in composition.property_reads:
-            lines.append(f"  {pr.thing}.{pr.property_name} [GUARD: {pr.guard_action}, CHECK: {pr.check_operator} {pr.check_value}]")
-    else:
-        lines.append("  none")
-
-    lines.append("\nCOMPUTED FIELDS:")
-    if composition.computed_fields:
-        for cf in composition.computed_fields:
-            lines.append(f"  {cf.name} = {cf.expression}")
-    else:
-        lines.append("  none")
-
-    lines.append("\nACTIONS:")
-    if composition.actions:
-        for a in composition.actions:
-            for_tag = f" [FOR: {a.for_trigger}]" if a.for_trigger else ""
-            params_str = ", ".join(f'{k}="{v}"' for k, v in a.params.items()) if a.params else "none"
-            lines.append(f"  {for_tag} {a.thing}.{a.action} → params: {params_str}")
-    else:
-        lines.append("  none")
-
-    lines.append("\nDATA FLOWS:")
-    if composition.data_flows:
-        for df in composition.data_flows:
-            for_tag = f" [FOR: {df.for_trigger}]" if df.for_trigger else ""
-            lines.append(f"  {for_tag} event.{df.source_field} → {df.target_thing}.{df.target_action}.{df.target_param}")
-    else:
-        lines.append("  none")
-
-    lines.append("\nCONDITIONS:")
-    if composition.conditions:
-        for c in composition.conditions:
-            lines.append(f"  {c.source} {c.operator} {c.value} → {c.then_action}")
-    else:
-        lines.append("  none")
-
-    lines.append("\nEXCLUSIVE CONDITIONS:")
-    if composition.exclusive_branches:
-        for eb in composition.exclusive_branches:
-            action_strs = []
-            for a in eb.actions:
-                params_str = ", ".join(f'{k}="{v}"' for k, v in a.params.items()) if a.params else "none"
-                action_strs.append(f"{a.thing}.{a.action} (params: {params_str})")
-            lines.append(f"  {eb.source} {eb.operator} {eb.value} → {' + '.join(action_strs)}")
-    else:
-        lines.append("  none")
-
-    return "\n".join(lines)
 
 
 def _format_tds(thing_descriptions: Dict[str, dict]) -> str:
@@ -112,13 +50,13 @@ def _format_tds(thing_descriptions: Dict[str, dict]) -> str:
     return "\n".join(lines)
 
 
-def _build_prompt(composition: Composition, thing_descriptions: Dict[str, dict]) -> str:
+def _build_prompt(composition_text: str, thing_descriptions: Dict[str, dict]) -> str:
     return (
         f"{RULES}\n\n"
         f"EXAMPLES:\n\n{FEW_SHOT_EXAMPLES}\n\n"
         f"---\n\n"
         f"NOW GENERATE A FLOW FOR:\n\n"
-        f"COMPOSITION:\n{_format_composition(composition)}\n\n"
+        f"COMPOSITION:\n{composition_text}\n\n"
         f"THING DESCRIPTIONS:{_format_tds(thing_descriptions)}\n\n"
         f"Output only the JSON array."
     )
@@ -285,8 +223,8 @@ def _post_process(nodes: list) -> list:
     return nodes
 
 
-def generate(composition: Composition, thing_descriptions: Dict[str, dict]) -> str:
-    prompt = _build_prompt(composition, thing_descriptions)
+def generate(composition_text: str, thing_descriptions: Dict[str, dict]) -> str:
+    prompt = _build_prompt(composition_text, thing_descriptions)
     raw = chat(prompt, system=SYSTEM_PROMPT, max_tokens=8000)
 
     try:

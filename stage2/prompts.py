@@ -1,74 +1,5 @@
 import json
 
-THING_DIR = 'http://localhost:8080/thingdirectory'
-BASE = 'http://localhost:8080'
-
-def _ev(thing, event, output_schema, description, title):
-    return json.dumps({"uri": f"{BASE}/{thing.lower()}", "output": output_schema,
-                       "description": description, "title": title, "event": event})
-
-def _ac(thing, action, params, description, title):
-    return json.dumps({"uri": f"{BASE}/{thing.lower()}", "params": params,
-                       "description": description, "title": title, "action": action})
-
-def _pr(thing, prop, prop_type, description, title):
-    return json.dumps({"uri": f"{BASE}/{thing.lower()}", "type": prop_type,
-                       "description": description, "title": title, "property": prop})
-
-def _tab(nid, label):
-    return {"id": nid, "type": "tab", "label": label, "disabled": False, "info": "", "env": []}
-
-def _event(nid, tab, thing, event, ev_val, wires):
-    return {"id": nid, "type": "system-event-node", "z": tab, "name": "",
-            "thingDirectoryURI": THING_DIR, "thingEvent": event,
-            "thingEventValue": ev_val, "outputToMsg": True, "redeploy": "true",
-            "x": 0, "y": 0, "wires": [wires]}
-
-def _action(nid, tab, thing, action, ac_val):
-    return {"id": nid, "type": "system-action-node", "z": tab, "name": "",
-            "thingDirectoryURI": THING_DIR, "thingAction": action,
-            "thingActionValue": ac_val, "outputToMsg": False, "redeploy": "false",
-            "x": 0, "y": 0, "wires": [[]]}
-
-def _fn(nid, tab, name, func, wires):
-    return {"id": nid, "type": "function", "z": tab, "name": name, "func": func,
-            "outputs": 1, "timeout": 0, "noerr": 0, "initialize": "", "finalize": "",
-            "libs": [], "x": 0, "y": 0, "wires": [wires]}
-
-def _change(nid, tab, to_val, tot, wires):
-    return {"id": nid, "type": "change", "z": tab, "name": "",
-            "rules": [{"t": "set", "p": "payload", "pt": "msg", "to": to_val, "tot": tot}],
-            "action": "", "property": "", "from": "", "to": "", "reg": False,
-            "x": 0, "y": 0, "wires": [wires]}
-
-def _switch(nid, tab, prop_path, op, val, vt, wires):
-    return {"id": nid, "type": "switch", "z": tab, "name": "",
-            "property": prop_path, "propertyType": "msg",
-            "rules": [{"t": op, "v": val, "vt": vt}],
-            "checkall": "true", "repair": False, "outputs": 1,
-            "x": 0, "y": 0, "wires": [wires]}
-
-def _prop(nid, tab, thing, prop, pr_val, wires):
-    return {"id": nid, "type": "system-property-node", "z": tab, "name": "",
-            "thingDirectoryURI": THING_DIR, "thingProperty": prop,
-            "thingPropertyValue": pr_val, "mode": "read", "redeploy": "false",
-            "x": 0, "y": 0, "wires": [wires]}
-
-def _join(nid, tab, count, wires):
-    return {"id": nid, "type": "join", "z": tab, "name": "",
-            "mode": "custom", "build": "object", "property": "payload",
-            "propertyType": "msg", "key": "topic", "joiner": "\\n",
-            "joinerType": "str", "accumulate": False, "timeout": "",
-            "count": str(count), "reduceRight": False, "outputs": 1,
-            "x": 0, "y": 0, "wires": [wires]}
-
-def _switch_multi(nid, tab, prop, rules, wires_list):
-    return {"id": nid, "type": "switch", "z": tab, "name": "",
-            "property": prop, "propertyType": "msg",
-            "rules": rules, "checkall": "false", "repair": False,
-            "outputs": len(rules), "x": 0, "y": 0, "wires": wires_list}
-
-
 EXAMPLE_1 = [{'id': 't1000000', 'type': 'tab', 'label': 'Motion Cleared Stop Speaker', 'disabled': False, 'info': '', 'env': []},
  {'id': 'a1000001',
   'type': 'system-action-node',
@@ -884,7 +815,7 @@ FEW_SHOT_EXAMPLES = "\n\n---\n\n".join([
 ])
 
 
-RULES = '\nNODE TYPES AND REQUIRED FIELDS:\n\ntab - exactly one per flow:\n  id, type:"tab", label, disabled:false, info:"", env:[]\n\nsystem-event-node - one per trigger:\n  id, type, z, name:"", thingDirectoryURI, thingEvent, thingEventValue (JSON string with: uri, output, description, title, event),\n  outputToMsg:true, redeploy:"true", x, y, wires:[[id1, id2, ...]]\n\nsystem-property-node - read device state before acting:\n  id, type, z, name:"", thingDirectoryURI, thingProperty, thingPropertyValue (JSON string with: uri, type, description, title, property),\n  mode:"read", redeploy:"false", x, y, wires:[[next_id]]\n\njoin - AND logic, fires when all expected messages arrive:\n  id, type:"join", z, name:"", mode:"custom", build:"object", property:"payload",\n  propertyType:"msg", key:"topic", joiner:"\\n", joinerType:"str",\n  accumulate:false, timeout:"", count:"<N>", reduceRight:false, outputs:1,\n  x, y, wires:[[next_id]]\n  Before each event in AND flows: add a function node that sets msg.topic = "label"; return msg;\n  After join fires: msg.payload = {label1: payload1, label2: payload2}\n  Access downstream with: msg.payload.label1.field and msg.payload.label2.field\n\nswitch - gate on a value (single-output, conditions that can fire simultaneously):\n  id, type, z, name:"", property (e.g. "payload" or "payload.field"), propertyType:"msg",\n  rules:[{t:"eq"/"gte"/"lte"/"gt"/"lt", v:value, vt:"str"/"num"/"bool"}],\n  checkall:"true", repair:false, outputs:1, x, y, wires:[[next_id]]\n\nswitch (multi-output, EXCLUSIVE CONDITIONS only):\n  Same as above but: checkall:"false", outputs:N, wires:[[branch1_ids],[branch2_ids],...]\n  Use checkall:"false" so only the first matching rule fires.\n  Each wires[i] can fan to multiple nodes for that branch.\n  NEVER use checkall:"false" for regular single-output conditions.\n\nfunction - build object params, string concatenation, or compute derived fields:\n  id, type, z, name, func (JS ending with return msg;), outputs:1,\n  timeout:0, noerr:0, initialize:"", finalize:"", libs:[], x, y, wires:[[next_id]]\n\n  To ADD a computed field without replacing payload:\n    msg.payload.fieldName = <expression>; return msg;\n  This preserves all original event fields for downstream nodes.\n\n  To REPLACE payload with object params:\n    msg.payload = { k: "const", k2: msg.payload.field }; return msg;\n\nchange - set single constant value:\n  id, type, z, name:"", rules:[{t:"set", p:"payload", pt:"msg", to:VALUE, tot:"str"/"num"/"jsonata"}],\n  action:"", property:"", from:"", to:"", reg:false, x, y, wires:[[next_id]]\n\nsystem-action-node - always the last node in its branch:\n  id, type, z, name:"", thingDirectoryURI, thingAction, thingActionValue (JSON string with: uri, params, description, title, action),\n  outputToMsg:false, redeploy:"false", x, y, wires:[[]]\n\nINTERMEDIATE NODE SELECTION:\n  No params needed             → wire event directly to system-action-node (no intermediate)\n  Single constant string       → change node, tot:"str"\n  Single constant number       → change node, tot:"num"\n  Single event field into a\n    single-string-input action  → function node: msg.payload = msg.payload.field; return msg;\n  Object params / data mix     → function node with msg.payload = {...}; return msg;\n  Read state before acting     → system-property-node → switch → [fn →] action\n  Conditional on event field   → switch(property:"payload.field", checkall:"true") → [fn →] action\n  EXCLUSIVE conditions         → switch(checkall:"false", outputs:N) → branches\n  AND triggers                 → fn(set topic) → join → downstream\n\nTHINGACTIONVALUE params:\n  Object input schema → flat {name: "type"} e.g. {"type":"string","location":"string"}\n  Single primitive input (string/number) or empty input → {}\n\nTYPE RULE:\n  number-typed param → unquoted:  level: 100   NOT level: "100"\n  string-typed param → quoted:    lightId: "all"\n\nPASS-THROUGH RULE:\n  Never write msg.payload = msg.payload. If no transformation is needed, use a direct wire.\n\nOR TRIGGERS: create completely separate chains with no shared nodes.\n'
+RULES = '\nNODE TYPES AND REQUIRED FIELDS:\n\ntab - exactly one per flow:\n  id, type:"tab", label, disabled:false, info:"", env:[]\n\nsystem-event-node - one per trigger:\n  id, type, z, name:"", thingDirectoryURI, thingEvent, thingEventValue (JSON string with: uri, output, description, title, event),\n  outputToMsg:true, redeploy:"true", x, y, wires:[[id1, id2, ...]]\n\nsystem-property-node - read device state before acting:\n  id, type, z, name:"", thingDirectoryURI, thingProperty, thingPropertyValue (JSON string with: uri, type, description, title, property),\n  mode:"read", redeploy:"false", x, y, wires:[[next_id]]\n\njoin - AND logic, fires when all expected messages arrive:\n  id, type:"join", z, name:"", mode:"custom", build:"object", property:"payload",\n  propertyType:"msg", key:"topic", joiner:"\\n", joinerType:"str",\n  accumulate:false, timeout:"", count:"<N>", reduceRight:false, outputs:1,\n  x, y, wires:[[next_id]]\n  Before each event in AND flows: add a function node that sets msg.topic = "label"; return msg;\n  After join fires: msg.payload = {label1: payload1, label2: payload2}\n  Access downstream with: msg.payload.label1.field and msg.payload.label2.field\n\nswitch - gate on a value (single-output, conditions that can fire simultaneously):\n  id, type, z, name:"", property (e.g. "payload" or "payload.field"), propertyType:"msg",\n  rules:[{t:"eq"/"gte"/"lte"/"gt"/"lt", v:value, vt:"str"/"num"/"bool"}],\n  checkall:"true", repair:false, outputs:1, x, y, wires:[[next_id]]\n\nswitch (multi-output, CONDITIONS [EXCLUSIVE] only):\n  Same as above but: checkall:"false", outputs:N, wires:[[branch1_ids],[branch2_ids],...]\n  Use checkall:"false" so only the first matching rule fires.\n  Each wires[i] can fan to multiple nodes for that branch.\n  NEVER use checkall:"false" for regular single-output conditions.\n\nfunction - build object params, string concatenation, or compute derived fields:\n  id, type, z, name, func (JS ending with return msg;), outputs:1,\n  timeout:0, noerr:0, initialize:"", finalize:"", libs:[], x, y, wires:[[next_id]]\n\n  To ADD a computed field without replacing payload:\n    msg.payload.fieldName = <expression>; return msg;\n  This preserves all original event fields for downstream nodes.\n\n  To REPLACE payload with object params:\n    msg.payload = { k: "const", k2: msg.payload.field }; return msg;\n\nchange - set single constant value:\n  id, type, z, name:"", rules:[{t:"set", p:"payload", pt:"msg", to:VALUE, tot:"str"/"num"/"jsonata"}],\n  action:"", property:"", from:"", to:"", reg:false, x, y, wires:[[next_id]]\n\nsystem-action-node - always the last node in its branch:\n  id, type, z, name:"", thingDirectoryURI, thingAction, thingActionValue (JSON string with: uri, params, description, title, action),\n  outputToMsg:false, redeploy:"false", x, y, wires:[[]]\n\nINTERMEDIATE NODE SELECTION:\n  No params needed             → wire event directly to system-action-node (no intermediate)\n  Single constant string       → change node, tot:"str"\n  Single constant number       → change node, tot:"num"\n  Single event field into a\n    single-string-input action  → function node: msg.payload = msg.payload.field; return msg;\n  Object params / data mix     → function node with msg.payload = {...}; return msg;\n  Read state before acting     → system-property-node → switch → [fn →] action\n  Conditional on event field   → switch(property:"payload.field", checkall:"true") → [fn →] action\n  CONDITIONS [EXCLUSIVE]       → switch(checkall:"false", outputs:N) → branches\n  AND triggers                 → fn(set topic) → join → downstream\n\nTHINGACTIONVALUE params:\n  Object input schema → flat {name: "type"} e.g. {"type":"string","location":"string"}\n  Single primitive input (string/number) or empty input → {}\n\nTYPE RULE:\n  number-typed param → unquoted:  level: 100   NOT level: "100"\n  string-typed param → quoted:    lightId: "all"\n\nPASS-THROUGH RULE:\n  Never write msg.payload = msg.payload. If no transformation is needed, use a direct wire.\n\nOR TRIGGERS: create completely separate chains with no shared nodes.\n'
 
 
 SYSTEM_PROMPT = 'You are a Node-RED flow generator for IoT service composition. Given a composition and WoT Thing Descriptions, output a valid Node-RED JSON array. Output only the JSON array - no markdown fences, no explanation.'
