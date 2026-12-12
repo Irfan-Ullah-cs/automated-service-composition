@@ -17,7 +17,7 @@ from stage2.generator import generate
 
 GRAPHDB_URL = "http://localhost:7200"
 REPOSITORY = "iot-composition"
-OUTPUT_DIR = "outputs"
+OUTPUT_DIR = "outputs/full-catalog"
 
 _THING_REF_RE = re.compile(r"\b([A-Z]\w*)\.[a-z]\w*")
 
@@ -37,7 +37,7 @@ def run(query: str) -> dict:
     }
 
     _section("1. DOMAIN CLASSIFICATION")
-    domains = classify(query, _connector, threshold=3)
+    domains = ["SmartCity", "SmartHome", "Hospital", "Campus"]
     print(f"   {domains}")
     output["stages"]["1_classification"] = {"domains": domains}
 
@@ -47,8 +47,8 @@ def run(query: str) -> dict:
     output["stages"]["2_candidates"] = {"count": len(candidates), "things": candidates}
 
     _section("3. RETRIEVED SERVICES")
-    events, actions, properties = _retriever.retrieve(query, candidates, _connector, num_domains=len(domains))
-
+    events, actions, properties = _retriever.retrieve(query, candidates, _connector, num_domains=len(domains), base_k_events=1000, base_k_actions=1000, base_k_properties=1000)
+    events, actions, properties = sorted(events), sorted(actions), sorted(properties)
     print(f"   Events ({len(events)}):")
     for e in events:
         print(f"     {e}")
