@@ -1,0 +1,243 @@
+{
+  "query": "When an emergency vehicle is dispatched, change the traffic light to green, deactivate the pedestrian crossing signals, brighten the street lights, and notify nearby vehicles to clear the route.",
+  "timestamp": "2026-12-03T01:54:10.854086",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 16,
+      "things": [
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "TrafficLight.greenLight - Fires when the traffic light changes to green, used to trigger pedestrian crossing deactivation or vehicle flow automations",
+        "TrafficLight.redLight - Fires when the traffic light changes to red, used to trigger pedestrian crossing activation or other red-light dependent automations",
+        "TrafficLight.amberLight - Fires when the traffic light changes to amber, signalling that the light is about to change to red or green",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "PedestrianDetector.motionDetected [OUTPUTS: crossingId: string] - Fires when a sensor at a pedestrian crossing detects people moving in the crossing area, used to trigger traffic light extensions or crossing signal activations",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic"
+      ],
+      "actions": [
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "TrafficLight.setLightColour [PARAMS: value: string] - Sets the light colour to one of \"red\", \"amber\", \"green\"",
+        "Vehicle.notifyVehicle [PARAMS: type: string, details: string] - Sends a traffic or route update to vehicle drivers and their navigation systems",
+        "TrafficController.optimiseLightTimings - Automatically recalculates and applies optimal traffic light timings across the affected area to alleviate congestion",
+        "StreetLight.setDimLevel [PARAMS: lightId: string, level: number] - Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours",
+        "StreetLight.turnOff [PARAMS: value: string] - Turns off a specific street light, for example during daytime hours to save energy",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "TrafficLight.alterLightTimings [PARAMS: value: array] - Manually sets specific durations in seconds for each light phase by providing an array of red, amber and green timing values",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. TrafficLight.setLightColour [PARAMS: value=\"green\"]\n2. CrossingSignal.deactivateSignal\n3. StreetLight.setDimLevel [PARAMS: lightId={{event.value}}, level=100]\n4. Vehicle.notifyVehicle [PARAMS: type=\"emergency\", details=\"emergency vehicle approaching, please clear the route\"]\nDATA_FLOW:\n- event.value -> StreetLight.setDimLevel.lightId\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "CrossingSignal",
+        "EmergencyServices",
+        "StreetLight",
+        "TrafficLight",
+        "Vehicle"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "CrossingSignal": "retrieved",
+      "EmergencyServices": "retrieved",
+      "StreetLight": "retrieved",
+      "TrafficLight": "retrieved",
+      "Vehicle": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 9
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "435ad470f5a9f764",
+      "type": "tab",
+      "label": "Emergency Vehicle Dispatched Response",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "5065af7e447f08c5",
+      "type": "system-action-node",
+      "z": "435ad470f5a9f764",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "setLightColour",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/trafficlight\", \"params\": {}, \"description\": \"Sets the light colour to one of 'red', 'amber', 'green'\", \"title\": \"Set Light Colour\", \"action\": \"setLightColour\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "0edc2b4ae7cc8b31",
+      "type": "change",
+      "z": "435ad470f5a9f764",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "green",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "5065af7e447f08c5"
+        ]
+      ]
+    },
+    {
+      "id": "27b8f57c361a9c96",
+      "type": "system-action-node",
+      "z": "435ad470f5a9f764",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "deactivateSignal",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/crossingsignal\", \"params\": {}, \"description\": \"Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green\", \"title\": \"Deactivate Signal\", \"action\": \"deactivateSignal\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "4cbfdf63868092fe",
+      "type": "system-action-node",
+      "z": "435ad470f5a9f764",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "setDimLevel",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/streetlight\", \"params\": {\"lightId\": \"string\", \"level\": \"number\"}, \"description\": \"Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours\", \"title\": \"Set Dim Level\", \"action\": \"setDimLevel\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 240,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "40107b100a3a1589",
+      "type": "function",
+      "z": "435ad470f5a9f764",
+      "name": "Build setDimLevel params",
+      "func": "msg.payload = {\n  lightId: msg.payload,\n  level: 100\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 240,
+      "wires": [
+        [
+          "4cbfdf63868092fe"
+        ]
+      ]
+    },
+    {
+      "id": "bfa241320197ae18",
+      "type": "system-action-node",
+      "z": "435ad470f5a9f764",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "notifyVehicle",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/vehicle\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends a traffic or route update to vehicle drivers and their navigation systems\", \"title\": \"Notify Vehicle\", \"action\": \"notifyVehicle\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 320,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "74a46d609f57cd4a",
+      "type": "function",
+      "z": "435ad470f5a9f764",
+      "name": "Build notifyVehicle params",
+      "func": "msg.payload = {\n  type: \"emergency\",\n  details: \"emergency vehicle approaching, please clear the route\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 320,
+      "wires": [
+        [
+          "bfa241320197ae18"
+        ]
+      ]
+    },
+    {
+      "id": "934612d0703f90d6",
+      "type": "system-event-node",
+      "z": "435ad470f5a9f764",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "emergencyVehicleDispatched",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/emergencyservices\", \"output\": {\"type\": \"array\", \"description\": \"A list of coordinate points along the route the emergency vehicle will take\", \"items\": {\"type\": \"object\", \"properties\": {\"lat\": {\"type\": \"number\", \"description\": \"Latitude of the route coordinate\"}, \"lng\": {\"type\": \"number\", \"description\": \"Longitude of the route coordinate\"}}}}, \"description\": \"Notifies when an emergency vehicle has been detected and dispatched along a route through the city\", \"title\": \"Emergency Vehicle Dispatched\", \"event\": \"emergencyVehicleDispatched\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "0edc2b4ae7cc8b31",
+          "27b8f57c361a9c96",
+          "40107b100a3a1589",
+          "74a46d609f57cd4a"
+        ]
+      ]
+    }
+  ]
+}

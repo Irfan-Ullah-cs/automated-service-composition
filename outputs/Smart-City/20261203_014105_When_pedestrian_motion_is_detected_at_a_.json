@@ -1,0 +1,189 @@
+{
+  "query": "When pedestrian motion is detected at a crossing, extend the red light phase by 30 seconds only if the traffic light is currently red.",
+  "timestamp": "2026-12-03T01:40:47.037639",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 16,
+      "things": [
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "TrafficLight.redLight - Fires when the traffic light changes to red, used to trigger pedestrian crossing activation or other red-light dependent automations",
+        "PedestrianDetector.motionDetected [OUTPUTS: crossingId: string] - Fires when a sensor at a pedestrian crossing detects people moving in the crossing area, used to trigger traffic light extensions or crossing signal activations",
+        "TrafficLight.greenLight - Fires when the traffic light changes to green, used to trigger pedestrian crossing deactivation or vehicle flow automations",
+        "TrafficLight.amberLight - Fires when the traffic light changes to amber, signalling that the light is about to change to red or green",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic",
+        "StreetLight.outageDetected [OUTPUTS: lightId: string, location: string] - Fires when a street light fails or goes dark unexpectedly, reporting which light and where it is located so repairs can be arranged"
+      ],
+      "actions": [
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "TrafficLight.alterLightTimings [PARAMS: value: array] - Manually sets specific durations in seconds for each light phase by providing an array of red, amber and green timing values",
+        "TrafficController.optimiseLightTimings - Automatically recalculates and applies optimal traffic light timings across the affected area to alleviate congestion",
+        "TrafficLight.increaseCurrentLightTime [PARAMS: value: number] - Increases the time allocated for the currently displayed light",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "TrafficLight.setLightColour [PARAMS: value: string] - Sets the light colour to one of \"red\", \"amber\", \"green\"",
+        "StreetLight.setDimLevel [PARAMS: lightId: string, level: number] - Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours",
+        "StreetLight.turnOff [PARAMS: value: string] - Turns off a specific street light, for example during daytime hours to save energy",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "Vehicle.notifyVehicle [PARAMS: type: string, details: string] - Sends a traffic or route update to vehicle drivers and their navigation systems",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: PedestrianDetector.motionDetected [OUTPUTS: crossingId: string]\nPROPERTY_READS:\n- TrafficLight.currentLight [GUARD: TrafficLight.increaseCurrentLightTime, CHECK: == \"red\"]\nCOMPUTE: none\nACTIONS:\n1. TrafficLight.increaseCurrentLightTime [PARAMS: value=30]\nDATA_FLOW: none\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "PedestrianDetector",
+        "TrafficLight"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "PedestrianDetector": "retrieved",
+      "TrafficLight": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 6
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "2dedd8db187cac02",
+      "type": "tab",
+      "label": "Pedestrian Motion Increase Red Light Time",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "9e38d23739d4b1c8",
+      "type": "system-action-node",
+      "z": "2dedd8db187cac02",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "increaseCurrentLightTime",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/trafficlight\", \"params\": {}, \"description\": \"Increases the time allocated for the currently displayed light\", \"title\": \"Increase Current Light Time\", \"action\": \"increaseCurrentLightTime\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 930,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "6f868a55df42ca1c",
+      "type": "change",
+      "z": "2dedd8db187cac02",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "30",
+          "tot": "num"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 730,
+      "y": 80,
+      "wires": [
+        [
+          "9e38d23739d4b1c8"
+        ]
+      ]
+    },
+    {
+      "id": "d2e7094737733d1c",
+      "type": "switch",
+      "z": "2dedd8db187cac02",
+      "name": "",
+      "property": "payload",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "eq",
+          "v": "red",
+          "vt": "str"
+        }
+      ],
+      "checkall": "true",
+      "repair": false,
+      "outputs": 1,
+      "x": 530,
+      "y": 80,
+      "wires": [
+        [
+          "6f868a55df42ca1c"
+        ]
+      ]
+    },
+    {
+      "id": "598a192d6c9676c7",
+      "type": "system-property-node",
+      "z": "2dedd8db187cac02",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingProperty": "currentLight",
+      "thingPropertyValue": "{\"uri\": \"http://localhost:8080/trafficlight\", \"type\": \"string\", \"description\": \"The current active light name 'red','amber','green'\", \"title\": \"Current Light\", \"property\": \"currentLight\"}",
+      "mode": "read",
+      "redeploy": "false",
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "d2e7094737733d1c"
+        ]
+      ]
+    },
+    {
+      "id": "9d0d150d83bfd4a3",
+      "type": "system-event-node",
+      "z": "2dedd8db187cac02",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "motionDetected",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/pedestriandetector\", \"output\": {\"type\": \"object\", \"properties\": {\"crossingId\": {\"type\": \"string\", \"description\": \"The identifier of the pedestrian crossing where motion was detected\"}}}, \"description\": \"Fires when a sensor at a pedestrian crossing detects people moving in the crossing area, used to trigger traffic light extensions or crossing signal activations\", \"title\": \"Motion Detected\", \"event\": \"motionDetected\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "598a192d6c9676c7"
+        ]
+      ]
+    }
+  ]
+}

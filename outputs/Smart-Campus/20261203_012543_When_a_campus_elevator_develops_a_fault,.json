@@ -1,0 +1,210 @@
+{
+  "query": "When a campus elevator develops a fault, take it out of service and show an out-of-service notice on the display board at that location.",
+  "timestamp": "2026-12-03T01:25:22.191868",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Campus",
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "AccessControl",
+        "SecuritySystem",
+        "AirQualitySensor",
+        "EnvironmentSensor",
+        "WaterSensor",
+        "EnergySensor",
+        "HVAC",
+        "ElevatorSystem",
+        "WiFiSystem",
+        "LectureRoom",
+        "SmartDisplay",
+        "LibrarySystem",
+        "ParkingSystem",
+        "PrintingSystem",
+        "CafeteriaPOS",
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "ElevatorSystem.elevatorFault [OUTPUTS: elevatorId: string, location: string, faultType: string] - Fires when a campus building elevator develops a mechanical or software fault and needs to be taken out of service",
+        "AccessControl.unauthorizedAccess [OUTPUTS: location: string, badgeId: string, timestamp: string] - Fires when a person attempts to enter a campus building or restricted laboratory without a valid student or staff badge",
+        "SecuritySystem.intruderDetected [OUTPUTS: location: string, timestamp: string] - Fires when the campus security system detects an unauthorized person in a restricted area of the university",
+        "EnergyMonitor.powerOutageDetected [OUTPUTS: location: string, time: number] - Notifies when a power outage has been detected, reporting the location and how long the outage has lasted",
+        "LectureRoom.roomVacated [OUTPUTS: roomId: string] - Fires when a lecture room becomes empty after students and staff have left, allowing lights and HVAC to be switched off",
+        "EnergySensor.highConsumption [OUTPUTS: building: string, level: number, threshold: number] - Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "WaterSensor.leakDetected [OUTPUTS: location: string, severity: string] - Fires when water leakage is detected in a campus building such as a burst pipe or overflowing drain, reporting the location and severity",
+        "StreetLight.outageDetected [OUTPUTS: lightId: string, location: string] - Fires when a street light fails or goes dark unexpectedly, reporting which light and where it is located so repairs can be arranged",
+        "CafeteriaPOS.lowStock [OUTPUTS: item: string, remaining: number] - Fires when a cafeteria food or beverage item is running critically low and needs to be reordered before it sells out",
+        "EnergyMonitor.energyThresholdExceeded [OUTPUTS: building: string, usageLevel: number, threshold: number] - Notifies when energy usage in a public building has exceeded the allowed threshold, reporting the current usage level"
+      ],
+      "actions": [
+        "ElevatorSystem.disableElevator [PARAMS: value: string] - Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired",
+        "ElevatorSystem.enableElevator [PARAMS: value: string] - Returns a campus elevator to service after it has been inspected and repaired",
+        "SmartDisplay.showAnnouncement [PARAMS: message: string, location: string] - Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures",
+        "SecuritySystem.alertSecurity [PARAMS: type: string, location: string] - Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location",
+        "CafeteriaPOS.displayMenu [PARAMS: value: string] - Updates the cafeteria menu display to show a message such as item availability, daily specials, or wait time information",
+        "SmartDisplay.clearDisplay [PARAMS: value: string] - Clears the current message from a campus announcement board and returns it to idle mode",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "HVAC.turnOff [PARAMS: value: string] - Turns off the HVAC system for a campus building when it is no longer occupied",
+        "PrintingSystem.alertMaintenance [PARAMS: printerId: string, issue: string] - Submits a maintenance request to campus facilities staff to fix a printer fault such as a paper jam or toner replacement",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "SecuritySystem.lockCampus [PARAMS: value: string] - Triggers a lockdown of a specified campus zone, locking all access points to contain a serious security incident",
+        "LibrarySystem.sendReminder [PARAMS: studentId: string, message: string] - Sends an overdue loan reminder message to a student who has not returned a library book or resource",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "WiFiSystem.broadcastMessage [PARAMS: value: string] - Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure",
+        "HVAC.turnOn [PARAMS: value: string] - Turns on the HVAC system for a campus building, for example when a lecture room becomes occupied",
+        "AccessControl.unlockDoor [PARAMS: value: string] - Unlocks a specific campus building entrance or laboratory door to allow authorized access",
+        "AccessControl.lockDoor [PARAMS: value: string] - Locks a specific campus building entrance or laboratory door to prevent unauthorized entry",
+        "CafeteriaPOS.reorderSupplies [PARAMS: item: string, quantity: number] - Places an automatic reorder request for a cafeteria food item that has fallen below the minimum stock level",
+        "ParkingSystem.updateDisplay [PARAMS: availableSpaces: number, zone: string] - Updates the electronic sign at the campus car park entrance to show the current number of available spaces in a zone",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "HVAC.setVentilation [PARAMS: building: string, level: string] - Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: ElevatorSystem.elevatorFault [OUTPUTS: elevatorId: string, location: string, faultType: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. ElevatorSystem.disableElevator [PARAMS: value={{event.elevatorId}}]\n2. SmartDisplay.showAnnouncement [PARAMS: message=\"Elevator out of service\", location={{event.location}}]\nDATA_FLOW:\n- event.elevatorId -> ElevatorSystem.disableElevator.value\n- event.location -> SmartDisplay.showAnnouncement.location\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "ElevatorSystem",
+        "SmartDisplay"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "ElevatorSystem": "retrieved",
+      "SmartDisplay": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 6
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "4476ec26504539ac",
+      "type": "tab",
+      "label": "Elevator Fault Disable and Announce",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "c61ea8e51479b5ee",
+      "type": "system-action-node",
+      "z": "4476ec26504539ac",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "disableElevator",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/elevatorsystem\", \"params\": {}, \"description\": \"Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired\", \"title\": \"Disable Elevator\", \"action\": \"disableElevator\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "83bc1ef6cec7f2db",
+      "type": "function",
+      "z": "4476ec26504539ac",
+      "name": "Extract elevatorId for disableElevator",
+      "func": "msg.payload = msg.payload.elevatorId;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "c61ea8e51479b5ee"
+        ]
+      ]
+    },
+    {
+      "id": "1a81c4a421937dd9",
+      "type": "system-action-node",
+      "z": "4476ec26504539ac",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "showAnnouncement",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "19e89bebbc5b67f9",
+      "type": "function",
+      "z": "4476ec26504539ac",
+      "name": "Build showAnnouncement params",
+      "func": "msg.payload = {\n  message: \"Elevator out of service\",\n  location: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "1a81c4a421937dd9"
+        ]
+      ]
+    },
+    {
+      "id": "7f451213d060deba",
+      "type": "system-event-node",
+      "z": "4476ec26504539ac",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "elevatorFault",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/elevatorsystem\", \"output\": {\"type\": \"object\", \"properties\": {\"elevatorId\": {\"type\": \"string\", \"description\": \"The identifier of the elevator that has developed a fault\"}, \"location\": {\"type\": \"string\", \"description\": \"The building and floor where the faulty elevator is located\"}, \"faultType\": {\"type\": \"string\", \"description\": \"The type of fault detected, for example door fault, mechanical failure, or software error\"}}}, \"description\": \"Fires when a campus building elevator develops a mechanical or software fault and needs to be taken out of service\", \"title\": \"Elevator Fault Detected\", \"event\": \"elevatorFault\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "83bc1ef6cec7f2db",
+          "19e89bebbc5b67f9"
+        ]
+      ]
+    }
+  ]
+}

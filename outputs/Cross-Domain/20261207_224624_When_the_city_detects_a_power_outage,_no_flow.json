@@ -1,0 +1,101 @@
+[
+  {
+    "id": "80e8741183a9fa2c",
+    "type": "tab",
+    "label": "Power Outage Notify and Alert",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "78e158fdff4f964e",
+    "type": "system-action-node",
+    "z": "80e8741183a9fa2c",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "notifyOutage",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/energydepartment\", \"params\": {}, \"description\": \"Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs\", \"title\": \"Notify Outage\", \"action\": \"notifyOutage\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "aaa26d84f4d526f7",
+    "type": "function",
+    "z": "80e8741183a9fa2c",
+    "name": "Extract location for notifyOutage",
+    "func": "msg.payload = msg.payload.location;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "78e158fdff4f964e"
+      ]
+    ]
+  },
+  {
+    "id": "f9f5f5f310b2acc9",
+    "type": "system-action-node",
+    "z": "80e8741183a9fa2c",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertResident",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/residentdevice\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard\", \"title\": \"Alert Resident\", \"action\": \"alertResident\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "dd9d140028e54ab7",
+    "type": "function",
+    "z": "80e8741183a9fa2c",
+    "name": "Build alertResident params",
+    "func": "msg.payload = {\n  type: \"power outage\",\n  details: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "f9f5f5f310b2acc9"
+      ]
+    ]
+  },
+  {
+    "id": "39f9c5b85e475f39",
+    "type": "system-event-node",
+    "z": "80e8741183a9fa2c",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "powerOutageDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/energymonitor\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The location of the power outage\"}, \"time\": {\"type\": \"number\", \"description\": \"The time in seconds since the outage was first detected\"}}}, \"description\": \"Notifies when a power outage has been detected, reporting the location and how long the outage has lasted\", \"title\": \"Power Outage Detected\", \"event\": \"powerOutageDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "aaa26d84f4d526f7",
+        "dd9d140028e54ab7"
+      ]
+    ]
+  }
+]

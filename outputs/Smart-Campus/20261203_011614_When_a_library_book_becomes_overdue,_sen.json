@@ -1,0 +1,134 @@
+{
+  "query": "When a library book becomes overdue, send a reminder to the student who borrowed it.",
+  "timestamp": "2026-12-03T01:15:58.709213",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Campus"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "AccessControl",
+        "SecuritySystem",
+        "AirQualitySensor",
+        "EnvironmentSensor",
+        "WaterSensor",
+        "EnergySensor",
+        "HVAC",
+        "ElevatorSystem",
+        "WiFiSystem",
+        "LectureRoom",
+        "SmartDisplay",
+        "LibrarySystem",
+        "ParkingSystem",
+        "PrintingSystem",
+        "CafeteriaPOS"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "LibrarySystem.bookOverdue [OUTPUTS: studentId: string, bookId: string, daysOverdue: number] - Fires when a student has not returned a library book or resource by the due date, reporting how many days overdue it is",
+        "CafeteriaPOS.lowStock [OUTPUTS: item: string, remaining: number] - Fires when a cafeteria food or beverage item is running critically low and needs to be reordered before it sells out",
+        "LectureRoom.roomVacated [OUTPUTS: roomId: string] - Fires when a lecture room becomes empty after students and staff have left, allowing lights and HVAC to be switched off",
+        "LectureRoom.roomOccupied [OUTPUTS: roomId: string, occupancy: number] - Fires when students or staff enter a lecture room and it becomes occupied, reporting how many people are present",
+        "PrintingSystem.tonerLow [OUTPUTS: printerId: string, remaining: number] - Fires when a campus printer is running low on toner and will soon be unable to print unless the cartridge is replaced",
+        "CafeteriaPOS.rushHour [OUTPUTS: currentCount: number, capacity: number] - Fires when the number of students in the cafeteria exceeds the comfortable service capacity, indicating a busy period that may require additional staff or queue management"
+      ],
+      "actions": [
+        "LibrarySystem.sendReminder [PARAMS: studentId: string, message: string] - Sends an overdue loan reminder message to a student who has not returned a library book or resource",
+        "ElevatorSystem.disableElevator [PARAMS: value: string] - Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired",
+        "PrintingSystem.alertMaintenance [PARAMS: printerId: string, issue: string] - Submits a maintenance request to campus facilities staff to fix a printer fault such as a paper jam or toner replacement",
+        "LectureRoom.adjustLighting [PARAMS: roomId: string, level: number] - Sets the lighting level in a lecture room to a specified brightness, for example brightening when students arrive or dimming for a presentation",
+        "CafeteriaPOS.reorderSupplies [PARAMS: item: string, quantity: number] - Places an automatic reorder request for a cafeteria food item that has fallen below the minimum stock level",
+        "SmartDisplay.clearDisplay [PARAMS: value: string] - Clears the current message from a campus announcement board and returns it to idle mode",
+        "CafeteriaPOS.displayMenu [PARAMS: value: string] - Updates the cafeteria menu display to show a message such as item availability, daily specials, or wait time information",
+        "SmartDisplay.showAnnouncement [PARAMS: message: string, location: string] - Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures",
+        "HVAC.turnOn [PARAMS: value: string] - Turns on the HVAC system for a campus building, for example when a lecture room becomes occupied",
+        "ParkingSystem.updateDisplay [PARAMS: availableSpaces: number, zone: string] - Updates the electronic sign at the campus car park entrance to show the current number of available spaces in a zone",
+        "HVAC.turnOff [PARAMS: value: string] - Turns off the HVAC system for a campus building when it is no longer occupied",
+        "ElevatorSystem.enableElevator [PARAMS: value: string] - Returns a campus elevator to service after it has been inspected and repaired"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: LibrarySystem.bookOverdue [OUTPUTS: studentId: string, bookId: string, daysOverdue: number]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. LibrarySystem.sendReminder [PARAMS: studentId={{event.studentId}}, message=\"Your borrowed book is overdue. Please return it as soon as possible.\"]\nDATA_FLOW:\n- event.studentId -> LibrarySystem.sendReminder.studentId\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "LibrarySystem"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "LibrarySystem": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 4
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "162a296d2f920793",
+      "type": "tab",
+      "label": "Library Book Overdue Send Reminder",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "bc889f98bd56a3bd",
+      "type": "system-action-node",
+      "z": "162a296d2f920793",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "sendReminder",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/librarysystem\", \"params\": {\"studentId\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an overdue loan reminder message to a student who has not returned a library book or resource\", \"title\": \"Send Overdue Reminder\", \"action\": \"sendReminder\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "596eed93d127b645",
+      "type": "function",
+      "z": "162a296d2f920793",
+      "name": "Build sendReminder params",
+      "func": "msg.payload = {\n  studentId: msg.payload.studentId,\n  message: \"Your borrowed book is overdue. Please return it as soon as possible.\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "bc889f98bd56a3bd"
+        ]
+      ]
+    },
+    {
+      "id": "9c67f1ca6a2297ee",
+      "type": "system-event-node",
+      "z": "162a296d2f920793",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "bookOverdue",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/librarysystem\", \"output\": {\"type\": \"object\", \"properties\": {\"studentId\": {\"type\": \"string\", \"description\": \"The identifier of the student who has not returned the item\"}, \"bookId\": {\"type\": \"string\", \"description\": \"The identifier of the overdue book or resource\"}, \"daysOverdue\": {\"type\": \"number\", \"description\": \"The number of days since the return deadline passed\"}}}, \"description\": \"Fires when a student has not returned a library book or resource by the due date, reporting how many days overdue it is\", \"title\": \"Book Overdue\", \"event\": \"bookOverdue\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "596eed93d127b645"
+        ]
+      ]
+    }
+  ]
+}

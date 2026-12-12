@@ -1,0 +1,64 @@
+[
+  {
+    "id": "162a296d2f920793",
+    "type": "tab",
+    "label": "Library Book Overdue Send Reminder",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "bc889f98bd56a3bd",
+    "type": "system-action-node",
+    "z": "162a296d2f920793",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "sendReminder",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/librarysystem\", \"params\": {\"studentId\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an overdue loan reminder message to a student who has not returned a library book or resource\", \"title\": \"Send Overdue Reminder\", \"action\": \"sendReminder\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "596eed93d127b645",
+    "type": "function",
+    "z": "162a296d2f920793",
+    "name": "Build sendReminder params",
+    "func": "msg.payload = {\n  studentId: msg.payload.studentId,\n  message: \"Your borrowed book is overdue. Please return it as soon as possible.\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "bc889f98bd56a3bd"
+      ]
+    ]
+  },
+  {
+    "id": "9c67f1ca6a2297ee",
+    "type": "system-event-node",
+    "z": "162a296d2f920793",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "bookOverdue",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/librarysystem\", \"output\": {\"type\": \"object\", \"properties\": {\"studentId\": {\"type\": \"string\", \"description\": \"The identifier of the student who has not returned the item\"}, \"bookId\": {\"type\": \"string\", \"description\": \"The identifier of the overdue book or resource\"}, \"daysOverdue\": {\"type\": \"number\", \"description\": \"The number of days since the return deadline passed\"}}}, \"description\": \"Fires when a student has not returned a library book or resource by the due date, reporting how many days overdue it is\", \"title\": \"Book Overdue\", \"event\": \"bookOverdue\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "596eed93d127b645"
+      ]
+    ]
+  }
+]

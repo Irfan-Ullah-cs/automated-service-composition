@@ -1,0 +1,288 @@
+{
+  "query": "When an intruder is detected on campus, lock down the affected zone, lock the building's main door, alert the security team to the location, show a warning on the display board there, and disable the elevators in that building.",
+  "timestamp": "2026-12-03T01:29:43.201562",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Campus"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "AccessControl",
+        "SecuritySystem",
+        "AirQualitySensor",
+        "EnvironmentSensor",
+        "WaterSensor",
+        "EnergySensor",
+        "HVAC",
+        "ElevatorSystem",
+        "WiFiSystem",
+        "LectureRoom",
+        "SmartDisplay",
+        "LibrarySystem",
+        "ParkingSystem",
+        "PrintingSystem",
+        "CafeteriaPOS"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "SecuritySystem.intruderDetected [OUTPUTS: location: string, timestamp: string] - Fires when the campus security system detects an unauthorized person in a restricted area of the university",
+        "AccessControl.unauthorizedAccess [OUTPUTS: location: string, badgeId: string, timestamp: string] - Fires when a person attempts to enter a campus building or restricted laboratory without a valid student or staff badge",
+        "ElevatorSystem.elevatorFault [OUTPUTS: elevatorId: string, location: string, faultType: string] - Fires when a campus building elevator develops a mechanical or software fault and needs to be taken out of service",
+        "LectureRoom.roomVacated [OUTPUTS: roomId: string] - Fires when a lecture room becomes empty after students and staff have left, allowing lights and HVAC to be switched off",
+        "EnergySensor.highConsumption [OUTPUTS: building: string, level: number, threshold: number] - Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault",
+        "AirQualitySensor.pollutionAlert [OUTPUTS: level: number, location: string, pollutant: string] - Fires when outdoor air pollution or CO2 levels on campus grounds exceed safe limits, reporting the pollutant type and affected area"
+      ],
+      "actions": [
+        "SecuritySystem.lockCampus [PARAMS: value: string] - Triggers a lockdown of a specified campus zone, locking all access points to contain a serious security incident",
+        "AccessControl.lockDoor [PARAMS: value: string] - Locks a specific campus building entrance or laboratory door to prevent unauthorized entry",
+        "ElevatorSystem.disableElevator [PARAMS: value: string] - Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired",
+        "AccessControl.unlockDoor [PARAMS: value: string] - Unlocks a specific campus building entrance or laboratory door to allow authorized access",
+        "SecuritySystem.alertSecurity [PARAMS: type: string, location: string] - Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location",
+        "ElevatorSystem.enableElevator [PARAMS: value: string] - Returns a campus elevator to service after it has been inspected and repaired",
+        "HVAC.turnOff [PARAMS: value: string] - Turns off the HVAC system for a campus building when it is no longer occupied",
+        "SmartDisplay.showAnnouncement [PARAMS: message: string, location: string] - Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures",
+        "HVAC.turnOn [PARAMS: value: string] - Turns on the HVAC system for a campus building, for example when a lecture room becomes occupied",
+        "ParkingSystem.updateDisplay [PARAMS: availableSpaces: number, zone: string] - Updates the electronic sign at the campus car park entrance to show the current number of available spaces in a zone",
+        "HVAC.setVentilation [PARAMS: building: string, level: string] - Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises",
+        "WiFiSystem.prioritiseTraffic [PARAMS: zone: string, priority: string] - Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: SecuritySystem.intruderDetected [OUTPUTS: location: string, timestamp: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. SecuritySystem.lockCampus [PARAMS: value={{event.location}}]\n2. AccessControl.lockDoor [PARAMS: value={{event.location}}]\n3. SecuritySystem.alertSecurity [PARAMS: type=\"intruder\", location={{event.location}}]\n4. SmartDisplay.showAnnouncement [PARAMS: message=\"Warning: Intruder detected. Please follow safety procedures.\", location={{event.location}}]\n5. ElevatorSystem.disableElevator [PARAMS: value={{event.location}}]\nDATA_FLOW:\n- event.location -> SecuritySystem.lockCampus.value\n- event.location -> AccessControl.lockDoor.value\n- event.location -> SecuritySystem.alertSecurity.location\n- event.location -> SmartDisplay.showAnnouncement.location\n- event.location -> ElevatorSystem.disableElevator.value\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "AccessControl",
+        "ElevatorSystem",
+        "SecuritySystem",
+        "SmartDisplay"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "AccessControl": "retrieved",
+      "ElevatorSystem": "retrieved",
+      "SecuritySystem": "retrieved",
+      "SmartDisplay": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 12
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "1e3b4a2f62c24af2",
+      "type": "tab",
+      "label": "Intruder Detected Campus Lockdown",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "7a92f3a464bc2f8e",
+      "type": "system-action-node",
+      "z": "1e3b4a2f62c24af2",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "lockCampus",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"params\": {}, \"description\": \"Triggers a lockdown of a specified campus zone, locking all access points to contain a serious security incident\", \"title\": \"Lock Campus Zone\", \"action\": \"lockCampus\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "467b899bc448c83f",
+      "type": "function",
+      "z": "1e3b4a2f62c24af2",
+      "name": "Extract location for lockCampus",
+      "func": "msg.payload = msg.payload.location;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "7a92f3a464bc2f8e"
+        ]
+      ]
+    },
+    {
+      "id": "38ca3d8e1314cc8b",
+      "type": "system-action-node",
+      "z": "1e3b4a2f62c24af2",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "lockDoor",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/accesscontrol\", \"params\": {}, \"description\": \"Locks a specific campus building entrance or laboratory door to prevent unauthorized entry\", \"title\": \"Lock Door\", \"action\": \"lockDoor\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "5c3b46445e35eb23",
+      "type": "function",
+      "z": "1e3b4a2f62c24af2",
+      "name": "Extract location for lockDoor",
+      "func": "msg.payload = msg.payload.location;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "38ca3d8e1314cc8b"
+        ]
+      ]
+    },
+    {
+      "id": "3e80cabce2e0ca36",
+      "type": "system-action-node",
+      "z": "1e3b4a2f62c24af2",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertSecurity",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location\", \"title\": \"Alert Security\", \"action\": \"alertSecurity\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 240,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "c8af331b7dda46ba",
+      "type": "function",
+      "z": "1e3b4a2f62c24af2",
+      "name": "Build alertSecurity params",
+      "func": "msg.payload = {\n  type: \"intruder\",\n  location: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 240,
+      "wires": [
+        [
+          "3e80cabce2e0ca36"
+        ]
+      ]
+    },
+    {
+      "id": "60e237e08fcc61b5",
+      "type": "system-action-node",
+      "z": "1e3b4a2f62c24af2",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "showAnnouncement",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 320,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "c7cb5bf77828e9ca",
+      "type": "function",
+      "z": "1e3b4a2f62c24af2",
+      "name": "Build showAnnouncement params",
+      "func": "msg.payload = {\n  message: \"Warning: Intruder detected. Please follow safety procedures.\",\n  location: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 320,
+      "wires": [
+        [
+          "60e237e08fcc61b5"
+        ]
+      ]
+    },
+    {
+      "id": "2a24a30550634166",
+      "type": "system-action-node",
+      "z": "1e3b4a2f62c24af2",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "disableElevator",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/elevatorsystem\", \"params\": {}, \"description\": \"Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired\", \"title\": \"Disable Elevator\", \"action\": \"disableElevator\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 400,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "d11cc9afd0490321",
+      "type": "function",
+      "z": "1e3b4a2f62c24af2",
+      "name": "Extract location for disableElevator",
+      "func": "msg.payload = msg.payload.location;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 400,
+      "wires": [
+        [
+          "2a24a30550634166"
+        ]
+      ]
+    },
+    {
+      "id": "ab918d382a347eca",
+      "type": "system-event-node",
+      "z": "1e3b4a2f62c24af2",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "intruderDetected",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The building or area where the intruder was detected\"}, \"timestamp\": {\"type\": \"string\", \"description\": \"The time at which the intruder was detected\"}}}, \"description\": \"Fires when the campus security system detects an unauthorized person in a restricted area of the university\", \"title\": \"Intruder Detected\", \"event\": \"intruderDetected\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "467b899bc448c83f",
+          "5c3b46445e35eb23",
+          "c8af331b7dda46ba",
+          "c7cb5bf77828e9ca",
+          "d11cc9afd0490321"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "2dedd8db187cac02",
+    "type": "tab",
+    "label": "Pedestrian Motion Increase Red Light Time",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "9e38d23739d4b1c8",
+    "type": "system-action-node",
+    "z": "2dedd8db187cac02",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "increaseCurrentLightTime",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/trafficlight\", \"params\": {}, \"description\": \"Increases the time allocated for the currently displayed light\", \"title\": \"Increase Current Light Time\", \"action\": \"increaseCurrentLightTime\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6f868a55df42ca1c",
+    "type": "change",
+    "z": "2dedd8db187cac02",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "30",
+        "tot": "num"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 730,
+    "y": 80,
+    "wires": [
+      [
+        "9e38d23739d4b1c8"
+      ]
+    ]
+  },
+  {
+    "id": "d2e7094737733d1c",
+    "type": "switch",
+    "z": "2dedd8db187cac02",
+    "name": "",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "red",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 530,
+    "y": 80,
+    "wires": [
+      [
+        "6f868a55df42ca1c"
+      ]
+    ]
+  },
+  {
+    "id": "598a192d6c9676c7",
+    "type": "system-property-node",
+    "z": "2dedd8db187cac02",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingProperty": "currentLight",
+    "thingPropertyValue": "{\"uri\": \"http://localhost:8080/trafficlight\", \"type\": \"string\", \"description\": \"The current active light name 'red','amber','green'\", \"title\": \"Current Light\", \"property\": \"currentLight\"}",
+    "mode": "read",
+    "redeploy": "false",
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "d2e7094737733d1c"
+      ]
+    ]
+  },
+  {
+    "id": "9d0d150d83bfd4a3",
+    "type": "system-event-node",
+    "z": "2dedd8db187cac02",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "motionDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/pedestriandetector\", \"output\": {\"type\": \"object\", \"properties\": {\"crossingId\": {\"type\": \"string\", \"description\": \"The identifier of the pedestrian crossing where motion was detected\"}}}, \"description\": \"Fires when a sensor at a pedestrian crossing detects people moving in the crossing area, used to trigger traffic light extensions or crossing signal activations\", \"title\": \"Motion Detected\", \"event\": \"motionDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "598a192d6c9676c7"
+      ]
+    ]
+  }
+]

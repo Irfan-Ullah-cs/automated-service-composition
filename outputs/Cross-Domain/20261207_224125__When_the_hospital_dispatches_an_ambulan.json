@@ -1,0 +1,219 @@
+{
+  "query": " When the hospital dispatches an ambulance, tell the emergency room to prepare and set the city traffic lights to green.",
+  "timestamp": "2026-12-07T22:40:59.581179",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartCity",
+        "Hospital"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice",
+        "PatientMonitor",
+        "ICUMonitor",
+        "MedicationDispenser",
+        "EmergencyCall",
+        "AmbulanceDispatch",
+        "EmergencyRoom",
+        "NurseStation",
+        "DoctorPager",
+        "StaffLocator",
+        "LabSystem",
+        "MRIScanner",
+        "PharmacySystem",
+        "HospitalDoor",
+        "EquipmentTracker",
+        "WaitingRoom"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "TrafficLight.amberLight - Fires when the traffic light changes to amber, signalling that the light is about to change to red or green",
+        "TrafficLight.greenLight - Fires when the traffic light changes to green, used to trigger pedestrian crossing deactivation or vehicle flow automations",
+        "TrafficLight.redLight - Fires when the traffic light changes to red, used to trigger pedestrian crossing activation or other red-light dependent automations",
+        "AmbulanceDispatch.ambulanceDispatched [OUTPUTS: vehicleId: string, estimatedArrival: number] - Fires when an ambulance has been dispatched and is en route to a patient, reporting the vehicle and expected arrival time",
+        "EmergencyCall.emergencyPressed [OUTPUTS: location: string, patientId: string] - Fires when a patient presses the bedside emergency call button to request immediate assistance",
+        "EmergencyRoom.overcrowded [OUTPUTS: currentCount: number, capacity: number] - Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "ICUMonitor.alarmTriggered [OUTPUTS: patientId: string, type: string, severity: string] - Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response",
+        "PatientMonitor.heartRateAlert [OUTPUTS: patientId: string, heartRate: number, threshold: number] - Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading",
+        "StreetLight.outageDetected [OUTPUTS: lightId: string, location: string] - Fires when a street light fails or goes dark unexpectedly, reporting which light and where it is located so repairs can be arranged",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic"
+      ],
+      "actions": [
+        "AmbulanceDispatch.dispatchAmbulance [PARAMS: location: string, urgency: string] - Dispatches an ambulance to a specified location with a given urgency level",
+        "EmergencyRoom.prepareForArrival [PARAMS: patientCount: number, condition: string] - Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition",
+        "EmergencyRoom.alertERTeam [PARAMS: type: string, urgency: string] - Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "TrafficLight.setLightColour [PARAMS: value: string] - Sets the light colour to one of \"red\", \"amber\", \"green\"",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "TrafficLight.alterLightTimings [PARAMS: value: array] - Manually sets specific durations in seconds for each light phase by providing an array of red, amber and green timing values",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "TrafficController.optimiseLightTimings - Automatically recalculates and applies optimal traffic light timings across the affected area to alleviate congestion",
+        "StreetLight.setDimLevel [PARAMS: lightId: string, level: number] - Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "NurseStation.alertNurse [PARAMS: type: string, patientId: string, ward: string] - Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "StreetLight.turnOff [PARAMS: value: string] - Turns off a specific street light, for example during daytime hours to save energy",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "HospitalDoor.unlock - Unlocks a restricted hospital door to allow authorized personnel or patient access",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "WaitingRoom.displayWaitTime [PARAMS: value: number] - Updates the waiting room display board to show patients the current estimated waiting time in minutes",
+        "TrafficLight.increaseCurrentLightTime [PARAMS: value: number] - Increases the time allocated for the currently displayed light",
+        "DoctorPager.pageDoctor [PARAMS: urgency: string, location: string, message: string] - Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location",
+        "HospitalDoor.lockDown - Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency",
+        "PharmacySystem.orderMedication [PARAMS: medication: string, quantity: number, ward: string] - Places an order with the central pharmacy to prepare and deliver medication to a hospital ward"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: AmbulanceDispatch.ambulanceDispatched [OUTPUTS: vehicleId: string, estimatedArrival: number]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. EmergencyRoom.prepareForArrival [PARAMS: patientCount=1, condition=\"incoming ambulance\"]\n2. TrafficLight.setLightColour [PARAMS: value=\"green\"]\nDATA_FLOW: none\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "AmbulanceDispatch",
+        "EmergencyRoom",
+        "TrafficLight"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "AmbulanceDispatch": "retrieved",
+      "EmergencyRoom": "retrieved",
+      "TrafficLight": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 6
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "9e674d516e0a1015",
+      "type": "tab",
+      "label": "Ambulance Dispatched Prepare ER and Set Green Light",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "076e76099dc325c4",
+      "type": "system-action-node",
+      "z": "9e674d516e0a1015",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "prepareForArrival",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"patientCount\": \"number\", \"condition\": \"string\"}, \"description\": \"Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition\", \"title\": \"Prepare for Patient Arrival\", \"action\": \"prepareForArrival\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "91490f2f5bd77faf",
+      "type": "function",
+      "z": "9e674d516e0a1015",
+      "name": "Build prepareForArrival params",
+      "func": "msg.payload = {\n  patientCount: 1,\n  condition: \"incoming ambulance\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "076e76099dc325c4"
+        ]
+      ]
+    },
+    {
+      "id": "b86735cbe0308f1f",
+      "type": "system-action-node",
+      "z": "9e674d516e0a1015",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "setLightColour",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/trafficlight\", \"params\": {}, \"description\": \"Sets the light colour to one of 'red', 'amber', 'green'\", \"title\": \"Set Light Colour\", \"action\": \"setLightColour\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "0ec7448e10bbd905",
+      "type": "change",
+      "z": "9e674d516e0a1015",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "green",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "b86735cbe0308f1f"
+        ]
+      ]
+    },
+    {
+      "id": "8bc1afef4dd055fb",
+      "type": "system-event-node",
+      "z": "9e674d516e0a1015",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "ambulanceDispatched",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/ambulancedispatch\", \"output\": {\"type\": \"object\", \"properties\": {\"vehicleId\": {\"type\": \"string\", \"description\": \"The identifier of the ambulance that was dispatched\"}, \"estimatedArrival\": {\"type\": \"number\", \"description\": \"The estimated time in minutes until the ambulance arrives at the hospital\"}}}, \"description\": \"Fires when an ambulance has been dispatched and is en route to a patient, reporting the vehicle and expected arrival time\", \"title\": \"Ambulance Dispatched\", \"event\": \"ambulanceDispatched\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "91490f2f5bd77faf",
+          "0ec7448e10bbd905"
+        ]
+      ]
+    }
+  ]
+}

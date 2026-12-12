@@ -1,0 +1,139 @@
+{
+  "query": "When a public waste bin is full, arrange a waste collection at that location.",
+  "timestamp": "2026-12-03T01:39:34.786730",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 16,
+      "things": [
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "TrashBin.binFull [OUTPUTS: location: string, time: integer] - Fires when a public waste bin is full and requires a collection vehicle to be dispatched, reporting the bin location and how long it has been full",
+        "EnergyMonitor.energyThresholdExceeded [OUTPUTS: building: string, usageLevel: number, threshold: number] - Notifies when energy usage in a public building has exceeded the allowed threshold, reporting the current usage level",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic",
+        "StreetLight.outageDetected [OUTPUTS: lightId: string, location: string] - Fires when a street light fails or goes dark unexpectedly, reporting which light and where it is located so repairs can be arranged",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond"
+      ],
+      "actions": [
+        "WasteDepartment.arrangeWastePickup [PARAMS: value: string] - Notifies the waste management department to dispatch a collection vehicle to a full public bin for pickup",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "StreetLight.turnOff [PARAMS: value: string] - Turns off a specific street light, for example during daytime hours to save energy",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "TrafficLight.increaseCurrentLightTime [PARAMS: value: number] - Increases the time allocated for the currently displayed light",
+        "TrafficController.optimiseLightTimings - Automatically recalculates and applies optimal traffic light timings across the affected area to alleviate congestion"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: TrashBin.binFull [OUTPUTS: location: string, time: integer]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. WasteDepartment.arrangeWastePickup [PARAMS: value={{event.location}}]\nDATA_FLOW:\n- event.location -> WasteDepartment.arrangeWastePickup.value\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "TrashBin",
+        "WasteDepartment"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "TrashBin": "retrieved",
+      "WasteDepartment": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 4
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "d4945143154aa98e",
+      "type": "tab",
+      "label": "TrashBin Full Arrange Waste Pickup",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "807a5b5323b74fc7",
+      "type": "system-action-node",
+      "z": "d4945143154aa98e",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "arrangeWastePickup",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/wastedepartment\", \"params\": {}, \"description\": \"Notifies the waste management department to dispatch a collection vehicle to a full public bin for pickup\", \"title\": \"Arrange Waste Pickup\", \"action\": \"arrangeWastePickup\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "3730a71c52b39aae",
+      "type": "function",
+      "z": "d4945143154aa98e",
+      "name": "Extract location for arrangeWastePickup",
+      "func": "msg.payload = msg.payload.location;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "807a5b5323b74fc7"
+        ]
+      ]
+    },
+    {
+      "id": "5345366c3013d204",
+      "type": "system-event-node",
+      "z": "d4945143154aa98e",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "binFull",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/trashbin\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"the location of this bin\"}, \"time\": {\"type\": \"integer\", \"description\": \"The time in seconds since this bin was filled\"}}}, \"description\": \"Fires when a public waste bin is full and requires a collection vehicle to be dispatched, reporting the bin location and how long it has been full\", \"title\": \"Bin Full\", \"event\": \"binFull\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "3730a71c52b39aae"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+[
+  {
+    "id": "1cbe82d9109e4b6b",
+    "type": "tab",
+    "label": "Safety Alert Dispatch and Notify",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "4851b5a5d26e4e69",
+    "type": "system-action-node",
+    "z": "1cbe82d9109e4b6b",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "dispatchAmbulance",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/ambulancedispatch\", \"params\": {\"location\": \"string\", \"urgency\": \"string\"}, \"description\": \"Dispatches an ambulance to a specified location with a given urgency level\", \"title\": \"Dispatch Ambulance\", \"action\": \"dispatchAmbulance\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "1c83c53507a4ee74",
+    "type": "function",
+    "z": "1cbe82d9109e4b6b",
+    "name": "Build dispatchAmbulance params",
+    "func": "msg.payload = {\n  location: msg.payload.location,\n  urgency: \"high\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 80,
+    "wires": [
+      [
+        "4851b5a5d26e4e69"
+      ]
+    ]
+  },
+  {
+    "id": "efdf00f6abcd0df9",
+    "type": "system-action-node",
+    "z": "1cbe82d9109e4b6b",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "notifyVehicle",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/vehicle\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends a traffic or route update to vehicle drivers and their navigation systems\", \"title\": \"Notify Vehicle\", \"action\": \"notifyVehicle\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "dd85adf7b0570de8",
+    "type": "function",
+    "z": "1cbe82d9109e4b6b",
+    "name": "Build notifyVehicle params",
+    "func": "msg.payload = {\n  type: \"emergency\",\n  details: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 160,
+    "wires": [
+      [
+        "efdf00f6abcd0df9"
+      ]
+    ]
+  },
+  {
+    "id": "f0a3e91cfc178d43",
+    "type": "switch",
+    "z": "1cbe82d9109e4b6b",
+    "name": "",
+    "property": "payload.type",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "accident",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "1c83c53507a4ee74",
+        "dd85adf7b0570de8"
+      ]
+    ]
+  },
+  {
+    "id": "8072b230902b1eb1",
+    "type": "system-event-node",
+    "z": "1cbe82d9109e4b6b",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "safetyAlert",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/publicsafetysystem\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The location in the city where the safety incident occurred\"}, \"type\": {\"type\": \"string\", \"description\": \"The category of the safety incident, for example assault, accident, or disturbance\"}}}, \"description\": \"Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond\", \"title\": \"Safety Alert\", \"event\": \"safetyAlert\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "f0a3e91cfc178d43"
+      ]
+    ]
+  }
+]

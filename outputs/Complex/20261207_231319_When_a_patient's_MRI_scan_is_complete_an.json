@@ -1,0 +1,221 @@
+{
+  "query": "When a patient's MRI scan is complete and their lab results are also ready, page the doctor with the patient ID, the scan type, and the test type in a single combined message.",
+  "timestamp": "2026-12-07T23:12:56.177918",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Hospital"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "PatientMonitor",
+        "ICUMonitor",
+        "MedicationDispenser",
+        "EmergencyCall",
+        "AmbulanceDispatch",
+        "EmergencyRoom",
+        "NurseStation",
+        "DoctorPager",
+        "StaffLocator",
+        "LabSystem",
+        "MRIScanner",
+        "PharmacySystem",
+        "HospitalDoor",
+        "EquipmentTracker",
+        "WaitingRoom"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "MRIScanner.scanComplete [OUTPUTS: patientId: string, scanType: string] - Fires when an MRI scan has finished and the imaging results are ready for the doctor to review",
+        "LabSystem.resultsReady [OUTPUTS: patientId: string, testType: string] - Fires when the laboratory has completed processing a patient test and the results are available for the doctor to review",
+        "PharmacySystem.prescriptionReady [OUTPUTS: patientId: string, medication: string] - Fires when the pharmacy has prepared a medication prescription and it is ready for collection or delivery to the ward",
+        "MedicationDispenser.dispensingComplete [OUTPUTS: patientId: string, medication: string] - Fires when the medication dispenser has successfully released a dose to a patient",
+        "ICUMonitor.alarmTriggered [OUTPUTS: patientId: string, type: string, severity: string] - Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response",
+        "PatientMonitor.heartRateAlert [OUTPUTS: patientId: string, heartRate: number, threshold: number] - Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading"
+      ],
+      "actions": [
+        "MRIScanner.scheduleScan [PARAMS: patientId: string, scanType: string, urgency: string] - Books an MRI scan for a patient with a specified scan type and urgency level",
+        "DoctorPager.pageDoctor [PARAMS: urgency: string, location: string, message: string] - Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location",
+        "LabSystem.orderTest [PARAMS: patientId: string, testType: string] - Requests the laboratory to run a specific clinical test on a patient sample, such as a blood test or culture",
+        "EmergencyRoom.prepareForArrival [PARAMS: patientCount: number, condition: string] - Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition",
+        "WaitingRoom.displayWaitTime [PARAMS: value: number] - Updates the waiting room display board to show patients the current estimated waiting time in minutes",
+        "NurseStation.alertNurse [PARAMS: type: string, patientId: string, ward: string] - Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event",
+        "PharmacySystem.orderMedication [PARAMS: medication: string, quantity: number, ward: string] - Places an order with the central pharmacy to prepare and deliver medication to a hospital ward",
+        "MedicationDispenser.dispenseMedication [PARAMS: patientId: string, medication: string, dosage: number] - Commands the bedside automated dispenser to release a specific medication dose for a patient",
+        "StaffLocator.locateStaff [PARAMS: value: string] - Triggers the staff tracking system to find the current location of a specific staff member within the hospital",
+        "ICUMonitor.silenceAlarm - Silences the ICU monitor alarm sound after it has been acknowledged by medical staff",
+        "EmergencyRoom.alertERTeam [PARAMS: type: string, urgency: string] - Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding",
+        "HospitalDoor.unlock - Unlocks a restricted hospital door to allow authorized personnel or patient access"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER_RELATION: AND\nTRIGGER [FOR: mri]: MRIScanner.scanComplete [OUTPUTS: patientId: string, scanType: string]\nTRIGGER [FOR: lab]: LabSystem.resultsReady [OUTPUTS: patientId: string, testType: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. DoctorPager.pageDoctor [PARAMS: urgency=\"routine\", location=\"radiology\", message=\"Patient {{event.mri.patientId}}: MRI scan type {{event.mri.scanType}} complete and lab test {{event.lab.testType}} results ready\"]\nDATA_FLOW:\n- event.mri.patientId -> DoctorPager.pageDoctor.message\n- event.mri.scanType -> DoctorPager.pageDoctor.message\n- event.lab.testType -> DoctorPager.pageDoctor.message\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "DoctorPager",
+        "LabSystem",
+        "MRIScanner"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "DoctorPager": "retrieved",
+      "LabSystem": "retrieved",
+      "MRIScanner": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 8
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "e28c596af134d021",
+      "type": "tab",
+      "label": "MRI and Lab Results Page Doctor",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "9f3a08f32b61ed16",
+      "type": "system-action-node",
+      "z": "e28c596af134d021",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "pageDoctor",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 930,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "57346a7f829a42cf",
+      "type": "function",
+      "z": "e28c596af134d021",
+      "name": "Build pageDoctor params",
+      "func": "msg.payload = {\n  urgency: \"routine\",\n  location: \"radiology\",\n  message: \"Patient \" + msg.payload.mri.patientId + \": MRI scan type \" + msg.payload.mri.scanType + \" complete and lab test \" + msg.payload.lab.testType + \" results ready\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 730,
+      "y": 80,
+      "wires": [
+        [
+          "9f3a08f32b61ed16"
+        ]
+      ]
+    },
+    {
+      "id": "af0151f1b4b74f86",
+      "type": "join",
+      "z": "e28c596af134d021",
+      "name": "",
+      "mode": "custom",
+      "build": "object",
+      "property": "payload",
+      "propertyType": "msg",
+      "key": "topic",
+      "joiner": "\\n",
+      "joinerType": "str",
+      "accumulate": false,
+      "timeout": "",
+      "count": "2",
+      "reduceRight": false,
+      "outputs": 1,
+      "x": 530,
+      "y": 80,
+      "wires": [
+        [
+          "57346a7f829a42cf"
+        ]
+      ]
+    },
+    {
+      "id": "b9a20d3c68f262fe",
+      "type": "function",
+      "z": "e28c596af134d021",
+      "name": "Set topic: mri",
+      "func": "msg.topic = \"mri\";\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "af0151f1b4b74f86"
+        ]
+      ]
+    },
+    {
+      "id": "d22ef72455fda74e",
+      "type": "system-event-node",
+      "z": "e28c596af134d021",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "scanComplete",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/mriscanner\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the patient whose scan has been completed\"}, \"scanType\": {\"type\": \"string\", \"description\": \"The type of MRI scan that was completed\"}}}, \"description\": \"Fires when an MRI scan has finished and the imaging results are ready for the doctor to review\", \"title\": \"MRI Scan Complete\", \"event\": \"scanComplete\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "b9a20d3c68f262fe"
+        ]
+      ]
+    },
+    {
+      "id": "a994c5582b231557",
+      "type": "function",
+      "z": "e28c596af134d021",
+      "name": "Set topic: lab",
+      "func": "msg.topic = \"lab\";\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 200,
+      "wires": [
+        [
+          "af0151f1b4b74f86"
+        ]
+      ]
+    },
+    {
+      "id": "f0d91d3f279f2274",
+      "type": "system-event-node",
+      "z": "e28c596af134d021",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "resultsReady",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/labsystem\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the patient whose results are ready\"}, \"testType\": {\"type\": \"string\", \"description\": \"The type of test whose results are now available\"}}}, \"description\": \"Fires when the laboratory has completed processing a patient test and the results are available for the doctor to review\", \"title\": \"Lab Results Ready\", \"event\": \"resultsReady\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 200,
+      "wires": [
+        [
+          "a994c5582b231557"
+        ]
+      ]
+    }
+  ]
+}

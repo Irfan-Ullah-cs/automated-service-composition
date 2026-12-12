@@ -1,0 +1,430 @@
+{
+  "query": "When a pollution alert fires on campus, show a warning on the display board with the pollutant name. Compute a risk category from the pollution level: above 200 is high, above 100 is medium, otherwise low. If high, maximise ventilation, broadcast an emergency evacuation warning to all devices, and alert the security team. If medium, increase ventilation to high and show a pollution warning on the board. If low, set ventilation to medium.",
+  "timestamp": "2026-12-07T23:32:07.818361",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Campus"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "AccessControl",
+        "SecuritySystem",
+        "AirQualitySensor",
+        "EnvironmentSensor",
+        "WaterSensor",
+        "EnergySensor",
+        "HVAC",
+        "ElevatorSystem",
+        "WiFiSystem",
+        "LectureRoom",
+        "SmartDisplay",
+        "LibrarySystem",
+        "ParkingSystem",
+        "PrintingSystem",
+        "CafeteriaPOS"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "AirQualitySensor.pollutionAlert [OUTPUTS: level: number, location: string, pollutant: string] - Fires when outdoor air pollution or CO2 levels on campus grounds exceed safe limits, reporting the pollutant type and affected area",
+        "EnvironmentSensor.humidityAlert [OUTPUTS: building: string, room: string, humidity: number] - Fires when the humidity level in a campus room or office exceeds the comfortable range, which can affect equipment and occupant wellbeing",
+        "EnergySensor.highConsumption [OUTPUTS: building: string, level: number, threshold: number] - Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault",
+        "EnvironmentSensor.temperatureAlert [OUTPUTS: building: string, room: string, temperature: number] - Fires when the temperature in a campus lecture room or office rises above or falls below the comfortable working range",
+        "LectureRoom.roomVacated [OUTPUTS: roomId: string] - Fires when a lecture room becomes empty after students and staff have left, allowing lights and HVAC to be switched off",
+        "WaterSensor.highFlowDetected [OUTPUTS: location: string, flowRate: number] - Fires when water consumption in a campus building is abnormally high over a period of time, suggesting a running tap or undetected pipe fault"
+      ],
+      "actions": [
+        "HVAC.setVentilation [PARAMS: building: string, level: string] - Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises",
+        "SecuritySystem.alertSecurity [PARAMS: type: string, location: string] - Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location",
+        "SmartDisplay.showAnnouncement [PARAMS: message: string, location: string] - Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures",
+        "HVAC.setTemperature [PARAMS: building: string, target: number] - Sets the target temperature for the central heating and cooling system of a campus building",
+        "WiFiSystem.broadcastMessage [PARAMS: value: string] - Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure",
+        "HVAC.turnOn [PARAMS: value: string] - Turns on the HVAC system for a campus building, for example when a lecture room becomes occupied",
+        "HVAC.turnOff [PARAMS: value: string] - Turns off the HVAC system for a campus building when it is no longer occupied",
+        "ElevatorSystem.disableElevator [PARAMS: value: string] - Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired",
+        "SecuritySystem.lockCampus [PARAMS: value: string] - Triggers a lockdown of a specified campus zone, locking all access points to contain a serious security incident",
+        "WiFiSystem.prioritiseTraffic [PARAMS: zone: string, priority: string] - Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested",
+        "LectureRoom.adjustLighting [PARAMS: roomId: string, level: number] - Sets the lighting level in a lecture room to a specified brightness, for example brightening when students arrive or dimming for a presentation",
+        "SmartDisplay.clearDisplay [PARAMS: value: string] - Clears the current message from a campus announcement board and returns it to idle mode"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: AirQualitySensor.pollutionAlert [OUTPUTS: level: number, location: string, pollutant: string]\nPROPERTY_READS: none\nCOMPUTE:\n- riskCategory = event.level > 200 ? \"high\" : event.level > 100 ? \"medium\" : \"low\"\nACTIONS:\n1. SmartDisplay.showAnnouncement [PARAMS: message={{event.pollutant}}, location={{event.location}}]\nDATA_FLOW:\n- event.pollutant -> SmartDisplay.showAnnouncement.message\n- event.location -> SmartDisplay.showAnnouncement.location\nCONDITIONS [EXCLUSIVE]:\n- computed.riskCategory == high -> HVAC.setVentilation [PARAMS: building={{event.location}}, level=\"maximum\"] + WiFiSystem.broadcastMessage [PARAMS: value=\"emergency evacuation warning\"] + SecuritySystem.alertSecurity [PARAMS: type=\"pollution\", location={{event.location}}]\n- computed.riskCategory == medium -> HVAC.setVentilation [PARAMS: building={{event.location}}, level=\"high\"] + SmartDisplay.showAnnouncement [PARAMS: message=\"pollution warning\", location={{event.location}}]\n- computed.riskCategory == low -> HVAC.setVentilation [PARAMS: building={{event.location}}, level=\"medium\"]",
+    "5_things_used": {
+      "things": [
+        "AirQualitySensor",
+        "HVAC",
+        "SecuritySystem",
+        "SmartDisplay",
+        "WiFiSystem"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "AirQualitySensor": "retrieved",
+      "HVAC": "retrieved",
+      "SecuritySystem": "retrieved",
+      "SmartDisplay": "retrieved",
+      "WiFiSystem": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 18
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "5b06e9af1112b68b",
+      "type": "tab",
+      "label": "Pollution Alert Risk Response",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "8a7736ba0759eef8",
+      "type": "system-action-node",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "showAnnouncement",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "74be11bc153bf175",
+      "type": "function",
+      "z": "5b06e9af1112b68b",
+      "name": "Build showAnnouncement params",
+      "func": "msg.payload = {\n  message: msg.payload.pollutant,\n  location: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 530,
+      "y": 80,
+      "wires": [
+        [
+          "8a7736ba0759eef8"
+        ]
+      ]
+    },
+    {
+      "id": "b5bcd2bfafdb4d14",
+      "type": "system-action-node",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "setVentilation",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"level\": \"string\"}, \"description\": \"Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises\", \"title\": \"Set Ventilation Level\", \"action\": \"setVentilation\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 930,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "c15f0aaf31d20cc5",
+      "type": "function",
+      "z": "5b06e9af1112b68b",
+      "name": "Build setVentilation params (high)",
+      "func": "msg.payload = {\n  building: msg.payload.location,\n  level: \"maximum\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 730,
+      "y": 160,
+      "wires": [
+        [
+          "b5bcd2bfafdb4d14"
+        ]
+      ]
+    },
+    {
+      "id": "8911deb221f6e677",
+      "type": "system-action-node",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "broadcastMessage",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {}, \"description\": \"Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure\", \"title\": \"Broadcast Network Message\", \"action\": \"broadcastMessage\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 930,
+      "y": 240,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "b742aeb5a190713c",
+      "type": "change",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "emergency evacuation warning",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 730,
+      "y": 240,
+      "wires": [
+        [
+          "8911deb221f6e677"
+        ]
+      ]
+    },
+    {
+      "id": "935642921f5fbb2a",
+      "type": "system-action-node",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertSecurity",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location\", \"title\": \"Alert Security\", \"action\": \"alertSecurity\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 930,
+      "y": 320,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "12a005e37e1b274d",
+      "type": "function",
+      "z": "5b06e9af1112b68b",
+      "name": "Build alertSecurity params",
+      "func": "msg.payload = {\n  type: \"pollution\",\n  location: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 730,
+      "y": 320,
+      "wires": [
+        [
+          "935642921f5fbb2a"
+        ]
+      ]
+    },
+    {
+      "id": "600d4ca3fbc04f88",
+      "type": "system-action-node",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "setVentilation",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"level\": \"string\"}, \"description\": \"Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises\", \"title\": \"Set Ventilation Level\", \"action\": \"setVentilation\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 930,
+      "y": 400,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "6ea65310972b7959",
+      "type": "function",
+      "z": "5b06e9af1112b68b",
+      "name": "Build setVentilation params (medium)",
+      "func": "msg.payload = {\n  building: msg.payload.location,\n  level: \"high\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 730,
+      "y": 400,
+      "wires": [
+        [
+          "600d4ca3fbc04f88"
+        ]
+      ]
+    },
+    {
+      "id": "21f34307b1cccf49",
+      "type": "system-action-node",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "showAnnouncement",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 930,
+      "y": 480,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "4dad25c34c06676d",
+      "type": "function",
+      "z": "5b06e9af1112b68b",
+      "name": "Build showAnnouncement params (medium)",
+      "func": "msg.payload = {\n  message: \"pollution warning\",\n  location: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 730,
+      "y": 480,
+      "wires": [
+        [
+          "21f34307b1cccf49"
+        ]
+      ]
+    },
+    {
+      "id": "2fd0f088261d82b1",
+      "type": "system-action-node",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "setVentilation",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"level\": \"string\"}, \"description\": \"Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises\", \"title\": \"Set Ventilation Level\", \"action\": \"setVentilation\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 930,
+      "y": 560,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "d9316a4cb10e9cd2",
+      "type": "function",
+      "z": "5b06e9af1112b68b",
+      "name": "Build setVentilation params (low)",
+      "func": "msg.payload = {\n  building: msg.payload.location,\n  level: \"medium\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 730,
+      "y": 560,
+      "wires": [
+        [
+          "2fd0f088261d82b1"
+        ]
+      ]
+    },
+    {
+      "id": "d78455cc4e74273f",
+      "type": "switch",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "property": "payload.riskCategory",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "eq",
+          "v": "high",
+          "vt": "str"
+        },
+        {
+          "t": "eq",
+          "v": "medium",
+          "vt": "str"
+        },
+        {
+          "t": "eq",
+          "v": "low",
+          "vt": "str"
+        }
+      ],
+      "checkall": "false",
+      "repair": false,
+      "outputs": 3,
+      "x": 530,
+      "y": 160,
+      "wires": [
+        [
+          "c15f0aaf31d20cc5",
+          "b742aeb5a190713c",
+          "12a005e37e1b274d"
+        ],
+        [
+          "6ea65310972b7959",
+          "4dad25c34c06676d"
+        ],
+        [
+          "d9316a4cb10e9cd2"
+        ]
+      ]
+    },
+    {
+      "id": "b67cc6052f897ad6",
+      "type": "function",
+      "z": "5b06e9af1112b68b",
+      "name": "Compute riskCategory",
+      "func": "msg.payload.riskCategory = msg.payload.level > 200 ? \"high\" : msg.payload.level > 100 ? \"medium\" : \"low\";\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "74be11bc153bf175",
+          "d78455cc4e74273f"
+        ]
+      ]
+    },
+    {
+      "id": "71cc4e21fe5845d8",
+      "type": "system-event-node",
+      "z": "5b06e9af1112b68b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "pollutionAlert",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/airqualitysensor\", \"output\": {\"type\": \"object\", \"properties\": {\"level\": {\"type\": \"number\", \"description\": \"The measured pollution level as a numeric index\"}, \"location\": {\"type\": \"string\", \"description\": \"The area of campus where the pollution was detected\"}, \"pollutant\": {\"type\": \"string\", \"description\": \"The type of pollutant detected, for example CO2, particulate matter, or nitrogen dioxide\"}}}, \"description\": \"Fires when outdoor air pollution or CO2 levels on campus grounds exceed safe limits, reporting the pollutant type and affected area\", \"title\": \"Pollution Alert\", \"event\": \"pollutionAlert\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "b67cc6052f897ad6"
+        ]
+      ]
+    }
+  ]
+}

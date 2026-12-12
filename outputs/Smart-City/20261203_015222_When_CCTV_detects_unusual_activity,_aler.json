@@ -1,0 +1,256 @@
+{
+  "query": "When CCTV detects unusual activity, alert emergency services, notify residents to stay vigilant, warn vehicles to avoid the area, and alert the facilities manager to secure public buildings.",
+  "timestamp": "2026-12-03T01:51:53.936321",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 16,
+      "things": [
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "CCTVSystem.unusualActivityDetected [OUTPUTS: location: string, details: string] - Fires when CCTV cameras monitoring a public area detect unusual or suspicious activity that requires review by law enforcement",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic",
+        "PedestrianDetector.motionDetected [OUTPUTS: crossingId: string] - Fires when a sensor at a pedestrian crossing detects people moving in the crossing area, used to trigger traffic light extensions or crossing signal activations",
+        "EnergyMonitor.powerOutageDetected [OUTPUTS: location: string, time: number] - Notifies when a power outage has been detected, reporting the location and how long the outage has lasted"
+      ],
+      "actions": [
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "Vehicle.notifyVehicle [PARAMS: type: string, details: string] - Sends a traffic or route update to vehicle drivers and their navigation systems",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "TrafficController.optimiseLightTimings - Automatically recalculates and applies optimal traffic light timings across the affected area to alleviate congestion",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "StreetLight.setDimLevel [PARAMS: lightId: string, level: number] - Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: CCTVSystem.unusualActivityDetected [OUTPUTS: location: string, details: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. EmergencyServices.alertIncident [PARAMS: type=\"unusual activity\", location={{event.location}}]\n2. ResidentDevice.alertResident [PARAMS: type=\"safety alert\", details={{event.details}}]\n3. Vehicle.notifyVehicle [PARAMS: type=\"avoid area\", details={{event.location}}]\n4. FacilitiesManager.alertManager [PARAMS: type=\"security\", details={{event.details}}]\nDATA_FLOW:\n- event.location -> EmergencyServices.alertIncident.location\n- event.details -> ResidentDevice.alertResident.details\n- event.location -> Vehicle.notifyVehicle.details\n- event.details -> FacilitiesManager.alertManager.details\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "CCTVSystem",
+        "EmergencyServices",
+        "FacilitiesManager",
+        "ResidentDevice",
+        "Vehicle"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "CCTVSystem": "retrieved",
+      "EmergencyServices": "retrieved",
+      "FacilitiesManager": "retrieved",
+      "ResidentDevice": "retrieved",
+      "Vehicle": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 10
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "8d9e5d2f4e1274a0",
+      "type": "tab",
+      "label": "CCTV Unusual Activity Multi Alert",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "8402ecc356351c17",
+      "type": "system-action-node",
+      "z": "8d9e5d2f4e1274a0",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertIncident",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyservices\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response\", \"title\": \"Alert Incident\", \"action\": \"alertIncident\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "a5040e5dc577b18e",
+      "type": "function",
+      "z": "8d9e5d2f4e1274a0",
+      "name": "Build alertIncident params",
+      "func": "msg.payload = {\n  type: \"unusual activity\",\n  location: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "8402ecc356351c17"
+        ]
+      ]
+    },
+    {
+      "id": "56e27246903d0363",
+      "type": "system-action-node",
+      "z": "8d9e5d2f4e1274a0",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertResident",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/residentdevice\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard\", \"title\": \"Alert Resident\", \"action\": \"alertResident\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "e90d7aa0f4f1d1bc",
+      "type": "function",
+      "z": "8d9e5d2f4e1274a0",
+      "name": "Build alertResident params",
+      "func": "msg.payload = {\n  type: \"safety alert\",\n  details: msg.payload.details\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "56e27246903d0363"
+        ]
+      ]
+    },
+    {
+      "id": "6df1cb545db0ea8b",
+      "type": "system-action-node",
+      "z": "8d9e5d2f4e1274a0",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "notifyVehicle",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/vehicle\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends a traffic or route update to vehicle drivers and their navigation systems\", \"title\": \"Notify Vehicle\", \"action\": \"notifyVehicle\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 240,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "7f8dd7b58e09c5c2",
+      "type": "function",
+      "z": "8d9e5d2f4e1274a0",
+      "name": "Build notifyVehicle params",
+      "func": "msg.payload = {\n  type: \"avoid area\",\n  details: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 240,
+      "wires": [
+        [
+          "6df1cb545db0ea8b"
+        ]
+      ]
+    },
+    {
+      "id": "f9b7a87e9a835729",
+      "type": "system-action-node",
+      "z": "8d9e5d2f4e1274a0",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertManager",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/facilitiesmanager\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention\", \"title\": \"Alert Manager\", \"action\": \"alertManager\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 320,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "4e66c0e433afdf6a",
+      "type": "function",
+      "z": "8d9e5d2f4e1274a0",
+      "name": "Build alertManager params",
+      "func": "msg.payload = {\n  type: \"security\",\n  details: msg.payload.details\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 320,
+      "wires": [
+        [
+          "f9b7a87e9a835729"
+        ]
+      ]
+    },
+    {
+      "id": "f3b54845f8b4ab31",
+      "type": "system-event-node",
+      "z": "8d9e5d2f4e1274a0",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "unusualActivityDetected",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/cctvsystem\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The location of the activity\"}, \"details\": {\"type\": \"string\", \"description\": \"A text description of the unusual activity observed by the camera\"}}}, \"description\": \"Fires when CCTV cameras monitoring a public area detect unusual or suspicious activity that requires review by law enforcement\", \"title\": \"Unusual Activity Detected\", \"event\": \"unusualActivityDetected\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "a5040e5dc577b18e",
+          "e90d7aa0f4f1d1bc",
+          "7f8dd7b58e09c5c2",
+          "4e66c0e433afdf6a"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "d4945143154aa98e",
+    "type": "tab",
+    "label": "TrashBin Full Arrange Waste Pickup",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "807a5b5323b74fc7",
+    "type": "system-action-node",
+    "z": "d4945143154aa98e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "arrangeWastePickup",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wastedepartment\", \"params\": {}, \"description\": \"Notifies the waste management department to dispatch a collection vehicle to a full public bin for pickup\", \"title\": \"Arrange Waste Pickup\", \"action\": \"arrangeWastePickup\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "3730a71c52b39aae",
+    "type": "function",
+    "z": "d4945143154aa98e",
+    "name": "Extract location for arrangeWastePickup",
+    "func": "msg.payload = msg.payload.location;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "807a5b5323b74fc7"
+      ]
+    ]
+  },
+  {
+    "id": "5345366c3013d204",
+    "type": "system-event-node",
+    "z": "d4945143154aa98e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "binFull",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/trashbin\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"the location of this bin\"}, \"time\": {\"type\": \"integer\", \"description\": \"The time in seconds since this bin was filled\"}}}, \"description\": \"Fires when a public waste bin is full and requires a collection vehicle to be dispatched, reporting the bin location and how long it has been full\", \"title\": \"Bin Full\", \"event\": \"binFull\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "3730a71c52b39aae"
+      ]
+    ]
+  }
+]

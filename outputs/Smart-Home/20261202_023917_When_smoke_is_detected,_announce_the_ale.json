@@ -1,0 +1,297 @@
+{
+  "query": "When smoke is detected, announce the alert location through the speaker and unlock the front door for evacuation. If the smoke level is high, also trigger the home alarm and set the smart light to red as a visual warning.",
+  "timestamp": "2026-12-02T02:38:48.781579",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartHome"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "DoorLock",
+        "SecurityCamera",
+        "HomeAlarm",
+        "SmokeDetector",
+        "Thermostat",
+        "AirConditioner",
+        "WindowSensor",
+        "SmartLight",
+        "WashingMachine",
+        "SmartPlug",
+        "SmartTV",
+        "Speaker",
+        "DoorBell",
+        "GarageDoor",
+        "MotionSensor"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "SmokeDetector.smokeDetected [OUTPUTS: location: string, level: string] - Fires when smoke or dangerous gases are detected in the home, indicating a possible fire or carbon monoxide leak",
+        "DoorBell.buttonPressed - Fires when a visitor presses the doorbell button at the front door",
+        "HomeAlarm.alarmTriggered [OUTPUTS: zone: string, type: string] - Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached",
+        "DoorLock.doorOpened [OUTPUTS: method: string] - Fires when the front door is opened, reporting whether it was opened by key, app, or voice command",
+        "Thermostat.temperatureAlert [OUTPUTS: currentTemperature: number, threshold: number] - Fires when the home temperature rises above or drops below the acceptable comfort range, reporting the current reading and the threshold that was crossed",
+        "MotionSensor.motionDetected [OUTPUTS: zone: string] - Fires when the passive infrared sensor detects a person moving inside a room or zone of the home"
+      ],
+      "actions": [
+        "DoorLock.unlock - Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected",
+        "SmokeDetector.silenceAlarm - Silences the smoke detector alarm sound after it has been acknowledged by the homeowner",
+        "HomeAlarm.triggerAlert [PARAMS: value: string] - Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device",
+        "HomeAlarm.disarm - Disarms the home alarm system, for example when the homeowner arrives back",
+        "HomeAlarm.arm [PARAMS: value: string] - Arms the home intruder alarm system in the specified mode: away mode for when the home is empty, home mode for when occupants are inside, or night mode for sleeping hours",
+        "Speaker.announce [PARAMS: value: string] - Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle",
+        "SmartTV.setVolume [PARAMS: value: number] - Adjusts the television audio volume, for example to reduce it when the doorbell rings or a visitor arrives",
+        "SmartLight.turnOn - Turns on the smart light",
+        "SmartLight.turnOff - Turns off the smart light",
+        "DoorLock.lock - Locks the smart front door lock remotely",
+        "SmartPlug.turnOff - Cuts power to the device connected to the smart plug, for example to switch off appliances automatically when leaving the home",
+        "SmartLight.setColour [PARAMS: value: string] - Changes the light colour, for example red for an alert, blue for calm, or white for standard lighting"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: SmokeDetector.smokeDetected [OUTPUTS: location: string, level: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. Speaker.announce [PARAMS: value={{event.location}}]\n2. DoorLock.unlock\n3. HomeAlarm.triggerAlert [PARAMS: value=\"smoke detected\"]\n4. SmartLight.setColour [PARAMS: value=\"red\"]\nDATA_FLOW:\n- event.location -> Speaker.announce.value\nCONDITIONS:\n- event.level == high -> HomeAlarm.triggerAlert\n- event.level == high -> SmartLight.setColour",
+    "5_things_used": {
+      "things": [
+        "DoorLock",
+        "HomeAlarm",
+        "SmartLight",
+        "SmokeDetector",
+        "Speaker"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "DoorLock": "retrieved",
+      "HomeAlarm": "retrieved",
+      "SmartLight": "retrieved",
+      "SmokeDetector": "retrieved",
+      "Speaker": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 11
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "83e0747e8ad8c1bf",
+      "type": "tab",
+      "label": "Smoke Detected Response",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "8ae43d87a3aa5bd3",
+      "type": "system-action-node",
+      "z": "83e0747e8ad8c1bf",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "announce",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle\", \"title\": \"Announce\", \"action\": \"announce\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "6ce805a7627c1743",
+      "type": "function",
+      "z": "83e0747e8ad8c1bf",
+      "name": "Extract location for announce",
+      "func": "msg.payload = msg.payload.location;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "8ae43d87a3aa5bd3"
+        ]
+      ]
+    },
+    {
+      "id": "02c13d372e24616a",
+      "type": "system-action-node",
+      "z": "83e0747e8ad8c1bf",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "unlock",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/doorlock\", \"params\": {}, \"description\": \"Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected\", \"title\": \"Unlock\", \"action\": \"unlock\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "85065eead0575d43",
+      "type": "system-action-node",
+      "z": "83e0747e8ad8c1bf",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "triggerAlert",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/homealarm\", \"params\": {}, \"description\": \"Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device\", \"title\": \"Trigger Alert\", \"action\": \"triggerAlert\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 240,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "a9ce9adb9af44c01",
+      "type": "change",
+      "z": "83e0747e8ad8c1bf",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "smoke detected",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 530,
+      "y": 240,
+      "wires": [
+        [
+          "85065eead0575d43"
+        ]
+      ]
+    },
+    {
+      "id": "0c0a39a40a562c18",
+      "type": "switch",
+      "z": "83e0747e8ad8c1bf",
+      "name": "",
+      "property": "payload.level",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "eq",
+          "v": "high",
+          "vt": "str"
+        }
+      ],
+      "checkall": "true",
+      "repair": false,
+      "outputs": 1,
+      "x": 330,
+      "y": 240,
+      "wires": [
+        [
+          "a9ce9adb9af44c01"
+        ]
+      ]
+    },
+    {
+      "id": "f6413156dd3c38e2",
+      "type": "system-action-node",
+      "z": "83e0747e8ad8c1bf",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "setColour",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/smartlight\", \"params\": {}, \"description\": \"Changes the light colour, for example red for an alert, blue for calm, or white for standard lighting\", \"title\": \"Set Colour\", \"action\": \"setColour\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 320,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "d0407385a1d807fe",
+      "type": "change",
+      "z": "83e0747e8ad8c1bf",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "red",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 530,
+      "y": 320,
+      "wires": [
+        [
+          "f6413156dd3c38e2"
+        ]
+      ]
+    },
+    {
+      "id": "bea6d72103a0d980",
+      "type": "switch",
+      "z": "83e0747e8ad8c1bf",
+      "name": "",
+      "property": "payload.level",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "eq",
+          "v": "high",
+          "vt": "str"
+        }
+      ],
+      "checkall": "true",
+      "repair": false,
+      "outputs": 1,
+      "x": 330,
+      "y": 320,
+      "wires": [
+        [
+          "d0407385a1d807fe"
+        ]
+      ]
+    },
+    {
+      "id": "fb237c55116cf5de",
+      "type": "system-event-node",
+      "z": "83e0747e8ad8c1bf",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "smokeDetected",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/smokedetector\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The room or area of the home where smoke was detected\"}, \"level\": {\"type\": \"string\", \"description\": \"The severity of the smoke reading: low, medium, or high\"}}}, \"description\": \"Fires when smoke or dangerous gases are detected in the home, indicating a possible fire or carbon monoxide leak\", \"title\": \"Smoke Detected\", \"event\": \"smokeDetected\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "6ce805a7627c1743",
+          "02c13d372e24616a",
+          "0c0a39a40a562c18",
+          "bea6d72103a0d980"
+        ]
+      ]
+    }
+  ]
+}

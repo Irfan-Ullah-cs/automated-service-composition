@@ -1,0 +1,64 @@
+[
+  {
+    "id": "0d906a38227c3238",
+    "type": "tab",
+    "label": "Washing Machine Cycle Complete Announce",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "be33bf44b1468d48",
+    "type": "system-action-node",
+    "z": "0d906a38227c3238",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "announce",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle\", \"title\": \"Announce\", \"action\": \"announce\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ba1d22599f15d31b",
+    "type": "function",
+    "z": "0d906a38227c3238",
+    "name": "Extract programme for announce",
+    "func": "msg.payload = msg.payload.programme;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "be33bf44b1468d48"
+      ]
+    ]
+  },
+  {
+    "id": "8de319c214ca9019",
+    "type": "system-event-node",
+    "z": "0d906a38227c3238",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "cycleComplete",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/washingmachine\", \"output\": {\"type\": \"object\", \"properties\": {\"programme\": {\"type\": \"string\", \"description\": \"The name of the programme that was completed\"}, \"duration\": {\"type\": \"number\", \"description\": \"How long the cycle took in minutes\"}}}, \"description\": \"Fires when the washing machine finishes its cycle and the laundry is ready to be collected\", \"title\": \"Cycle Complete\", \"event\": \"cycleComplete\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "ba1d22599f15d31b"
+      ]
+    ]
+  }
+]

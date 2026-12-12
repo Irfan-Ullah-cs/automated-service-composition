@@ -1,0 +1,175 @@
+[
+  {
+    "id": "8d9e5d2f4e1274a0",
+    "type": "tab",
+    "label": "CCTV Unusual Activity Multi Alert",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "8402ecc356351c17",
+    "type": "system-action-node",
+    "z": "8d9e5d2f4e1274a0",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertIncident",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyservices\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response\", \"title\": \"Alert Incident\", \"action\": \"alertIncident\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a5040e5dc577b18e",
+    "type": "function",
+    "z": "8d9e5d2f4e1274a0",
+    "name": "Build alertIncident params",
+    "func": "msg.payload = {\n  type: \"unusual activity\",\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "8402ecc356351c17"
+      ]
+    ]
+  },
+  {
+    "id": "56e27246903d0363",
+    "type": "system-action-node",
+    "z": "8d9e5d2f4e1274a0",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertResident",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/residentdevice\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard\", \"title\": \"Alert Resident\", \"action\": \"alertResident\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "e90d7aa0f4f1d1bc",
+    "type": "function",
+    "z": "8d9e5d2f4e1274a0",
+    "name": "Build alertResident params",
+    "func": "msg.payload = {\n  type: \"safety alert\",\n  details: msg.payload.details\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "56e27246903d0363"
+      ]
+    ]
+  },
+  {
+    "id": "6df1cb545db0ea8b",
+    "type": "system-action-node",
+    "z": "8d9e5d2f4e1274a0",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "notifyVehicle",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/vehicle\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends a traffic or route update to vehicle drivers and their navigation systems\", \"title\": \"Notify Vehicle\", \"action\": \"notifyVehicle\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7f8dd7b58e09c5c2",
+    "type": "function",
+    "z": "8d9e5d2f4e1274a0",
+    "name": "Build notifyVehicle params",
+    "func": "msg.payload = {\n  type: \"avoid area\",\n  details: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 240,
+    "wires": [
+      [
+        "6df1cb545db0ea8b"
+      ]
+    ]
+  },
+  {
+    "id": "f9b7a87e9a835729",
+    "type": "system-action-node",
+    "z": "8d9e5d2f4e1274a0",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertManager",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/facilitiesmanager\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention\", \"title\": \"Alert Manager\", \"action\": \"alertManager\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "4e66c0e433afdf6a",
+    "type": "function",
+    "z": "8d9e5d2f4e1274a0",
+    "name": "Build alertManager params",
+    "func": "msg.payload = {\n  type: \"security\",\n  details: msg.payload.details\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 320,
+    "wires": [
+      [
+        "f9b7a87e9a835729"
+      ]
+    ]
+  },
+  {
+    "id": "f3b54845f8b4ab31",
+    "type": "system-event-node",
+    "z": "8d9e5d2f4e1274a0",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "unusualActivityDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/cctvsystem\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The location of the activity\"}, \"details\": {\"type\": \"string\", \"description\": \"A text description of the unusual activity observed by the camera\"}}}, \"description\": \"Fires when CCTV cameras monitoring a public area detect unusual or suspicious activity that requires review by law enforcement\", \"title\": \"Unusual Activity Detected\", \"event\": \"unusualActivityDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "a5040e5dc577b18e",
+        "e90d7aa0f4f1d1bc",
+        "7f8dd7b58e09c5c2",
+        "4e66c0e433afdf6a"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "d2d47861792c4368",
+    "type": "tab",
+    "label": "DoorBell Button Pressed Actions",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "37ae7ab6fb477c65",
+    "type": "system-action-node",
+    "z": "d2d47861792c4368",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setVolume",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smarttv\", \"params\": {}, \"description\": \"Adjusts the television audio volume, for example to reduce it when the doorbell rings or a visitor arrives\", \"title\": \"Set Volume\", \"action\": \"setVolume\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7be98a762776ac51",
+    "type": "change",
+    "z": "d2d47861792c4368",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "20",
+        "tot": "num"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "37ae7ab6fb477c65"
+      ]
+    ]
+  },
+  {
+    "id": "5949af7e87e09b47",
+    "type": "system-action-node",
+    "z": "d2d47861792c4368",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "turnOn",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartlight\", \"params\": {}, \"description\": \"Turns on the smart light\", \"title\": \"Turn On\", \"action\": \"turnOn\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 330,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "95cf17e8d6f0fa45",
+    "type": "system-action-node",
+    "z": "d2d47861792c4368",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "announce",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle\", \"title\": \"Announce\", \"action\": \"announce\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ed67bb83b70bd378",
+    "type": "change",
+    "z": "d2d47861792c4368",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "There is a visitor at the door",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 330,
+    "y": 240,
+    "wires": [
+      [
+        "95cf17e8d6f0fa45"
+      ]
+    ]
+  },
+  {
+    "id": "f427fdbe35e62edd",
+    "type": "system-event-node",
+    "z": "d2d47861792c4368",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "buttonPressed",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/doorbell\", \"output\": {}, \"description\": \"Fires when a visitor presses the doorbell button at the front door\", \"title\": \"Button Pressed\", \"event\": \"buttonPressed\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "7be98a762776ac51",
+        "5949af7e87e09b47",
+        "ed67bb83b70bd378"
+      ]
+    ]
+  }
+]

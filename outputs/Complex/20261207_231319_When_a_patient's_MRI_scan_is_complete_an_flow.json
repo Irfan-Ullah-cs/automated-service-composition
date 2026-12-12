@@ -1,0 +1,147 @@
+[
+  {
+    "id": "e28c596af134d021",
+    "type": "tab",
+    "label": "MRI and Lab Results Page Doctor",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "9f3a08f32b61ed16",
+    "type": "system-action-node",
+    "z": "e28c596af134d021",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "pageDoctor",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "57346a7f829a42cf",
+    "type": "function",
+    "z": "e28c596af134d021",
+    "name": "Build pageDoctor params",
+    "func": "msg.payload = {\n  urgency: \"routine\",\n  location: \"radiology\",\n  message: \"Patient \" + msg.payload.mri.patientId + \": MRI scan type \" + msg.payload.mri.scanType + \" complete and lab test \" + msg.payload.lab.testType + \" results ready\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 80,
+    "wires": [
+      [
+        "9f3a08f32b61ed16"
+      ]
+    ]
+  },
+  {
+    "id": "af0151f1b4b74f86",
+    "type": "join",
+    "z": "e28c596af134d021",
+    "name": "",
+    "mode": "custom",
+    "build": "object",
+    "property": "payload",
+    "propertyType": "msg",
+    "key": "topic",
+    "joiner": "\\n",
+    "joinerType": "str",
+    "accumulate": false,
+    "timeout": "",
+    "count": "2",
+    "reduceRight": false,
+    "outputs": 1,
+    "x": 530,
+    "y": 80,
+    "wires": [
+      [
+        "57346a7f829a42cf"
+      ]
+    ]
+  },
+  {
+    "id": "b9a20d3c68f262fe",
+    "type": "function",
+    "z": "e28c596af134d021",
+    "name": "Set topic: mri",
+    "func": "msg.topic = \"mri\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "af0151f1b4b74f86"
+      ]
+    ]
+  },
+  {
+    "id": "d22ef72455fda74e",
+    "type": "system-event-node",
+    "z": "e28c596af134d021",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "scanComplete",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/mriscanner\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the patient whose scan has been completed\"}, \"scanType\": {\"type\": \"string\", \"description\": \"The type of MRI scan that was completed\"}}}, \"description\": \"Fires when an MRI scan has finished and the imaging results are ready for the doctor to review\", \"title\": \"MRI Scan Complete\", \"event\": \"scanComplete\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "b9a20d3c68f262fe"
+      ]
+    ]
+  },
+  {
+    "id": "a994c5582b231557",
+    "type": "function",
+    "z": "e28c596af134d021",
+    "name": "Set topic: lab",
+    "func": "msg.topic = \"lab\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 200,
+    "wires": [
+      [
+        "af0151f1b4b74f86"
+      ]
+    ]
+  },
+  {
+    "id": "f0d91d3f279f2274",
+    "type": "system-event-node",
+    "z": "e28c596af134d021",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "resultsReady",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/labsystem\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the patient whose results are ready\"}, \"testType\": {\"type\": \"string\", \"description\": \"The type of test whose results are now available\"}}}, \"description\": \"Fires when the laboratory has completed processing a patient test and the results are available for the doctor to review\", \"title\": \"Lab Results Ready\", \"event\": \"resultsReady\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 200,
+    "wires": [
+      [
+        "a994c5582b231557"
+      ]
+    ]
+  }
+]

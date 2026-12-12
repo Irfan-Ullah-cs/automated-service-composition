@@ -1,0 +1,281 @@
+{
+  "query": "When an ICU monitor alarm is triggered, if the severity is life-threatening page the doctor and alert the nurse; otherwise just alert the nurse.",
+  "timestamp": "2026-12-07T22:34:50.002042",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Hospital",
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "PatientMonitor",
+        "ICUMonitor",
+        "MedicationDispenser",
+        "EmergencyCall",
+        "AmbulanceDispatch",
+        "EmergencyRoom",
+        "NurseStation",
+        "DoctorPager",
+        "StaffLocator",
+        "LabSystem",
+        "MRIScanner",
+        "PharmacySystem",
+        "HospitalDoor",
+        "EquipmentTracker",
+        "WaitingRoom",
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "ICUMonitor.alarmTriggered [OUTPUTS: patientId: string, type: string, severity: string] - Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response",
+        "EmergencyCall.emergencyPressed [OUTPUTS: location: string, patientId: string] - Fires when a patient presses the bedside emergency call button to request immediate assistance",
+        "PatientMonitor.heartRateAlert [OUTPUTS: patientId: string, heartRate: number, threshold: number] - Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "PatientMonitor.bloodPressureAlert [OUTPUTS: patientId: string, systolic: number, diastolic: number] - Fires when a patient's blood pressure reading in a standard ward reaches a dangerously high or low level",
+        "EquipmentTracker.equipmentNotFound [OUTPUTS: itemId: string, lastSeen: string] - Fires when a critical medical device cannot be located in the hospital, reporting where it was last seen",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "EnergyMonitor.powerOutageDetected [OUTPUTS: location: string, time: number] - Notifies when a power outage has been detected, reporting the location and how long the outage has lasted",
+        "EmergencyRoom.overcrowded [OUTPUTS: currentCount: number, capacity: number] - Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients",
+        "PharmacySystem.prescriptionReady [OUTPUTS: patientId: string, medication: string] - Fires when the pharmacy has prepared a medication prescription and it is ready for collection or delivery to the ward",
+        "StaffLocator.staffLocated [OUTPUTS: staffId: string, location: string] - Fires when the tracking system has found the current position of a staff member in the hospital",
+        "HospitalDoor.unauthorizedAccess [OUTPUTS: location: string, badgeId: string] - Fires when someone attempts to enter a restricted hospital area without a valid staff badge or authorization"
+      ],
+      "actions": [
+        "ICUMonitor.silenceAlarm - Silences the ICU monitor alarm sound after it has been acknowledged by medical staff",
+        "NurseStation.alertNurse [PARAMS: type: string, patientId: string, ward: string] - Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event",
+        "EmergencyRoom.alertERTeam [PARAMS: type: string, urgency: string] - Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "EmergencyRoom.prepareForArrival [PARAMS: patientCount: number, condition: string] - Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition",
+        "DoctorPager.pageDoctor [PARAMS: urgency: string, location: string, message: string] - Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "WaitingRoom.displayWaitTime [PARAMS: value: number] - Updates the waiting room display board to show patients the current estimated waiting time in minutes",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "HospitalDoor.lockDown - Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency",
+        "MRIScanner.scheduleScan [PARAMS: patientId: string, scanType: string, urgency: string] - Books an MRI scan for a patient with a specified scan type and urgency level",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "StaffLocator.locateStaff [PARAMS: value: string] - Triggers the staff tracking system to find the current location of a specific staff member within the hospital",
+        "AmbulanceDispatch.dispatchAmbulance [PARAMS: location: string, urgency: string] - Dispatches an ambulance to a specified location with a given urgency level",
+        "HospitalDoor.unlock - Unlocks a restricted hospital door to allow authorized personnel or patient access",
+        "MedicationDispenser.dispenseMedication [PARAMS: patientId: string, medication: string, dosage: number] - Commands the bedside automated dispenser to release a specific medication dose for a patient",
+        "PharmacySystem.orderMedication [PARAMS: medication: string, quantity: number, ward: string] - Places an order with the central pharmacy to prepare and deliver medication to a hospital ward",
+        "Vehicle.notifyVehicle [PARAMS: type: string, details: string] - Sends a traffic or route update to vehicle drivers and their navigation systems",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "LabSystem.orderTest [PARAMS: patientId: string, testType: string] - Requests the laboratory to run a specific clinical test on a patient sample, such as a blood test or culture",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: ICUMonitor.alarmTriggered [OUTPUTS: patientId: string, type: string, severity: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS: none\nDATA_FLOW: none\nCONDITIONS [EXCLUSIVE]:\n- event.severity == \"life-threatening\" -> DoctorPager.pageDoctor [PARAMS: urgency=\"life-threatening\", location=\"ICU\", message={{event.type}}] + NurseStation.alertNurse [PARAMS: type={{event.type}}, patientId={{event.patientId}}, ward=\"ICU\"]\n- event.severity != \"life-threatening\" -> NurseStation.alertNurse [PARAMS: type={{event.type}}, patientId={{event.patientId}}, ward=\"ICU\"]",
+    "5_things_used": {
+      "things": [
+        "DoctorPager",
+        "ICUMonitor",
+        "NurseStation"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "DoctorPager": "retrieved",
+      "ICUMonitor": "retrieved",
+      "NurseStation": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 9
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "9e98d4cba725a792",
+      "type": "tab",
+      "label": "ICU Alarm Triggered Exclusive Switch",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "ea063c784cae76da",
+      "type": "system-action-node",
+      "z": "9e98d4cba725a792",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "pageDoctor",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "3af0194c632897b8",
+      "type": "function",
+      "z": "9e98d4cba725a792",
+      "name": "Build pageDoctor params",
+      "func": "msg.payload = {\n  urgency: \"life-threatening\",\n  location: \"ICU\",\n  message: msg.payload.type\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 530,
+      "y": 80,
+      "wires": [
+        [
+          "ea063c784cae76da"
+        ]
+      ]
+    },
+    {
+      "id": "3cd4b6a37482a5a4",
+      "type": "system-action-node",
+      "z": "9e98d4cba725a792",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertNurse",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/nursestation\", \"params\": {\"type\": \"string\", \"patientId\": \"string\", \"ward\": \"string\"}, \"description\": \"Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event\", \"title\": \"Alert Nurse\", \"action\": \"alertNurse\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "34b8391aff5c74af",
+      "type": "function",
+      "z": "9e98d4cba725a792",
+      "name": "Build alertNurse params (life-threatening)",
+      "func": "msg.payload = {\n  type: msg.payload.type,\n  patientId: msg.payload.patientId,\n  ward: \"ICU\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 530,
+      "y": 160,
+      "wires": [
+        [
+          "3cd4b6a37482a5a4"
+        ]
+      ]
+    },
+    {
+      "id": "162e3e37b9c0f3a8",
+      "type": "system-action-node",
+      "z": "9e98d4cba725a792",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertNurse",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/nursestation\", \"params\": {\"type\": \"string\", \"patientId\": \"string\", \"ward\": \"string\"}, \"description\": \"Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event\", \"title\": \"Alert Nurse\", \"action\": \"alertNurse\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 240,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "c0009fdf3b246f29",
+      "type": "function",
+      "z": "9e98d4cba725a792",
+      "name": "Build alertNurse params (non-life-threatening)",
+      "func": "msg.payload = {\n  type: msg.payload.type,\n  patientId: msg.payload.patientId,\n  ward: \"ICU\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 530,
+      "y": 240,
+      "wires": [
+        [
+          "162e3e37b9c0f3a8"
+        ]
+      ]
+    },
+    {
+      "id": "25a1db0cda117217",
+      "type": "switch",
+      "z": "9e98d4cba725a792",
+      "name": "",
+      "property": "payload.severity",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "eq",
+          "v": "life-threatening",
+          "vt": "str"
+        },
+        {
+          "t": "neq",
+          "v": "life-threatening",
+          "vt": "str"
+        }
+      ],
+      "checkall": "false",
+      "repair": false,
+      "outputs": 2,
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "3af0194c632897b8",
+          "34b8391aff5c74af"
+        ],
+        [
+          "c0009fdf3b246f29"
+        ]
+      ]
+    },
+    {
+      "id": "23eefbcd4f88dd98",
+      "type": "system-event-node",
+      "z": "9e98d4cba725a792",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "alarmTriggered",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/icumonitor\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the ICU patient whose vitals triggered the alarm\"}, \"type\": {\"type\": \"string\", \"description\": \"The type of vital sign that triggered the alarm, for example heart rate, oxygen level, or blood pressure\"}, \"severity\": {\"type\": \"string\", \"description\": \"The severity of the alarm: warning, critical, or life-threatening\"}}}, \"description\": \"Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response\", \"title\": \"ICU Alarm Triggered\", \"event\": \"alarmTriggered\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "25a1db0cda117217"
+        ]
+      ]
+    }
+  ]
+}

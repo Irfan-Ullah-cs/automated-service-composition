@@ -1,0 +1,219 @@
+{
+  "query": "When the home camera detects an intruder, trigger the home alarm and alert the city emergency services.",
+  "timestamp": "2026-12-07T22:47:17.066824",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartHome",
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "DoorLock",
+        "SecurityCamera",
+        "HomeAlarm",
+        "SmokeDetector",
+        "Thermostat",
+        "AirConditioner",
+        "WindowSensor",
+        "SmartLight",
+        "WashingMachine",
+        "SmartPlug",
+        "SmartTV",
+        "Speaker",
+        "DoorBell",
+        "GarageDoor",
+        "MotionSensor",
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "SecurityCamera.intruderDetected [OUTPUTS: location: string, timestamp: string] - Fires when the camera video analysis identifies an unknown person in a restricted area or at an unexpected time of night",
+        "CCTVSystem.unusualActivityDetected [OUTPUTS: location: string, details: string] - Fires when CCTV cameras monitoring a public area detect unusual or suspicious activity that requires review by law enforcement",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "HomeAlarm.alarmTriggered [OUTPUTS: zone: string, type: string] - Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached",
+        "MotionSensor.motionDetected [OUTPUTS: zone: string] - Fires when the passive infrared sensor detects a person moving inside a room or zone of the home",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "PedestrianDetector.motionDetected [OUTPUTS: crossingId: string] - Fires when a sensor at a pedestrian crossing detects people moving in the crossing area, used to trigger traffic light extensions or crossing signal activations",
+        "TrafficLight.redLight - Fires when the traffic light changes to red, used to trigger pedestrian crossing activation or other red-light dependent automations",
+        "StreetLight.outageDetected [OUTPUTS: lightId: string, location: string] - Fires when a street light fails or goes dark unexpectedly, reporting which light and where it is located so repairs can be arranged",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic",
+        "TrafficLight.amberLight - Fires when the traffic light changes to amber, signalling that the light is about to change to red or green",
+        "TrafficLight.greenLight - Fires when the traffic light changes to green, used to trigger pedestrian crossing deactivation or vehicle flow automations"
+      ],
+      "actions": [
+        "HomeAlarm.triggerAlert [PARAMS: value: string] - Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device",
+        "HomeAlarm.arm [PARAMS: value: string] - Arms the home intruder alarm system in the specified mode: away mode for when the home is empty, home mode for when occupants are inside, or night mode for sleeping hours",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "HomeAlarm.disarm - Disarms the home alarm system, for example when the homeowner arrives back",
+        "SecurityCamera.startRecording - Starts recording video footage from the security camera",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "GarageDoor.open - Opens the garage door remotely, for example when the homeowner arrives home",
+        "SecurityCamera.stopRecording - Stops the current video recording on the security camera",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "DoorLock.unlock - Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "DoorLock.lock - Locks the smart front door lock remotely",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "SmokeDetector.silenceAlarm - Silences the smoke detector alarm sound after it has been acknowledged by the homeowner",
+        "Vehicle.notifyVehicle [PARAMS: type: string, details: string] - Sends a traffic or route update to vehicle drivers and their navigation systems",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "SmartTV.turnOn - Turns on the smart television",
+        "GarageDoor.close - Closes the garage door remotely",
+        "SmartLight.turnOn - Turns on the smart light",
+        "StreetLight.setDimLevel [PARAMS: lightId: string, level: number] - Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours",
+        "StreetLight.turnOff [PARAMS: value: string] - Turns off a specific street light, for example during daytime hours to save energy"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: SecurityCamera.intruderDetected [OUTPUTS: location: string, timestamp: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. HomeAlarm.triggerAlert [PARAMS: value=\"intruder detected\"]\n2. EmergencyServices.alertIncident [PARAMS: type=\"intruder\", location={{event.location}}]\nDATA_FLOW:\n- event.location -> EmergencyServices.alertIncident.location\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "EmergencyServices",
+        "HomeAlarm",
+        "SecurityCamera"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "EmergencyServices": "retrieved",
+      "HomeAlarm": "retrieved",
+      "SecurityCamera": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 6
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "5c5572a7b26cc678",
+      "type": "tab",
+      "label": "Intruder Detected Alert",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "6da1de65f9d47958",
+      "type": "system-action-node",
+      "z": "5c5572a7b26cc678",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "triggerAlert",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/homealarm\", \"params\": {}, \"description\": \"Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device\", \"title\": \"Trigger Alert\", \"action\": \"triggerAlert\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "3d5e83c2a7b7f182",
+      "type": "change",
+      "z": "5c5572a7b26cc678",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "intruder detected",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "6da1de65f9d47958"
+        ]
+      ]
+    },
+    {
+      "id": "dd09d1ecd7825378",
+      "type": "system-action-node",
+      "z": "5c5572a7b26cc678",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertIncident",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyservices\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response\", \"title\": \"Alert Incident\", \"action\": \"alertIncident\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "806efbf65424e193",
+      "type": "function",
+      "z": "5c5572a7b26cc678",
+      "name": "Build alertIncident params",
+      "func": "msg.payload = {\n  type: \"intruder\",\n  location: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "dd09d1ecd7825378"
+        ]
+      ]
+    },
+    {
+      "id": "e48ca2e03e66d37a",
+      "type": "system-event-node",
+      "z": "5c5572a7b26cc678",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "intruderDetected",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/securitycamera\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The camera position or area where the intruder was detected\"}, \"timestamp\": {\"type\": \"string\", \"description\": \"The date and time when the intruder was detected\"}}}, \"description\": \"Fires when the camera video analysis identifies an unknown person in a restricted area or at an unexpected time of night\", \"title\": \"Intruder Detected\", \"event\": \"intruderDetected\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "3d5e83c2a7b7f182",
+          "806efbf65424e193"
+        ]
+      ]
+    }
+  ]
+}

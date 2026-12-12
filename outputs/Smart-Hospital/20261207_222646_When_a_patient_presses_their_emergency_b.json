@@ -1,0 +1,175 @@
+{
+  "query": "When a patient presses their emergency button, alert the nurse station with the patient ID and ward, and page the on-call doctor to that location.",
+  "timestamp": "2026-12-07T22:26:24.399698",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Hospital"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "PatientMonitor",
+        "ICUMonitor",
+        "MedicationDispenser",
+        "EmergencyCall",
+        "AmbulanceDispatch",
+        "EmergencyRoom",
+        "NurseStation",
+        "DoctorPager",
+        "StaffLocator",
+        "LabSystem",
+        "MRIScanner",
+        "PharmacySystem",
+        "HospitalDoor",
+        "EquipmentTracker",
+        "WaitingRoom"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "EmergencyCall.emergencyPressed [OUTPUTS: location: string, patientId: string] - Fires when a patient presses the bedside emergency call button to request immediate assistance",
+        "PatientMonitor.bloodPressureAlert [OUTPUTS: patientId: string, systolic: number, diastolic: number] - Fires when a patient's blood pressure reading in a standard ward reaches a dangerously high or low level",
+        "PatientMonitor.heartRateAlert [OUTPUTS: patientId: string, heartRate: number, threshold: number] - Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading",
+        "ICUMonitor.alarmTriggered [OUTPUTS: patientId: string, type: string, severity: string] - Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response",
+        "EmergencyRoom.overcrowded [OUTPUTS: currentCount: number, capacity: number] - Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients",
+        "PharmacySystem.prescriptionReady [OUTPUTS: patientId: string, medication: string] - Fires when the pharmacy has prepared a medication prescription and it is ready for collection or delivery to the ward"
+      ],
+      "actions": [
+        "NurseStation.alertNurse [PARAMS: type: string, patientId: string, ward: string] - Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event",
+        "DoctorPager.pageDoctor [PARAMS: urgency: string, location: string, message: string] - Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location",
+        "EmergencyRoom.alertERTeam [PARAMS: type: string, urgency: string] - Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding",
+        "EmergencyRoom.prepareForArrival [PARAMS: patientCount: number, condition: string] - Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition",
+        "AmbulanceDispatch.dispatchAmbulance [PARAMS: location: string, urgency: string] - Dispatches an ambulance to a specified location with a given urgency level",
+        "HospitalDoor.unlock - Unlocks a restricted hospital door to allow authorized personnel or patient access",
+        "StaffLocator.locateStaff [PARAMS: value: string] - Triggers the staff tracking system to find the current location of a specific staff member within the hospital",
+        "MRIScanner.scheduleScan [PARAMS: patientId: string, scanType: string, urgency: string] - Books an MRI scan for a patient with a specified scan type and urgency level",
+        "MedicationDispenser.dispenseMedication [PARAMS: patientId: string, medication: string, dosage: number] - Commands the bedside automated dispenser to release a specific medication dose for a patient",
+        "PharmacySystem.orderMedication [PARAMS: medication: string, quantity: number, ward: string] - Places an order with the central pharmacy to prepare and deliver medication to a hospital ward",
+        "WaitingRoom.displayWaitTime [PARAMS: value: number] - Updates the waiting room display board to show patients the current estimated waiting time in minutes",
+        "HospitalDoor.lockDown - Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: EmergencyCall.emergencyPressed [OUTPUTS: location: string, patientId: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. NurseStation.alertNurse [PARAMS: type=\"emergency\", patientId={{event.patientId}}, ward={{event.location}}]\n2. DoctorPager.pageDoctor [PARAMS: urgency=\"high\", location={{event.location}}, message=\"Emergency call from patient {{event.patientId}}\"]\nDATA_FLOW:\n- event.patientId -> NurseStation.alertNurse.patientId\n- event.location -> NurseStation.alertNurse.ward\n- event.location -> DoctorPager.pageDoctor.location\n- event.patientId -> DoctorPager.pageDoctor.message\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "DoctorPager",
+        "EmergencyCall",
+        "NurseStation"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "DoctorPager": "retrieved",
+      "EmergencyCall": "retrieved",
+      "NurseStation": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 6
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "32b9948244431e5e",
+      "type": "tab",
+      "label": "Emergency Call Alert Nurse and Page Doctor",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "73992c81b5f8d905",
+      "type": "system-action-node",
+      "z": "32b9948244431e5e",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertNurse",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/nursestation\", \"params\": {\"type\": \"string\", \"patientId\": \"string\", \"ward\": \"string\"}, \"description\": \"Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event\", \"title\": \"Alert Nurse\", \"action\": \"alertNurse\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "f7ba2ae1b238faf8",
+      "type": "function",
+      "z": "32b9948244431e5e",
+      "name": "Build alertNurse params",
+      "func": "msg.payload = {\n  type: \"emergency\",\n  patientId: msg.payload.patientId,\n  ward: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "73992c81b5f8d905"
+        ]
+      ]
+    },
+    {
+      "id": "1612a7785b1ab606",
+      "type": "system-action-node",
+      "z": "32b9948244431e5e",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "pageDoctor",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "58f961c9ba270826",
+      "type": "function",
+      "z": "32b9948244431e5e",
+      "name": "Build pageDoctor params",
+      "func": "msg.payload = {\n  urgency: \"high\",\n  location: msg.payload.location,\n  message: \"Emergency call from patient \" + msg.payload.patientId\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "1612a7785b1ab606"
+        ]
+      ]
+    },
+    {
+      "id": "0c5eb3a154e6f339",
+      "type": "system-event-node",
+      "z": "32b9948244431e5e",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "emergencyPressed",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/emergencycall\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The ward and room where the emergency button was pressed\"}, \"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the patient who pressed the emergency button\"}}}, \"description\": \"Fires when a patient presses the bedside emergency call button to request immediate assistance\", \"title\": \"Emergency Button Pressed\", \"event\": \"emergencyPressed\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "f7ba2ae1b238faf8",
+          "58f961c9ba270826"
+        ]
+      ]
+    }
+  ]
+}

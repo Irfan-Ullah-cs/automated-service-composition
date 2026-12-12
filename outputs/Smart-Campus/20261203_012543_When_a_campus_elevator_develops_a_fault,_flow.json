@@ -1,0 +1,101 @@
+[
+  {
+    "id": "4476ec26504539ac",
+    "type": "tab",
+    "label": "Elevator Fault Disable and Announce",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "c61ea8e51479b5ee",
+    "type": "system-action-node",
+    "z": "4476ec26504539ac",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "disableElevator",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/elevatorsystem\", \"params\": {}, \"description\": \"Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired\", \"title\": \"Disable Elevator\", \"action\": \"disableElevator\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "83bc1ef6cec7f2db",
+    "type": "function",
+    "z": "4476ec26504539ac",
+    "name": "Extract elevatorId for disableElevator",
+    "func": "msg.payload = msg.payload.elevatorId;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "c61ea8e51479b5ee"
+      ]
+    ]
+  },
+  {
+    "id": "1a81c4a421937dd9",
+    "type": "system-action-node",
+    "z": "4476ec26504539ac",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "19e89bebbc5b67f9",
+    "type": "function",
+    "z": "4476ec26504539ac",
+    "name": "Build showAnnouncement params",
+    "func": "msg.payload = {\n  message: \"Elevator out of service\",\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "1a81c4a421937dd9"
+      ]
+    ]
+  },
+  {
+    "id": "7f451213d060deba",
+    "type": "system-event-node",
+    "z": "4476ec26504539ac",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "elevatorFault",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/elevatorsystem\", \"output\": {\"type\": \"object\", \"properties\": {\"elevatorId\": {\"type\": \"string\", \"description\": \"The identifier of the elevator that has developed a fault\"}, \"location\": {\"type\": \"string\", \"description\": \"The building and floor where the faulty elevator is located\"}, \"faultType\": {\"type\": \"string\", \"description\": \"The type of fault detected, for example door fault, mechanical failure, or software error\"}}}, \"description\": \"Fires when a campus building elevator develops a mechanical or software fault and needs to be taken out of service\", \"title\": \"Elevator Fault Detected\", \"event\": \"elevatorFault\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "83bc1ef6cec7f2db",
+        "19e89bebbc5b67f9"
+      ]
+    ]
+  }
+]

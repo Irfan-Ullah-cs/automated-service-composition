@@ -1,0 +1,313 @@
+{
+  "query": "When the security camera detects an intruder, or when the home alarm is triggered by a breach, lock the front door, start recording on the security camera, and announce a security alert through the speaker.",
+  "timestamp": "2026-12-02T02:55:18.831545",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartHome",
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "DoorLock",
+        "SecurityCamera",
+        "HomeAlarm",
+        "SmokeDetector",
+        "Thermostat",
+        "AirConditioner",
+        "WindowSensor",
+        "SmartLight",
+        "WashingMachine",
+        "SmartPlug",
+        "SmartTV",
+        "Speaker",
+        "DoorBell",
+        "GarageDoor",
+        "MotionSensor",
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "SecurityCamera.intruderDetected [OUTPUTS: location: string, timestamp: string] - Fires when the camera video analysis identifies an unknown person in a restricted area or at an unexpected time of night",
+        "CCTVSystem.unusualActivityDetected [OUTPUTS: location: string, details: string] - Fires when CCTV cameras monitoring a public area detect unusual or suspicious activity that requires review by law enforcement",
+        "HomeAlarm.alarmTriggered [OUTPUTS: zone: string, type: string] - Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached",
+        "DoorLock.doorOpened [OUTPUTS: method: string] - Fires when the front door is opened, reporting whether it was opened by key, app, or voice command",
+        "DoorLock.unauthorizedAccess [OUTPUTS: attempts: number] - Fires when repeated failed attempts to unlock the front door are detected, indicating a possible break-in attempt",
+        "GarageDoor.doorLeftOpen [OUTPUTS: duration: number] - Fires when the garage door has been left open for longer than expected, as a security and safety reminder to the homeowner",
+        "DoorBell.buttonPressed - Fires when a visitor presses the doorbell button at the front door",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "GarageDoor.doorOpened [OUTPUTS: openedBy: string] - Fires when the garage door is opened, reporting how it was opened",
+        "MotionSensor.motionDetected [OUTPUTS: zone: string] - Fires when the passive infrared sensor detects a person moving inside a room or zone of the home",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "Thermostat.temperatureAlert [OUTPUTS: currentTemperature: number, threshold: number] - Fires when the home temperature rises above or drops below the acceptable comfort range, reporting the current reading and the threshold that was crossed"
+      ],
+      "actions": [
+        "SecurityCamera.startRecording - Starts recording video footage from the security camera",
+        "HomeAlarm.triggerAlert [PARAMS: value: string] - Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device",
+        "SecurityCamera.stopRecording - Stops the current video recording on the security camera",
+        "HomeAlarm.disarm - Disarms the home alarm system, for example when the homeowner arrives back",
+        "HomeAlarm.arm [PARAMS: value: string] - Arms the home intruder alarm system in the specified mode: away mode for when the home is empty, home mode for when occupants are inside, or night mode for sleeping hours",
+        "DoorLock.lock - Locks the smart front door lock remotely",
+        "GarageDoor.open - Opens the garage door remotely, for example when the homeowner arrives home",
+        "DoorLock.unlock - Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected",
+        "SmokeDetector.silenceAlarm - Silences the smoke detector alarm sound after it has been acknowledged by the homeowner",
+        "GarageDoor.close - Closes the garage door remotely",
+        "Speaker.announce [PARAMS: value: string] - Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "SmartTV.setVolume [PARAMS: value: number] - Adjusts the television audio volume, for example to reduce it when the doorbell rings or a visitor arrives",
+        "SmartTV.turnOn - Turns on the smart television",
+        "Speaker.play [PARAMS: value: string] - Starts playing an audio source such as music, a radio station, or an alarm sound",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "Speaker.stop - Stops any audio currently playing through the speaker",
+        "DoorBell.playRingtone [PARAMS: value: string] - Plays a chosen ringtone through the doorbell speaker when a visitor arrives",
+        "SmartLight.turnOn - Turns on the smart light",
+        "SmartTV.turnOff - Turns off the smart television",
+        "Vehicle.notifyVehicle [PARAMS: type: string, details: string] - Sends a traffic or route update to vehicle drivers and their navigation systems",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER [FOR: A]: SecurityCamera.intruderDetected [OUTPUTS: location: string, timestamp: string]\nTRIGGER [FOR: B]: HomeAlarm.alarmTriggered [OUTPUTS: zone: string, type: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. DoorLock.lock\n2. SecurityCamera.startRecording\n3. Speaker.announce [PARAMS: value=\"Security alert: an intrusion has been detected. The front door has been locked and recording has started.\"]\nDATA_FLOW: none\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "DoorLock",
+        "HomeAlarm",
+        "SecurityCamera",
+        "Speaker"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "DoorLock": "retrieved",
+      "HomeAlarm": "retrieved",
+      "SecurityCamera": "retrieved",
+      "Speaker": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 11
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "01ba6c96bbcc234f",
+      "type": "tab",
+      "label": "Intruder OR Alarm Lock Record Announce",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "0d04e6547293cd4e",
+      "type": "system-action-node",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "lock",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/doorlock\", \"params\": {}, \"description\": \"Locks the smart front door lock remotely\", \"title\": \"Lock\", \"action\": \"lock\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "4968b079ca427e94",
+      "type": "system-action-node",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "startRecording",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/securitycamera\", \"params\": {}, \"description\": \"Starts recording video footage from the security camera\", \"title\": \"Start Recording\", \"action\": \"startRecording\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "2ce45356f0f12303",
+      "type": "system-action-node",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "announce",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle\", \"title\": \"Announce\", \"action\": \"announce\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 240,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "47468fda5ab6d496",
+      "type": "change",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "Security alert: an intrusion has been detected. The front door has been locked and recording has started.",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 330,
+      "y": 240,
+      "wires": [
+        [
+          "2ce45356f0f12303"
+        ]
+      ]
+    },
+    {
+      "id": "9fcf0235fb2644b1",
+      "type": "system-event-node",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "intruderDetected",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/securitycamera\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The camera position or area where the intruder was detected\"}, \"timestamp\": {\"type\": \"string\", \"description\": \"The date and time when the intruder was detected\"}}}, \"description\": \"Fires when the camera video analysis identifies an unknown person in a restricted area or at an unexpected time of night\", \"title\": \"Intruder Detected\", \"event\": \"intruderDetected\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "0d04e6547293cd4e",
+          "4968b079ca427e94",
+          "47468fda5ab6d496"
+        ]
+      ]
+    },
+    {
+      "id": "a10a1676d46e5d9d",
+      "type": "system-action-node",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "lock",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/doorlock\", \"params\": {}, \"description\": \"Locks the smart front door lock remotely\", \"title\": \"Lock\", \"action\": \"lock\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 360,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "8f213fcc9e252128",
+      "type": "system-action-node",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "startRecording",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/securitycamera\", \"params\": {}, \"description\": \"Starts recording video footage from the security camera\", \"title\": \"Start Recording\", \"action\": \"startRecording\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 440,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "818ac7f341c98437",
+      "type": "system-action-node",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "announce",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle\", \"title\": \"Announce\", \"action\": \"announce\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 520,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "f43f92152fbfe18b",
+      "type": "change",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "Security alert: an intrusion has been detected. The front door has been locked and recording has started.",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 330,
+      "y": 520,
+      "wires": [
+        [
+          "818ac7f341c98437"
+        ]
+      ]
+    },
+    {
+      "id": "372960f24d6024d3",
+      "type": "system-event-node",
+      "z": "01ba6c96bbcc234f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "alarmTriggered",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/homealarm\", \"output\": {\"type\": \"object\", \"properties\": {\"zone\": {\"type\": \"string\", \"description\": \"The security zone where the alarm was triggered, for example front door or garden\"}, \"type\": {\"type\": \"string\", \"description\": \"The type of breach that triggered the alarm, for example intruder or tamper\"}}}, \"description\": \"Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached\", \"title\": \"Alarm Triggered\", \"event\": \"alarmTriggered\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 360,
+      "wires": [
+        [
+          "a10a1676d46e5d9d",
+          "8f213fcc9e252128",
+          "f43f92152fbfe18b"
+        ]
+      ]
+    }
+  ]
+}

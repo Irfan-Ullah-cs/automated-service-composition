@@ -1,0 +1,227 @@
+{
+  "query": "When the waiting room exceeds its capacity, or when the emergency room becomes overcrowded, alert the ER team about overcrowding.",
+  "timestamp": "2026-12-07T22:27:58.427073",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Hospital",
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "PatientMonitor",
+        "ICUMonitor",
+        "MedicationDispenser",
+        "EmergencyCall",
+        "AmbulanceDispatch",
+        "EmergencyRoom",
+        "NurseStation",
+        "DoctorPager",
+        "StaffLocator",
+        "LabSystem",
+        "MRIScanner",
+        "PharmacySystem",
+        "HospitalDoor",
+        "EquipmentTracker",
+        "WaitingRoom",
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "EmergencyRoom.overcrowded [OUTPUTS: currentCount: number, capacity: number] - Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients",
+        "WaitingRoom.capacityExceeded [OUTPUTS: currentCount: number, capacity: number] - Fires when the number of patients in the waiting room exceeds the maximum safe capacity, indicating the area is overcrowded",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "ICUMonitor.alarmTriggered [OUTPUTS: patientId: string, type: string, severity: string] - Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response",
+        "EmergencyCall.emergencyPressed [OUTPUTS: location: string, patientId: string] - Fires when a patient presses the bedside emergency call button to request immediate assistance",
+        "PatientMonitor.heartRateAlert [OUTPUTS: patientId: string, heartRate: number, threshold: number] - Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading",
+        "EquipmentTracker.equipmentNotFound [OUTPUTS: itemId: string, lastSeen: string] - Fires when a critical medical device cannot be located in the hospital, reporting where it was last seen",
+        "PatientMonitor.bloodPressureAlert [OUTPUTS: patientId: string, systolic: number, diastolic: number] - Fires when a patient's blood pressure reading in a standard ward reaches a dangerously high or low level",
+        "AmbulanceDispatch.ambulanceDispatched [OUTPUTS: vehicleId: string, estimatedArrival: number] - Fires when an ambulance has been dispatched and is en route to a patient, reporting the vehicle and expected arrival time",
+        "StaffLocator.staffLocated [OUTPUTS: staffId: string, location: string] - Fires when the tracking system has found the current position of a staff member in the hospital",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic"
+      ],
+      "actions": [
+        "EmergencyRoom.alertERTeam [PARAMS: type: string, urgency: string] - Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding",
+        "EmergencyRoom.prepareForArrival [PARAMS: patientCount: number, condition: string] - Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition",
+        "WaitingRoom.displayWaitTime [PARAMS: value: number] - Updates the waiting room display board to show patients the current estimated waiting time in minutes",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "NurseStation.alertNurse [PARAMS: type: string, patientId: string, ward: string] - Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event",
+        "HospitalDoor.lockDown - Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "ICUMonitor.silenceAlarm - Silences the ICU monitor alarm sound after it has been acknowledged by medical staff",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "AmbulanceDispatch.dispatchAmbulance [PARAMS: location: string, urgency: string] - Dispatches an ambulance to a specified location with a given urgency level",
+        "HospitalDoor.unlock - Unlocks a restricted hospital door to allow authorized personnel or patient access",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "StaffLocator.locateStaff [PARAMS: value: string] - Triggers the staff tracking system to find the current location of a specific staff member within the hospital",
+        "DoctorPager.pageDoctor [PARAMS: urgency: string, location: string, message: string] - Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location",
+        "MRIScanner.scheduleScan [PARAMS: patientId: string, scanType: string, urgency: string] - Books an MRI scan for a patient with a specified scan type and urgency level",
+        "WasteDepartment.arrangeWastePickup [PARAMS: value: string] - Notifies the waste management department to dispatch a collection vehicle to a full public bin for pickup",
+        "TrafficController.optimiseLightTimings - Automatically recalculates and applies optimal traffic light timings across the affected area to alleviate congestion",
+        "MedicationDispenser.dispenseMedication [PARAMS: patientId: string, medication: string, dosage: number] - Commands the bedside automated dispenser to release a specific medication dose for a patient",
+        "PharmacySystem.orderMedication [PARAMS: medication: string, quantity: number, ward: string] - Places an order with the central pharmacy to prepare and deliver medication to a hospital ward",
+        "TrafficLight.increaseCurrentLightTime [PARAMS: value: number] - Increases the time allocated for the currently displayed light",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER [FOR: A]: WaitingRoom.capacityExceeded [OUTPUTS: currentCount: number, capacity: number]\nTRIGGER [FOR: B]: EmergencyRoom.overcrowded [OUTPUTS: currentCount: number, capacity: number]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. [FOR: A] EmergencyRoom.alertERTeam [PARAMS: type=\"overcrowding\", urgency=\"high\"]\n2. [FOR: B] EmergencyRoom.alertERTeam [PARAMS: type=\"overcrowding\", urgency=\"high\"]\nDATA_FLOW: none\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "EmergencyRoom",
+        "WaitingRoom"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "EmergencyRoom": "retrieved",
+      "WaitingRoom": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 7
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "a61dc77d6a997b2c",
+      "type": "tab",
+      "label": "WaitingRoom OR EmergencyRoom Alert ER Team",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "1eac8773978ea937",
+      "type": "system-action-node",
+      "z": "a61dc77d6a997b2c",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertERTeam",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"type\": \"string\", \"urgency\": \"string\"}, \"description\": \"Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding\", \"title\": \"Alert ER Team\", \"action\": \"alertERTeam\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "b259210ea42f66ff",
+      "type": "function",
+      "z": "a61dc77d6a997b2c",
+      "name": "Build alertERTeam params (A)",
+      "func": "msg.payload = {\n  type: \"overcrowding\",\n  urgency: \"high\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "1eac8773978ea937"
+        ]
+      ]
+    },
+    {
+      "id": "fefbec6f4dd56b2e",
+      "type": "system-event-node",
+      "z": "a61dc77d6a997b2c",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "capacityExceeded",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/waitingroom\", \"output\": {\"type\": \"object\", \"properties\": {\"currentCount\": {\"type\": \"number\", \"description\": \"The current number of patients in the waiting room\"}, \"capacity\": {\"type\": \"number\", \"description\": \"The maximum safe capacity of the waiting room\"}}}, \"description\": \"Fires when the number of patients in the waiting room exceeds the maximum safe capacity, indicating the area is overcrowded\", \"title\": \"Waiting Room Capacity Exceeded\", \"event\": \"capacityExceeded\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "b259210ea42f66ff"
+        ]
+      ]
+    },
+    {
+      "id": "5cfc4c343b4039c9",
+      "type": "system-action-node",
+      "z": "a61dc77d6a997b2c",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertERTeam",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"type\": \"string\", \"urgency\": \"string\"}, \"description\": \"Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding\", \"title\": \"Alert ER Team\", \"action\": \"alertERTeam\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 200,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "a6ab7ef4fdf4e55e",
+      "type": "function",
+      "z": "a61dc77d6a997b2c",
+      "name": "Build alertERTeam params (B)",
+      "func": "msg.payload = {\n  type: \"overcrowding\",\n  urgency: \"high\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 200,
+      "wires": [
+        [
+          "5cfc4c343b4039c9"
+        ]
+      ]
+    },
+    {
+      "id": "7c76a0bfd2d52524",
+      "type": "system-event-node",
+      "z": "a61dc77d6a997b2c",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "overcrowded",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"output\": {\"type\": \"object\", \"properties\": {\"currentCount\": {\"type\": \"number\", \"description\": \"The current number of patients in the emergency room\"}, \"capacity\": {\"type\": \"number\", \"description\": \"The maximum safe capacity of the emergency room\"}}}, \"description\": \"Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients\", \"title\": \"Emergency Room Overcrowded\", \"event\": \"overcrowded\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 200,
+      "wires": [
+        [
+          "a6ab7ef4fdf4e55e"
+        ]
+      ]
+    }
+  ]
+}

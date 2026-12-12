@@ -1,0 +1,203 @@
+{
+  "query": "When a power outage is detected, immediately notify the energy department. If the outage has lasted more than one hour, also alert residents in the affected area.",
+  "timestamp": "2026-12-03T01:45:07.981703",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 16,
+      "things": [
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "EnergyMonitor.powerOutageDetected [OUTPUTS: location: string, time: number] - Notifies when a power outage has been detected, reporting the location and how long the outage has lasted",
+        "EnergyMonitor.energyThresholdExceeded [OUTPUTS: building: string, usageLevel: number, threshold: number] - Notifies when energy usage in a public building has exceeded the allowed threshold, reporting the current usage level",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "StreetLight.outageDetected [OUTPUTS: lightId: string, location: string] - Fires when a street light fails or goes dark unexpectedly, reporting which light and where it is located so repairs can be arranged",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic"
+      ],
+      "actions": [
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "StreetLight.turnOff [PARAMS: value: string] - Turns off a specific street light, for example during daytime hours to save energy",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "Vehicle.notifyVehicle [PARAMS: type: string, details: string] - Sends a traffic or route update to vehicle drivers and their navigation systems",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "TrafficLight.alterLightTimings [PARAMS: value: array] - Manually sets specific durations in seconds for each light phase by providing an array of red, amber and green timing values"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: EnergyMonitor.powerOutageDetected [OUTPUTS: location: string, time: number]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. EnergyDepartment.notifyOutage [PARAMS: value={{event.location}}]\n2. ResidentDevice.alertResident [PARAMS: type=\"power outage\", details={{event.location}}]\nDATA_FLOW:\n- event.location -> EnergyDepartment.notifyOutage.value\n- event.location -> ResidentDevice.alertResident.details\nCONDITIONS:\n- event.time > 3600 -> ResidentDevice.alertResident",
+    "5_things_used": {
+      "things": [
+        "EnergyDepartment",
+        "EnergyMonitor",
+        "ResidentDevice"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "EnergyDepartment": "retrieved",
+      "EnergyMonitor": "retrieved",
+      "ResidentDevice": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 7
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "3d9cf2da6a077bfd",
+      "type": "tab",
+      "label": "Power Outage Notify and Alert",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "13e731f5516861d4",
+      "type": "system-action-node",
+      "z": "3d9cf2da6a077bfd",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "notifyOutage",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/energydepartment\", \"params\": {}, \"description\": \"Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs\", \"title\": \"Notify Outage\", \"action\": \"notifyOutage\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "478a60a9d1b10c77",
+      "type": "function",
+      "z": "3d9cf2da6a077bfd",
+      "name": "Extract location for notifyOutage",
+      "func": "msg.payload = msg.payload.location;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "13e731f5516861d4"
+        ]
+      ]
+    },
+    {
+      "id": "09f87e08b654b22e",
+      "type": "system-action-node",
+      "z": "3d9cf2da6a077bfd",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertResident",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/residentdevice\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard\", \"title\": \"Alert Resident\", \"action\": \"alertResident\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "053b82d672a546ae",
+      "type": "function",
+      "z": "3d9cf2da6a077bfd",
+      "name": "Build alertResident params",
+      "func": "msg.payload = {\n  type: \"power outage\",\n  details: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 530,
+      "y": 160,
+      "wires": [
+        [
+          "09f87e08b654b22e"
+        ]
+      ]
+    },
+    {
+      "id": "01548aa56d6e91a2",
+      "type": "switch",
+      "z": "3d9cf2da6a077bfd",
+      "name": "",
+      "property": "payload.time",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "gt",
+          "v": "3600",
+          "vt": "num"
+        }
+      ],
+      "checkall": "true",
+      "repair": false,
+      "outputs": 1,
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "053b82d672a546ae"
+        ]
+      ]
+    },
+    {
+      "id": "ebd856ef2d0b8c85",
+      "type": "system-event-node",
+      "z": "3d9cf2da6a077bfd",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "powerOutageDetected",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/energymonitor\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The location of the power outage\"}, \"time\": {\"type\": \"number\", \"description\": \"The time in seconds since the outage was first detected\"}}}, \"description\": \"Notifies when a power outage has been detected, reporting the location and how long the outage has lasted\", \"title\": \"Power Outage Detected\", \"event\": \"powerOutageDetected\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "478a60a9d1b10c77",
+          "01548aa56d6e91a2"
+        ]
+      ]
+    }
+  ]
+}

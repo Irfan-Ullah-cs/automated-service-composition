@@ -1,0 +1,234 @@
+[
+  {
+    "id": "518b37ea5827b9b5",
+    "type": "tab",
+    "label": "CafeteriaPOS Rush Hour Flow",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "c85d88de24cd22fc",
+    "type": "system-action-node",
+    "z": "518b37ea5827b9b5",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "21d4dd231d3c973f",
+    "type": "function",
+    "z": "518b37ea5827b9b5",
+    "name": "Build showAnnouncement params",
+    "func": "msg.payload = {\n  message: String(msg.payload.currentCount),\n  location: \"cafeteria\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 80,
+    "wires": [
+      [
+        "c85d88de24cd22fc"
+      ]
+    ]
+  },
+  {
+    "id": "7b8ba80a5d8d84f6",
+    "type": "system-action-node",
+    "z": "518b37ea5827b9b5",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "reorderSupplies",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/cafeteriapos\", \"params\": {\"item\": \"string\", \"quantity\": \"number\"}, \"description\": \"Places an automatic reorder request for a cafeteria food item that has fallen below the minimum stock level\", \"title\": \"Reorder Supplies\", \"action\": \"reorderSupplies\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c9dacd83e8a7f414",
+    "type": "function",
+    "z": "518b37ea5827b9b5",
+    "name": "Build reorderSupplies params",
+    "func": "msg.payload = {\n  item: \"emergency\",\n  quantity: 1\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 160,
+    "wires": [
+      [
+        "7b8ba80a5d8d84f6"
+      ]
+    ]
+  },
+  {
+    "id": "c001154f3686bb6e",
+    "type": "system-action-node",
+    "z": "518b37ea5827b9b5",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "broadcastMessage",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {}, \"description\": \"Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure\", \"title\": \"Broadcast Network Message\", \"action\": \"broadcastMessage\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "d7fce441c6c5effc",
+    "type": "change",
+    "z": "518b37ea5827b9b5",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "Cafeteria is at capacity - please avoid the area",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 730,
+    "y": 240,
+    "wires": [
+      [
+        "c001154f3686bb6e"
+      ]
+    ]
+  },
+  {
+    "id": "0bfd74cfd8ea9167",
+    "type": "system-action-node",
+    "z": "518b37ea5827b9b5",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "prioritiseTraffic",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {\"zone\": \"string\", \"priority\": \"string\"}, \"description\": \"Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested\", \"title\": \"Prioritise Network Traffic\", \"action\": \"prioritiseTraffic\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b247bd9e53ee7a95",
+    "type": "function",
+    "z": "518b37ea5827b9b5",
+    "name": "Build prioritiseTraffic params",
+    "func": "msg.payload = {\n  zone: \"cafeteria\",\n  priority: \"high\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 320,
+    "wires": [
+      [
+        "0bfd74cfd8ea9167"
+      ]
+    ]
+  },
+  {
+    "id": "36159344ecba9c29",
+    "type": "switch",
+    "z": "518b37ea5827b9b5",
+    "name": "",
+    "property": "payload.fillPercent",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "90",
+        "vt": "num"
+      },
+      {
+        "t": "gt",
+        "v": "70",
+        "vt": "num"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "x": 530,
+    "y": 160,
+    "wires": [
+      [
+        "c9dacd83e8a7f414",
+        "d7fce441c6c5effc"
+      ],
+      [
+        "b247bd9e53ee7a95"
+      ]
+    ]
+  },
+  {
+    "id": "708515b4d6e62846",
+    "type": "function",
+    "z": "518b37ea5827b9b5",
+    "name": "Compute fillPercent",
+    "func": "msg.payload.fillPercent = (msg.payload.currentCount / msg.payload.capacity) * 100;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "21d4dd231d3c973f",
+        "36159344ecba9c29"
+      ]
+    ]
+  },
+  {
+    "id": "646728343ee7bf0d",
+    "type": "system-event-node",
+    "z": "518b37ea5827b9b5",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "rushHour",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/cafeteriapos\", \"output\": {\"type\": \"object\", \"properties\": {\"currentCount\": {\"type\": \"number\", \"description\": \"The current number of students in the cafeteria\"}, \"capacity\": {\"type\": \"number\", \"description\": \"The comfortable service capacity of the cafeteria\"}}}, \"description\": \"Fires when the number of students in the cafeteria exceeds the comfortable service capacity, indicating a busy period that may require additional staff or queue management\", \"title\": \"Cafeteria Rush Hour\", \"event\": \"rushHour\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "708515b4d6e62846"
+      ]
+    ]
+  }
+]

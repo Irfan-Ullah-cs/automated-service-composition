@@ -1,0 +1,64 @@
+[
+  {
+    "id": "69e2137005739df1",
+    "type": "tab",
+    "label": "MedicationDispenser Low Stock Order Medication",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "65e26fc60712a01e",
+    "type": "system-action-node",
+    "z": "69e2137005739df1",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "orderMedication",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/pharmacysystem\", \"params\": {\"medication\": \"string\", \"quantity\": \"number\", \"ward\": \"string\"}, \"description\": \"Places an order with the central pharmacy to prepare and deliver medication to a hospital ward\", \"title\": \"Order Medication\", \"action\": \"orderMedication\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "efbd87453df1d3ec",
+    "type": "function",
+    "z": "69e2137005739df1",
+    "name": "Build orderMedication params",
+    "func": "msg.payload = {\n  medication: msg.payload.medication,\n  quantity: 1,\n  ward: \"bedside\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "65e26fc60712a01e"
+      ]
+    ]
+  },
+  {
+    "id": "89ea338eee909de0",
+    "type": "system-event-node",
+    "z": "69e2137005739df1",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "lowStock",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/medicationdispenser\", \"output\": {\"type\": \"object\", \"properties\": {\"medication\": {\"type\": \"string\", \"description\": \"The name of the medication that is running low\"}, \"remaining\": {\"type\": \"number\", \"description\": \"The number of doses remaining in the dispenser\"}}}, \"description\": \"Fires when a medication in the bedside dispenser is running low and needs restocking from the pharmacy\", \"title\": \"Low Medication Stock\", \"event\": \"lowStock\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "efbd87453df1d3ec"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "57aecbfc331e0551",
+    "type": "tab",
+    "label": "High Consumption HVAC Turn Off",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "df027c28221fae61",
+    "type": "system-action-node",
+    "z": "57aecbfc331e0551",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "turnOff",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {}, \"description\": \"Turns off the HVAC system for a campus building when it is no longer occupied\", \"title\": \"Turn Off\", \"action\": \"turnOff\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "8745466f648f01fc",
+    "type": "function",
+    "z": "57aecbfc331e0551",
+    "name": "Extract building for turnOff",
+    "func": "msg.payload = msg.payload.building;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "df027c28221fae61"
+      ]
+    ]
+  },
+  {
+    "id": "3152db326d02148e",
+    "type": "system-event-node",
+    "z": "57aecbfc331e0551",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "highConsumption",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/energysensor\", \"output\": {\"type\": \"object\", \"properties\": {\"building\": {\"type\": \"string\", \"description\": \"The campus building where high energy consumption was detected\"}, \"level\": {\"type\": \"number\", \"description\": \"The current energy consumption level in kilowatts\"}, \"threshold\": {\"type\": \"number\", \"description\": \"The maximum allowed energy consumption level in kilowatts\"}}}, \"description\": \"Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault\", \"title\": \"High Energy Consumption\", \"event\": \"highConsumption\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "8745466f648f01fc"
+      ]
+    ]
+  }
+]

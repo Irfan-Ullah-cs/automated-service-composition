@@ -1,0 +1,44 @@
+[
+  {
+    "id": "9be34fae015e7cfc",
+    "type": "tab",
+    "label": "Hospital Door Unauthorized Access Lock Down",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "94a2c03b65f88164",
+    "type": "system-action-node",
+    "z": "9be34fae015e7cfc",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "lockDown",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hospitaldoor\", \"params\": {}, \"description\": \"Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency\", \"title\": \"Lock Down\", \"action\": \"lockDown\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 330,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "8952d7e0aada8e80",
+    "type": "system-event-node",
+    "z": "9be34fae015e7cfc",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "unauthorizedAccess",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/hospitaldoor\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The door or restricted area where the unauthorized access was attempted\"}, \"badgeId\": {\"type\": \"string\", \"description\": \"The badge identifier used in the failed access attempt\"}}}, \"description\": \"Fires when someone attempts to enter a restricted hospital area without a valid staff badge or authorization\", \"title\": \"Unauthorized Access Attempt\", \"event\": \"unauthorizedAccess\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "94a2c03b65f88164"
+      ]
+    ]
+  }
+]

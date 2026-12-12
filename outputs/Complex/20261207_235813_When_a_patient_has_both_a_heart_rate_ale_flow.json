@@ -1,0 +1,310 @@
+[
+  {
+    "id": "54afbd1522f00d3e",
+    "type": "tab",
+    "label": "HR and BP Alert AND Join",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "19198bc10e62a003",
+    "type": "system-action-node",
+    "z": "54afbd1522f00d3e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertNurse",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/nursestation\", \"params\": {\"type\": \"string\", \"patientId\": \"string\", \"ward\": \"string\"}, \"description\": \"Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event\", \"title\": \"Alert Nurse\", \"action\": \"alertNurse\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 1130,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7003b4c1ee169edb",
+    "type": "function",
+    "z": "54afbd1522f00d3e",
+    "name": "Build alertNurse params",
+    "func": "msg.payload = {\n  type: \"heart rate and blood pressure alert\",\n  patientId: msg.payload.hr.patientId,\n  ward: \"standard\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 930,
+    "y": 80,
+    "wires": [
+      [
+        "19198bc10e62a003"
+      ]
+    ]
+  },
+  {
+    "id": "6bf1a562888a050c",
+    "type": "system-action-node",
+    "z": "54afbd1522f00d3e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "pageDoctor",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 1330,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "357db6c3885d5488",
+    "type": "function",
+    "z": "54afbd1522f00d3e",
+    "name": "Build pageDoctor params (criticalCount > 1)",
+    "func": "msg.payload = {\n  urgency: \"urgent\",\n  location: \"standard ward\",\n  message: \"multiple critical readings\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1130,
+    "y": 160,
+    "wires": [
+      [
+        "6bf1a562888a050c"
+      ]
+    ]
+  },
+  {
+    "id": "7f3bc6a7c059e7b9",
+    "type": "system-action-node",
+    "z": "54afbd1522f00d3e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "dispatchAmbulance",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/ambulancedispatch\", \"params\": {\"location\": \"string\", \"urgency\": \"string\"}, \"description\": \"Dispatches an ambulance to a specified location with a given urgency level\", \"title\": \"Dispatch Ambulance\", \"action\": \"dispatchAmbulance\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 1330,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "901ab21021b39334",
+    "type": "function",
+    "z": "54afbd1522f00d3e",
+    "name": "Build dispatchAmbulance params",
+    "func": "msg.payload = {\n  location: \"standard ward\",\n  urgency: \"urgent\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1130,
+    "y": 240,
+    "wires": [
+      [
+        "7f3bc6a7c059e7b9"
+      ]
+    ]
+  },
+  {
+    "id": "3cce76bbd5d12a90",
+    "type": "system-action-node",
+    "z": "54afbd1522f00d3e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "pageDoctor",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 1330,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "3923932b0864dfcf",
+    "type": "function",
+    "z": "54afbd1522f00d3e",
+    "name": "Build pageDoctor params (criticalCount == 1)",
+    "func": "msg.payload = {\n  urgency: \"urgent\",\n  location: \"standard ward\",\n  message: \"one critical reading\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1130,
+    "y": 320,
+    "wires": [
+      [
+        "3cce76bbd5d12a90"
+      ]
+    ]
+  },
+  {
+    "id": "32da86da642cb0c6",
+    "type": "switch",
+    "z": "54afbd1522f00d3e",
+    "name": "",
+    "property": "payload.criticalCount",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "1",
+        "vt": "num"
+      },
+      {
+        "t": "eq",
+        "v": "1",
+        "vt": "num"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "x": 930,
+    "y": 160,
+    "wires": [
+      [
+        "357db6c3885d5488",
+        "901ab21021b39334"
+      ],
+      [
+        "3923932b0864dfcf"
+      ]
+    ]
+  },
+  {
+    "id": "e136008dfb9344a0",
+    "type": "function",
+    "z": "54afbd1522f00d3e",
+    "name": "Compute criticalCount",
+    "func": "msg.payload.criticalCount = (msg.payload.hr.heartRate > 150 ? 1 : 0) + (msg.payload.bp.systolic > 180 ? 1 : 0) + (msg.payload.bp.diastolic > 120 ? 1 : 0);\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 80,
+    "wires": [
+      [
+        "7003b4c1ee169edb",
+        "32da86da642cb0c6"
+      ]
+    ]
+  },
+  {
+    "id": "e27fd131007f13df",
+    "type": "join",
+    "z": "54afbd1522f00d3e",
+    "name": "",
+    "mode": "custom",
+    "build": "object",
+    "property": "payload",
+    "propertyType": "msg",
+    "key": "topic",
+    "joiner": "\\n",
+    "joinerType": "str",
+    "accumulate": false,
+    "timeout": "",
+    "count": "2",
+    "reduceRight": false,
+    "outputs": 1,
+    "x": 530,
+    "y": 80,
+    "wires": [
+      [
+        "e136008dfb9344a0"
+      ]
+    ]
+  },
+  {
+    "id": "e3bc993370b4d41d",
+    "type": "function",
+    "z": "54afbd1522f00d3e",
+    "name": "Set topic: hr",
+    "func": "msg.topic = \"hr\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "e27fd131007f13df"
+      ]
+    ]
+  },
+  {
+    "id": "3ba14429744df9e5",
+    "type": "system-event-node",
+    "z": "54afbd1522f00d3e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "heartRateAlert",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/patientmonitor\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The unique identifier of the patient whose heart rate triggered the alert\"}, \"heartRate\": {\"type\": \"number\", \"description\": \"The patient's current heart rate in beats per minute\"}, \"threshold\": {\"type\": \"number\", \"description\": \"The safe heart rate threshold that was exceeded\"}}}, \"description\": \"Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading\", \"title\": \"Heart Rate Alert\", \"event\": \"heartRateAlert\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "e3bc993370b4d41d"
+      ]
+    ]
+  },
+  {
+    "id": "b230f1d55d5d26a5",
+    "type": "function",
+    "z": "54afbd1522f00d3e",
+    "name": "Set topic: bp",
+    "func": "msg.topic = \"bp\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 440,
+    "wires": [
+      [
+        "e27fd131007f13df"
+      ]
+    ]
+  },
+  {
+    "id": "67f812c83f34a810",
+    "type": "system-event-node",
+    "z": "54afbd1522f00d3e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "bloodPressureAlert",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/patientmonitor\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The unique identifier of the patient whose blood pressure triggered the alert\"}, \"systolic\": {\"type\": \"number\", \"description\": \"The systolic blood pressure reading in mmHg\"}, \"diastolic\": {\"type\": \"number\", \"description\": \"The diastolic blood pressure reading in mmHg\"}}}, \"description\": \"Fires when a patient's blood pressure reading in a standard ward reaches a dangerously high or low level\", \"title\": \"Blood Pressure Alert\", \"event\": \"bloodPressureAlert\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 440,
+    "wires": [
+      [
+        "b230f1d55d5d26a5"
+      ]
+    ]
+  }
+]

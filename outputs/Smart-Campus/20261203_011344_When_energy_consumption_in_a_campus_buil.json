@@ -1,0 +1,173 @@
+{
+  "query": "When energy consumption in a campus building exceeds its allowed limit, turn off that building's HVAC to bring usage back under control.",
+  "timestamp": "2026-12-03T01:13:25.704925",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Campus",
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "AccessControl",
+        "SecuritySystem",
+        "AirQualitySensor",
+        "EnvironmentSensor",
+        "WaterSensor",
+        "EnergySensor",
+        "HVAC",
+        "ElevatorSystem",
+        "WiFiSystem",
+        "LectureRoom",
+        "SmartDisplay",
+        "LibrarySystem",
+        "ParkingSystem",
+        "PrintingSystem",
+        "CafeteriaPOS",
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "EnergySensor.highConsumption [OUTPUTS: building: string, level: number, threshold: number] - Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault",
+        "EnergyMonitor.energyThresholdExceeded [OUTPUTS: building: string, usageLevel: number, threshold: number] - Notifies when energy usage in a public building has exceeded the allowed threshold, reporting the current usage level",
+        "LectureRoom.roomVacated [OUTPUTS: roomId: string] - Fires when a lecture room becomes empty after students and staff have left, allowing lights and HVAC to be switched off",
+        "WiFiSystem.networkCongestion [OUTPUTS: zone: string, utilizationPercent: number] - Fires when the campus Wi-Fi in a zone is overloaded and network utilization has exceeded the safe threshold, degrading connection quality for students and staff",
+        "EnvironmentSensor.humidityAlert [OUTPUTS: building: string, room: string, humidity: number] - Fires when the humidity level in a campus room or office exceeds the comfortable range, which can affect equipment and occupant wellbeing",
+        "AccessControl.unauthorizedAccess [OUTPUTS: location: string, badgeId: string, timestamp: string] - Fires when a person attempts to enter a campus building or restricted laboratory without a valid student or staff badge",
+        "EnvironmentSensor.temperatureAlert [OUTPUTS: building: string, room: string, temperature: number] - Fires when the temperature in a campus lecture room or office rises above or falls below the comfortable working range",
+        "AirQualitySensor.pollutionAlert [OUTPUTS: level: number, location: string, pollutant: string] - Fires when outdoor air pollution or CO2 levels on campus grounds exceed safe limits, reporting the pollutant type and affected area",
+        "WaterSensor.highFlowDetected [OUTPUTS: location: string, flowRate: number] - Fires when water consumption in a campus building is abnormally high over a period of time, suggesting a running tap or undetected pipe fault",
+        "SecuritySystem.intruderDetected [OUTPUTS: location: string, timestamp: string] - Fires when the campus security system detects an unauthorized person in a restricted area of the university",
+        "EnergyMonitor.powerOutageDetected [OUTPUTS: location: string, time: number] - Notifies when a power outage has been detected, reporting the location and how long the outage has lasted",
+        "CafeteriaPOS.rushHour [OUTPUTS: currentCount: number, capacity: number] - Fires when the number of students in the cafeteria exceeds the comfortable service capacity, indicating a busy period that may require additional staff or queue management"
+      ],
+      "actions": [
+        "HVAC.turnOff [PARAMS: value: string] - Turns off the HVAC system for a campus building when it is no longer occupied",
+        "HVAC.turnOn [PARAMS: value: string] - Turns on the HVAC system for a campus building, for example when a lecture room becomes occupied",
+        "HVAC.setVentilation [PARAMS: building: string, level: string] - Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises",
+        "HVAC.setTemperature [PARAMS: building: string, target: number] - Sets the target temperature for the central heating and cooling system of a campus building",
+        "ElevatorSystem.disableElevator [PARAMS: value: string] - Takes a faulty campus elevator out of service so that students and staff cannot use it until it is repaired",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "SecuritySystem.lockCampus [PARAMS: value: string] - Triggers a lockdown of a specified campus zone, locking all access points to contain a serious security incident",
+        "AccessControl.lockDoor [PARAMS: value: string] - Locks a specific campus building entrance or laboratory door to prevent unauthorized entry",
+        "AccessControl.unlockDoor [PARAMS: value: string] - Unlocks a specific campus building entrance or laboratory door to allow authorized access",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "StreetLight.turnOff [PARAMS: value: string] - Turns off a specific street light, for example during daytime hours to save energy",
+        "WiFiSystem.prioritiseTraffic [PARAMS: zone: string, priority: string] - Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested",
+        "WiFiSystem.broadcastMessage [PARAMS: value: string] - Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure",
+        "ElevatorSystem.enableElevator [PARAMS: value: string] - Returns a campus elevator to service after it has been inspected and repaired",
+        "SmartDisplay.clearDisplay [PARAMS: value: string] - Clears the current message from a campus announcement board and returns it to idle mode",
+        "SmartDisplay.showAnnouncement [PARAMS: message: string, location: string] - Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "ParkingSystem.updateDisplay [PARAMS: availableSpaces: number, zone: string] - Updates the electronic sign at the campus car park entrance to show the current number of available spaces in a zone",
+        "LectureRoom.adjustLighting [PARAMS: roomId: string, level: number] - Sets the lighting level in a lecture room to a specified brightness, for example brightening when students arrive or dimming for a presentation",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "ParkingSystem.closeBarrier [PARAMS: value: string] - Lowers the entry barrier at a car park zone to prevent more vehicles from entering when the zone is full",
+        "SecuritySystem.alertSecurity [PARAMS: type: string, location: string] - Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "TrafficController.optimiseLightTimings - Automatically recalculates and applies optimal traffic light timings across the affected area to alleviate congestion"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: EnergySensor.highConsumption [OUTPUTS: building: string, level: number, threshold: number]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. HVAC.turnOff [PARAMS: value={{event.building}}]\nDATA_FLOW:\n- event.building -> HVAC.turnOff.value\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "EnergySensor",
+        "HVAC"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "EnergySensor": "retrieved",
+      "HVAC": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 4
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "57aecbfc331e0551",
+      "type": "tab",
+      "label": "High Consumption HVAC Turn Off",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "df027c28221fae61",
+      "type": "system-action-node",
+      "z": "57aecbfc331e0551",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "turnOff",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {}, \"description\": \"Turns off the HVAC system for a campus building when it is no longer occupied\", \"title\": \"Turn Off\", \"action\": \"turnOff\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "8745466f648f01fc",
+      "type": "function",
+      "z": "57aecbfc331e0551",
+      "name": "Extract building for turnOff",
+      "func": "msg.payload = msg.payload.building;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "df027c28221fae61"
+        ]
+      ]
+    },
+    {
+      "id": "3152db326d02148e",
+      "type": "system-event-node",
+      "z": "57aecbfc331e0551",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "highConsumption",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/energysensor\", \"output\": {\"type\": \"object\", \"properties\": {\"building\": {\"type\": \"string\", \"description\": \"The campus building where high energy consumption was detected\"}, \"level\": {\"type\": \"number\", \"description\": \"The current energy consumption level in kilowatts\"}, \"threshold\": {\"type\": \"number\", \"description\": \"The maximum allowed energy consumption level in kilowatts\"}}}, \"description\": \"Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault\", \"title\": \"High Energy Consumption\", \"event\": \"highConsumption\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "8745466f648f01fc"
+        ]
+      ]
+    }
+  ]
+}

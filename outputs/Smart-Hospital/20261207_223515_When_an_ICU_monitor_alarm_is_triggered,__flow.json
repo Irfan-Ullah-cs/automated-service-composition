@@ -1,0 +1,170 @@
+[
+  {
+    "id": "9e98d4cba725a792",
+    "type": "tab",
+    "label": "ICU Alarm Triggered Exclusive Switch",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "ea063c784cae76da",
+    "type": "system-action-node",
+    "z": "9e98d4cba725a792",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "pageDoctor",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "3af0194c632897b8",
+    "type": "function",
+    "z": "9e98d4cba725a792",
+    "name": "Build pageDoctor params",
+    "func": "msg.payload = {\n  urgency: \"life-threatening\",\n  location: \"ICU\",\n  message: msg.payload.type\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 80,
+    "wires": [
+      [
+        "ea063c784cae76da"
+      ]
+    ]
+  },
+  {
+    "id": "3cd4b6a37482a5a4",
+    "type": "system-action-node",
+    "z": "9e98d4cba725a792",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertNurse",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/nursestation\", \"params\": {\"type\": \"string\", \"patientId\": \"string\", \"ward\": \"string\"}, \"description\": \"Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event\", \"title\": \"Alert Nurse\", \"action\": \"alertNurse\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "34b8391aff5c74af",
+    "type": "function",
+    "z": "9e98d4cba725a792",
+    "name": "Build alertNurse params (life-threatening)",
+    "func": "msg.payload = {\n  type: msg.payload.type,\n  patientId: msg.payload.patientId,\n  ward: \"ICU\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 160,
+    "wires": [
+      [
+        "3cd4b6a37482a5a4"
+      ]
+    ]
+  },
+  {
+    "id": "162e3e37b9c0f3a8",
+    "type": "system-action-node",
+    "z": "9e98d4cba725a792",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertNurse",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/nursestation\", \"params\": {\"type\": \"string\", \"patientId\": \"string\", \"ward\": \"string\"}, \"description\": \"Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event\", \"title\": \"Alert Nurse\", \"action\": \"alertNurse\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c0009fdf3b246f29",
+    "type": "function",
+    "z": "9e98d4cba725a792",
+    "name": "Build alertNurse params (non-life-threatening)",
+    "func": "msg.payload = {\n  type: msg.payload.type,\n  patientId: msg.payload.patientId,\n  ward: \"ICU\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 240,
+    "wires": [
+      [
+        "162e3e37b9c0f3a8"
+      ]
+    ]
+  },
+  {
+    "id": "25a1db0cda117217",
+    "type": "switch",
+    "z": "9e98d4cba725a792",
+    "name": "",
+    "property": "payload.severity",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "life-threatening",
+        "vt": "str"
+      },
+      {
+        "t": "neq",
+        "v": "life-threatening",
+        "vt": "str"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2,
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "3af0194c632897b8",
+        "34b8391aff5c74af"
+      ],
+      [
+        "c0009fdf3b246f29"
+      ]
+    ]
+  },
+  {
+    "id": "23eefbcd4f88dd98",
+    "type": "system-event-node",
+    "z": "9e98d4cba725a792",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "alarmTriggered",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/icumonitor\", \"output\": {\"type\": \"object\", \"properties\": {\"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the ICU patient whose vitals triggered the alarm\"}, \"type\": {\"type\": \"string\", \"description\": \"The type of vital sign that triggered the alarm, for example heart rate, oxygen level, or blood pressure\"}, \"severity\": {\"type\": \"string\", \"description\": \"The severity of the alarm: warning, critical, or life-threatening\"}}}, \"description\": \"Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response\", \"title\": \"ICU Alarm Triggered\", \"event\": \"alarmTriggered\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "25a1db0cda117217"
+      ]
+    ]
+  }
+]

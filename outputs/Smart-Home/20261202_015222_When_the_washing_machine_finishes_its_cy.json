@@ -1,0 +1,136 @@
+{
+  "query": "When the washing machine finishes its cycle, announce through the speaker which programme completed.",
+  "timestamp": "2026-12-02T01:52:06.122041",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartHome"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "DoorLock",
+        "SecurityCamera",
+        "HomeAlarm",
+        "SmokeDetector",
+        "Thermostat",
+        "AirConditioner",
+        "WindowSensor",
+        "SmartLight",
+        "WashingMachine",
+        "SmartPlug",
+        "SmartTV",
+        "Speaker",
+        "DoorBell",
+        "GarageDoor",
+        "MotionSensor"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "WashingMachine.cycleComplete [OUTPUTS: programme: string, duration: number] - Fires when the washing machine finishes its cycle and the laundry is ready to be collected",
+        "WashingMachine.waterLeak - Fires when the washing machine detects water leaking underneath it, indicating a possible fault",
+        "Speaker.playbackStarted [OUTPUTS: content: string] - Fires when the speaker begins playing audio content",
+        "DoorLock.doorOpened [OUTPUTS: method: string] - Fires when the front door is opened, reporting whether it was opened by key, app, or voice command",
+        "GarageDoor.doorOpened [OUTPUTS: openedBy: string] - Fires when the garage door is opened, reporting how it was opened",
+        "Thermostat.temperatureAlert [OUTPUTS: currentTemperature: number, threshold: number] - Fires when the home temperature rises above or drops below the acceptable comfort range, reporting the current reading and the threshold that was crossed"
+      ],
+      "actions": [
+        "WashingMachine.startCycle [PARAMS: programme: string, temperature: number] - Starts a washing cycle with a chosen programme and water temperature",
+        "Speaker.announce [PARAMS: value: string] - Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle",
+        "Speaker.play [PARAMS: value: string] - Starts playing an audio source such as music, a radio station, or an alarm sound",
+        "Speaker.setVolume [PARAMS: value: number] - Sets the speaker output volume as a percentage from 0 which is muted to 100 which is maximum",
+        "HomeAlarm.disarm - Disarms the home alarm system, for example when the homeowner arrives back",
+        "Speaker.stop - Stops any audio currently playing through the speaker",
+        "HomeAlarm.arm [PARAMS: value: string] - Arms the home intruder alarm system in the specified mode: away mode for when the home is empty, home mode for when occupants are inside, or night mode for sleeping hours",
+        "DoorBell.playRingtone [PARAMS: value: string] - Plays a chosen ringtone through the doorbell speaker when a visitor arrives",
+        "GarageDoor.open - Opens the garage door remotely, for example when the homeowner arrives home",
+        "Thermostat.setTargetTemperature [PARAMS: value: number] - Sets the desired temperature for the home heating system to reach and maintain",
+        "SmokeDetector.silenceAlarm - Silences the smoke detector alarm sound after it has been acknowledged by the homeowner",
+        "GarageDoor.close - Closes the garage door remotely"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: WashingMachine.cycleComplete [OUTPUTS: programme: string, duration: number]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. Speaker.announce [PARAMS: value={{event.programme}}]\nDATA_FLOW:\n- event.programme -> Speaker.announce.value\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "Speaker",
+        "WashingMachine"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "Speaker": "retrieved",
+      "WashingMachine": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 4
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "0d906a38227c3238",
+      "type": "tab",
+      "label": "Washing Machine Cycle Complete Announce",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "be33bf44b1468d48",
+      "type": "system-action-node",
+      "z": "0d906a38227c3238",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "announce",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle\", \"title\": \"Announce\", \"action\": \"announce\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "ba1d22599f15d31b",
+      "type": "function",
+      "z": "0d906a38227c3238",
+      "name": "Extract programme for announce",
+      "func": "msg.payload = msg.payload.programme;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "be33bf44b1468d48"
+        ]
+      ]
+    },
+    {
+      "id": "8de319c214ca9019",
+      "type": "system-event-node",
+      "z": "0d906a38227c3238",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "cycleComplete",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/washingmachine\", \"output\": {\"type\": \"object\", \"properties\": {\"programme\": {\"type\": \"string\", \"description\": \"The name of the programme that was completed\"}, \"duration\": {\"type\": \"number\", \"description\": \"How long the cycle took in minutes\"}}}, \"description\": \"Fires when the washing machine finishes its cycle and the laundry is ready to be collected\", \"title\": \"Cycle Complete\", \"event\": \"cycleComplete\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "ba1d22599f15d31b"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "query": "When someone attempts unauthorized access at a restricted hospital door, lock the door down.",
+  "timestamp": "2026-12-07T22:16:12.487031",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Hospital",
+        "SmartHome"
+      ]
+    },
+    "2_candidates": {
+      "count": 30,
+      "things": [
+        "PatientMonitor",
+        "ICUMonitor",
+        "MedicationDispenser",
+        "EmergencyCall",
+        "AmbulanceDispatch",
+        "EmergencyRoom",
+        "NurseStation",
+        "DoctorPager",
+        "StaffLocator",
+        "LabSystem",
+        "MRIScanner",
+        "PharmacySystem",
+        "HospitalDoor",
+        "EquipmentTracker",
+        "WaitingRoom",
+        "DoorLock",
+        "SecurityCamera",
+        "HomeAlarm",
+        "SmokeDetector",
+        "Thermostat",
+        "AirConditioner",
+        "WindowSensor",
+        "SmartLight",
+        "WashingMachine",
+        "SmartPlug",
+        "SmartTV",
+        "Speaker",
+        "DoorBell",
+        "GarageDoor",
+        "MotionSensor"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "HospitalDoor.unauthorizedAccess [OUTPUTS: location: string, badgeId: string] - Fires when someone attempts to enter a restricted hospital area without a valid staff badge or authorization",
+        "DoorLock.unauthorizedAccess [OUTPUTS: attempts: number] - Fires when repeated failed attempts to unlock the front door are detected, indicating a possible break-in attempt",
+        "GarageDoor.doorLeftOpen [OUTPUTS: duration: number] - Fires when the garage door has been left open for longer than expected, as a security and safety reminder to the homeowner",
+        "DoorLock.doorOpened [OUTPUTS: method: string] - Fires when the front door is opened, reporting whether it was opened by key, app, or voice command",
+        "EmergencyRoom.overcrowded [OUTPUTS: currentCount: number, capacity: number] - Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients",
+        "GarageDoor.doorOpened [OUTPUTS: openedBy: string] - Fires when the garage door is opened, reporting how it was opened",
+        "DoorBell.buttonPressed - Fires when a visitor presses the doorbell button at the front door",
+        "SecurityCamera.intruderDetected [OUTPUTS: location: string, timestamp: string] - Fires when the camera video analysis identifies an unknown person in a restricted area or at an unexpected time of night",
+        "WaitingRoom.capacityExceeded [OUTPUTS: currentCount: number, capacity: number] - Fires when the number of patients in the waiting room exceeds the maximum safe capacity, indicating the area is overcrowded",
+        "ICUMonitor.alarmTriggered [OUTPUTS: patientId: string, type: string, severity: string] - Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response",
+        "HomeAlarm.alarmTriggered [OUTPUTS: zone: string, type: string] - Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached",
+        "PatientMonitor.bloodPressureAlert [OUTPUTS: patientId: string, systolic: number, diastolic: number] - Fires when a patient's blood pressure reading in a standard ward reaches a dangerously high or low level"
+      ],
+      "actions": [
+        "HospitalDoor.lockDown - Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency",
+        "HospitalDoor.unlock - Unlocks a restricted hospital door to allow authorized personnel or patient access",
+        "DoorLock.unlock - Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected",
+        "DoorLock.lock - Locks the smart front door lock remotely",
+        "GarageDoor.open - Opens the garage door remotely, for example when the homeowner arrives home",
+        "GarageDoor.close - Closes the garage door remotely",
+        "HomeAlarm.disarm - Disarms the home alarm system, for example when the homeowner arrives back",
+        "HomeAlarm.arm [PARAMS: value: string] - Arms the home intruder alarm system in the specified mode: away mode for when the home is empty, home mode for when occupants are inside, or night mode for sleeping hours",
+        "ICUMonitor.silenceAlarm - Silences the ICU monitor alarm sound after it has been acknowledged by medical staff",
+        "EmergencyRoom.prepareForArrival [PARAMS: patientCount: number, condition: string] - Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition",
+        "NurseStation.alertNurse [PARAMS: type: string, patientId: string, ward: string] - Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event",
+        "HomeAlarm.triggerAlert [PARAMS: value: string] - Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device",
+        "EmergencyRoom.alertERTeam [PARAMS: type: string, urgency: string] - Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding",
+        "AirConditioner.turnOff - Turns off the air conditioning unit, for example when a window is opened or when the room is empty",
+        "StaffLocator.locateStaff [PARAMS: value: string] - Triggers the staff tracking system to find the current location of a specific staff member within the hospital",
+        "SmokeDetector.silenceAlarm - Silences the smoke detector alarm sound after it has been acknowledged by the homeowner",
+        "MedicationDispenser.dispenseMedication [PARAMS: patientId: string, medication: string, dosage: number] - Commands the bedside automated dispenser to release a specific medication dose for a patient",
+        "DoctorPager.pageDoctor [PARAMS: urgency: string, location: string, message: string] - Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location",
+        "SecurityCamera.stopRecording - Stops the current video recording on the security camera",
+        "PharmacySystem.orderMedication [PARAMS: medication: string, quantity: number, ward: string] - Places an order with the central pharmacy to prepare and deliver medication to a hospital ward",
+        "Speaker.stop - Stops any audio currently playing through the speaker",
+        "SmartPlug.turnOff - Cuts power to the device connected to the smart plug, for example to switch off appliances automatically when leaving the home",
+        "SecurityCamera.startRecording - Starts recording video footage from the security camera",
+        "AmbulanceDispatch.dispatchAmbulance [PARAMS: location: string, urgency: string] - Dispatches an ambulance to a specified location with a given urgency level"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: HospitalDoor.unauthorizedAccess [OUTPUTS: location: string, badgeId: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. HospitalDoor.lockDown\nDATA_FLOW: none\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "HospitalDoor"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "HospitalDoor": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 3
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "9be34fae015e7cfc",
+      "type": "tab",
+      "label": "Hospital Door Unauthorized Access Lock Down",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "94a2c03b65f88164",
+      "type": "system-action-node",
+      "z": "9be34fae015e7cfc",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "lockDown",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/hospitaldoor\", \"params\": {}, \"description\": \"Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency\", \"title\": \"Lock Down\", \"action\": \"lockDown\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "8952d7e0aada8e80",
+      "type": "system-event-node",
+      "z": "9be34fae015e7cfc",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "unauthorizedAccess",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/hospitaldoor\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The door or restricted area where the unauthorized access was attempted\"}, \"badgeId\": {\"type\": \"string\", \"description\": \"The badge identifier used in the failed access attempt\"}}}, \"description\": \"Fires when someone attempts to enter a restricted hospital area without a valid staff badge or authorization\", \"title\": \"Unauthorized Access Attempt\", \"event\": \"unauthorizedAccess\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "94a2c03b65f88164"
+        ]
+      ]
+    }
+  ]
+}

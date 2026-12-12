@@ -1,0 +1,113 @@
+[
+  {
+    "id": "959835e32ac3ce86",
+    "type": "tab",
+    "label": "SmartPlug Overload Turn Off and Alert",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "b7af345647f850b0",
+    "type": "system-action-node",
+    "z": "959835e32ac3ce86",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "turnOff",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartplug\", \"params\": {}, \"description\": \"Cuts power to the device connected to the smart plug, for example to switch off appliances automatically when leaving the home\", \"title\": \"Turn Off\", \"action\": \"turnOff\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 330,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f5621bffae65f76d",
+    "type": "system-action-node",
+    "z": "959835e32ac3ce86",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "triggerAlert",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/homealarm\", \"params\": {}, \"description\": \"Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device\", \"title\": \"Trigger Alert\", \"action\": \"triggerAlert\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "858cb238a83e76ef",
+    "type": "change",
+    "z": "959835e32ac3ce86",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "power overload detected",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 530,
+    "y": 160,
+    "wires": [
+      [
+        "f5621bffae65f76d"
+      ]
+    ]
+  },
+  {
+    "id": "eeae599ae6588db2",
+    "type": "switch",
+    "z": "959835e32ac3ce86",
+    "name": "",
+    "property": "payload.currentPower",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "3000",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "858cb238a83e76ef"
+      ]
+    ]
+  },
+  {
+    "id": "82a8f4cf7eced5bf",
+    "type": "system-event-node",
+    "z": "959835e32ac3ce86",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "overloadDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/smartplug\", \"output\": {\"type\": \"object\", \"properties\": {\"currentPower\": {\"type\": \"number\", \"description\": \"The current power draw of the connected device in watts\"}, \"threshold\": {\"type\": \"number\", \"description\": \"The maximum safe power draw threshold in watts\"}}}, \"description\": \"Fires when the connected device draws more electrical power than the safe limit, indicating a possible fault or unsafe appliance\", \"title\": \"Power Overload Detected\", \"event\": \"overloadDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "b7af345647f850b0",
+        "eeae599ae6588db2"
+      ]
+    ]
+  }
+]

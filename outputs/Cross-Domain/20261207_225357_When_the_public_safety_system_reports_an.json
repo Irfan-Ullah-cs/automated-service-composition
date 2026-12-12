@@ -1,0 +1,237 @@
+{
+  "query": "When the public safety system reports an accident, dispatch a hospital ambulance to the scene and warn nearby drivers.",
+  "timestamp": "2026-12-07T22:53:35.361223",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartCity",
+        "Hospital"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice",
+        "PatientMonitor",
+        "ICUMonitor",
+        "MedicationDispenser",
+        "EmergencyCall",
+        "AmbulanceDispatch",
+        "EmergencyRoom",
+        "NurseStation",
+        "DoctorPager",
+        "StaffLocator",
+        "LabSystem",
+        "MRIScanner",
+        "PharmacySystem",
+        "HospitalDoor",
+        "EquipmentTracker",
+        "WaitingRoom"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "AmbulanceDispatch.ambulanceDispatched [OUTPUTS: vehicleId: string, estimatedArrival: number] - Fires when an ambulance has been dispatched and is en route to a patient, reporting the vehicle and expected arrival time",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "EmergencyCall.emergencyPressed [OUTPUTS: location: string, patientId: string] - Fires when a patient presses the bedside emergency call button to request immediate assistance",
+        "EmergencyRoom.overcrowded [OUTPUTS: currentCount: number, capacity: number] - Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic",
+        "EquipmentTracker.equipmentNotFound [OUTPUTS: itemId: string, lastSeen: string] - Fires when a critical medical device cannot be located in the hospital, reporting where it was last seen",
+        "PatientMonitor.bloodPressureAlert [OUTPUTS: patientId: string, systolic: number, diastolic: number] - Fires when a patient's blood pressure reading in a standard ward reaches a dangerously high or low level",
+        "PatientMonitor.heartRateAlert [OUTPUTS: patientId: string, heartRate: number, threshold: number] - Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading",
+        "StaffLocator.staffLocated [OUTPUTS: staffId: string, location: string] - Fires when the tracking system has found the current position of a staff member in the hospital",
+        "ICUMonitor.alarmTriggered [OUTPUTS: patientId: string, type: string, severity: string] - Fires when an ICU patient's vital signs cross a critical threshold, requiring immediate medical response",
+        "CCTVSystem.unusualActivityDetected [OUTPUTS: location: string, details: string] - Fires when CCTV cameras monitoring a public area detect unusual or suspicious activity that requires review by law enforcement"
+      ],
+      "actions": [
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "AmbulanceDispatch.dispatchAmbulance [PARAMS: location: string, urgency: string] - Dispatches an ambulance to a specified location with a given urgency level",
+        "EmergencyRoom.alertERTeam [PARAMS: type: string, urgency: string] - Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding",
+        "EmergencyRoom.prepareForArrival [PARAMS: patientCount: number, condition: string] - Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "Vehicle.notifyVehicle [PARAMS: type: string, details: string] - Sends a traffic or route update to vehicle drivers and their navigation systems",
+        "NurseStation.alertNurse [PARAMS: type: string, patientId: string, ward: string] - Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "HospitalDoor.lockDown - Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency",
+        "StaffLocator.locateStaff [PARAMS: value: string] - Triggers the staff tracking system to find the current location of a specific staff member within the hospital",
+        "DoctorPager.pageDoctor [PARAMS: urgency: string, location: string, message: string] - Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location",
+        "HospitalDoor.unlock - Unlocks a restricted hospital door to allow authorized personnel or patient access",
+        "PharmacySystem.orderMedication [PARAMS: medication: string, quantity: number, ward: string] - Places an order with the central pharmacy to prepare and deliver medication to a hospital ward",
+        "ICUMonitor.silenceAlarm - Silences the ICU monitor alarm sound after it has been acknowledged by medical staff",
+        "WasteDepartment.arrangeWastePickup [PARAMS: value: string] - Notifies the waste management department to dispatch a collection vehicle to a full public bin for pickup",
+        "MedicationDispenser.dispenseMedication [PARAMS: patientId: string, medication: string, dosage: number] - Commands the bedside automated dispenser to release a specific medication dose for a patient",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "WaitingRoom.displayWaitTime [PARAMS: value: number] - Updates the waiting room display board to show patients the current estimated waiting time in minutes",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "StreetLight.setDimLevel [PARAMS: lightId: string, level: number] - Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours",
+        "MRIScanner.scheduleScan [PARAMS: patientId: string, scanType: string, urgency: string] - Books an MRI scan for a patient with a specified scan type and urgency level"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. AmbulanceDispatch.dispatchAmbulance [PARAMS: location={{event.location}}, urgency=\"high\"]\n2. Vehicle.notifyVehicle [PARAMS: type=\"emergency\", details={{event.location}}]\nDATA_FLOW:\n- event.location -> AmbulanceDispatch.dispatchAmbulance.location\n- event.location -> Vehicle.notifyVehicle.details\nCONDITIONS:\n- event.type == accident -> AmbulanceDispatch.dispatchAmbulance\n- event.type == accident -> Vehicle.notifyVehicle",
+    "5_things_used": {
+      "things": [
+        "AmbulanceDispatch",
+        "PublicSafetySystem",
+        "Vehicle"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "AmbulanceDispatch": "retrieved",
+      "PublicSafetySystem": "retrieved",
+      "Vehicle": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 7
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "1cbe82d9109e4b6b",
+      "type": "tab",
+      "label": "Safety Alert Dispatch and Notify",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "4851b5a5d26e4e69",
+      "type": "system-action-node",
+      "z": "1cbe82d9109e4b6b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "dispatchAmbulance",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/ambulancedispatch\", \"params\": {\"location\": \"string\", \"urgency\": \"string\"}, \"description\": \"Dispatches an ambulance to a specified location with a given urgency level\", \"title\": \"Dispatch Ambulance\", \"action\": \"dispatchAmbulance\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "1c83c53507a4ee74",
+      "type": "function",
+      "z": "1cbe82d9109e4b6b",
+      "name": "Build dispatchAmbulance params",
+      "func": "msg.payload = {\n  location: msg.payload.location,\n  urgency: \"high\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 530,
+      "y": 80,
+      "wires": [
+        [
+          "4851b5a5d26e4e69"
+        ]
+      ]
+    },
+    {
+      "id": "efdf00f6abcd0df9",
+      "type": "system-action-node",
+      "z": "1cbe82d9109e4b6b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "notifyVehicle",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/vehicle\", \"params\": {\"type\": \"string\", \"details\": \"string\"}, \"description\": \"Sends a traffic or route update to vehicle drivers and their navigation systems\", \"title\": \"Notify Vehicle\", \"action\": \"notifyVehicle\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "dd85adf7b0570de8",
+      "type": "function",
+      "z": "1cbe82d9109e4b6b",
+      "name": "Build notifyVehicle params",
+      "func": "msg.payload = {\n  type: \"emergency\",\n  details: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 530,
+      "y": 160,
+      "wires": [
+        [
+          "efdf00f6abcd0df9"
+        ]
+      ]
+    },
+    {
+      "id": "f0a3e91cfc178d43",
+      "type": "switch",
+      "z": "1cbe82d9109e4b6b",
+      "name": "",
+      "property": "payload.type",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "eq",
+          "v": "accident",
+          "vt": "str"
+        }
+      ],
+      "checkall": "true",
+      "repair": false,
+      "outputs": 1,
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "1c83c53507a4ee74",
+          "dd85adf7b0570de8"
+        ]
+      ]
+    },
+    {
+      "id": "8072b230902b1eb1",
+      "type": "system-event-node",
+      "z": "1cbe82d9109e4b6b",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "safetyAlert",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/publicsafetysystem\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The location in the city where the safety incident occurred\"}, \"type\": {\"type\": \"string\", \"description\": \"The category of the safety incident, for example assault, accident, or disturbance\"}}}, \"description\": \"Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond\", \"title\": \"Safety Alert\", \"event\": \"safetyAlert\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "f0a3e91cfc178d43"
+        ]
+      ]
+    }
+  ]
+}

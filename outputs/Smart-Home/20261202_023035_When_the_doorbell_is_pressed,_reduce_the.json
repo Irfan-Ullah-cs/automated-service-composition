@@ -1,0 +1,208 @@
+{
+  "query": "When the doorbell is pressed, reduce the TV volume to 20, turn on the smart light, and announce through the speaker that there is a visitor at the door.",
+  "timestamp": "2026-12-02T02:30:14.393161",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartHome"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "DoorLock",
+        "SecurityCamera",
+        "HomeAlarm",
+        "SmokeDetector",
+        "Thermostat",
+        "AirConditioner",
+        "WindowSensor",
+        "SmartLight",
+        "WashingMachine",
+        "SmartPlug",
+        "SmartTV",
+        "Speaker",
+        "DoorBell",
+        "GarageDoor",
+        "MotionSensor"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "DoorBell.buttonPressed - Fires when a visitor presses the doorbell button at the front door",
+        "SmartTV.turnedOn - Fires when the television is switched on",
+        "DoorLock.doorOpened [OUTPUTS: method: string] - Fires when the front door is opened, reporting whether it was opened by key, app, or voice command",
+        "GarageDoor.doorLeftOpen [OUTPUTS: duration: number] - Fires when the garage door has been left open for longer than expected, as a security and safety reminder to the homeowner",
+        "DoorLock.unauthorizedAccess [OUTPUTS: attempts: number] - Fires when repeated failed attempts to unlock the front door are detected, indicating a possible break-in attempt",
+        "MotionSensor.motionDetected [OUTPUTS: zone: string] - Fires when the passive infrared sensor detects a person moving inside a room or zone of the home"
+      ],
+      "actions": [
+        "SmartTV.setVolume [PARAMS: value: number] - Adjusts the television audio volume, for example to reduce it when the doorbell rings or a visitor arrives",
+        "DoorBell.playRingtone [PARAMS: value: string] - Plays a chosen ringtone through the doorbell speaker when a visitor arrives",
+        "SmartTV.turnOn - Turns on the smart television",
+        "SmartTV.turnOff - Turns off the smart television",
+        "DoorLock.lock - Locks the smart front door lock remotely",
+        "SmartLight.turnOn - Turns on the smart light",
+        "Speaker.announce [PARAMS: value: string] - Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle",
+        "SmartLight.turnOff - Turns off the smart light",
+        "SmartTV.setChannel [PARAMS: value: number] - Changes the television to a specific channel number",
+        "GarageDoor.open - Opens the garage door remotely, for example when the homeowner arrives home",
+        "GarageDoor.close - Closes the garage door remotely",
+        "DoorLock.unlock - Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: DoorBell.buttonPressed\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. SmartTV.setVolume [PARAMS: value=20]\n2. SmartLight.turnOn\n3. Speaker.announce [PARAMS: value=\"There is a visitor at the door\"]\nDATA_FLOW: none\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "DoorBell",
+        "SmartLight",
+        "SmartTV",
+        "Speaker"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "DoorBell": "retrieved",
+      "SmartLight": "retrieved",
+      "SmartTV": "retrieved",
+      "Speaker": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 7
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "d2d47861792c4368",
+      "type": "tab",
+      "label": "DoorBell Button Pressed Actions",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "37ae7ab6fb477c65",
+      "type": "system-action-node",
+      "z": "d2d47861792c4368",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "setVolume",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/smarttv\", \"params\": {}, \"description\": \"Adjusts the television audio volume, for example to reduce it when the doorbell rings or a visitor arrives\", \"title\": \"Set Volume\", \"action\": \"setVolume\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "7be98a762776ac51",
+      "type": "change",
+      "z": "d2d47861792c4368",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "20",
+          "tot": "num"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "37ae7ab6fb477c65"
+        ]
+      ]
+    },
+    {
+      "id": "5949af7e87e09b47",
+      "type": "system-action-node",
+      "z": "d2d47861792c4368",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "turnOn",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/smartlight\", \"params\": {}, \"description\": \"Turns on the smart light\", \"title\": \"Turn On\", \"action\": \"turnOn\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "95cf17e8d6f0fa45",
+      "type": "system-action-node",
+      "z": "d2d47861792c4368",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "announce",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle\", \"title\": \"Announce\", \"action\": \"announce\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 240,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "ed67bb83b70bd378",
+      "type": "change",
+      "z": "d2d47861792c4368",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "There is a visitor at the door",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 330,
+      "y": 240,
+      "wires": [
+        [
+          "95cf17e8d6f0fa45"
+        ]
+      ]
+    },
+    {
+      "id": "f427fdbe35e62edd",
+      "type": "system-event-node",
+      "z": "d2d47861792c4368",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "buttonPressed",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/doorbell\", \"output\": {}, \"description\": \"Fires when a visitor presses the doorbell button at the front door\", \"title\": \"Button Pressed\", \"event\": \"buttonPressed\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "7be98a762776ac51",
+          "5949af7e87e09b47",
+          "ed67bb83b70bd378"
+        ]
+      ]
+    }
+  ]
+}

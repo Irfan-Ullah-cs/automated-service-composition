@@ -1,0 +1,222 @@
+{
+  "query": "When a power overload is detected on a smart plug, immediately cut its power. If the current draw exceeds 3000 watts, also trigger the home alarm.",
+  "timestamp": "2026-12-02T02:37:29.399429",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartHome",
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "DoorLock",
+        "SecurityCamera",
+        "HomeAlarm",
+        "SmokeDetector",
+        "Thermostat",
+        "AirConditioner",
+        "WindowSensor",
+        "SmartLight",
+        "WashingMachine",
+        "SmartPlug",
+        "SmartTV",
+        "Speaker",
+        "DoorBell",
+        "GarageDoor",
+        "MotionSensor",
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "SmartPlug.overloadDetected [OUTPUTS: currentPower: number, threshold: number] - Fires when the connected device draws more electrical power than the safe limit, indicating a possible fault or unsafe appliance",
+        "EnergyMonitor.powerOutageDetected [OUTPUTS: location: string, time: number] - Notifies when a power outage has been detected, reporting the location and how long the outage has lasted",
+        "EnergyMonitor.energyThresholdExceeded [OUTPUTS: building: string, usageLevel: number, threshold: number] - Notifies when energy usage in a public building has exceeded the allowed threshold, reporting the current usage level",
+        "SmartTV.turnedOn - Fires when the television is switched on",
+        "HomeAlarm.alarmTriggered [OUTPUTS: zone: string, type: string] - Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached",
+        "TrafficLight.redLight - Fires when the traffic light changes to red, used to trigger pedestrian crossing activation or other red-light dependent automations",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "TrafficLight.greenLight - Fires when the traffic light changes to green, used to trigger pedestrian crossing deactivation or vehicle flow automations",
+        "DoorBell.buttonPressed - Fires when a visitor presses the doorbell button at the front door",
+        "Thermostat.temperatureAlert [OUTPUTS: currentTemperature: number, threshold: number] - Fires when the home temperature rises above or drops below the acceptable comfort range, reporting the current reading and the threshold that was crossed",
+        "TrafficLight.amberLight - Fires when the traffic light changes to amber, signalling that the light is about to change to red or green",
+        "PedestrianDetector.motionDetected [OUTPUTS: crossingId: string] - Fires when a sensor at a pedestrian crossing detects people moving in the crossing area, used to trigger traffic light extensions or crossing signal activations"
+      ],
+      "actions": [
+        "SmartPlug.turnOff - Cuts power to the device connected to the smart plug, for example to switch off appliances automatically when leaving the home",
+        "SmartPlug.turnOn - Turns on the power supply to the device connected to the smart plug",
+        "SmartLight.turnOff - Turns off the smart light",
+        "SmartLight.turnOn - Turns on the smart light",
+        "SmartTV.turnOff - Turns off the smart television",
+        "HomeAlarm.triggerAlert [PARAMS: value: string] - Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "SmartTV.turnOn - Turns on the smart television",
+        "HomeAlarm.disarm - Disarms the home alarm system, for example when the homeowner arrives back",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "SmartTV.setVolume [PARAMS: value: number] - Adjusts the television audio volume, for example to reduce it when the doorbell rings or a visitor arrives",
+        "SmartLight.setColour [PARAMS: value: string] - Changes the light colour, for example red for an alert, blue for calm, or white for standard lighting",
+        "HomeAlarm.arm [PARAMS: value: string] - Arms the home intruder alarm system in the specified mode: away mode for when the home is empty, home mode for when occupants are inside, or night mode for sleeping hours",
+        "DoorLock.lock - Locks the smart front door lock remotely",
+        "StreetLight.turnOff [PARAMS: value: string] - Turns off a specific street light, for example during daytime hours to save energy",
+        "SmartLight.setBrightness [PARAMS: value: number] - Adjusts how bright the light is, from 0 percent which is off to 100 percent which is full brightness",
+        "DoorLock.unlock - Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "AirConditioner.turnOff - Turns off the air conditioning unit, for example when a window is opened or when the room is empty",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "SmokeDetector.silenceAlarm - Silences the smoke detector alarm sound after it has been acknowledged by the homeowner",
+        "GarageDoor.close - Closes the garage door remotely",
+        "GarageDoor.open - Opens the garage door remotely, for example when the homeowner arrives home"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: SmartPlug.overloadDetected [OUTPUTS: currentPower: number, threshold: number]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. SmartPlug.turnOff\n2. HomeAlarm.triggerAlert [PARAMS: value=\"power overload detected\"]\nDATA_FLOW: none\nCONDITIONS:\n- event.currentPower > 3000 -> HomeAlarm.triggerAlert",
+    "5_things_used": {
+      "things": [
+        "HomeAlarm",
+        "SmartPlug"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "HomeAlarm": "retrieved",
+      "SmartPlug": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 6
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "959835e32ac3ce86",
+      "type": "tab",
+      "label": "SmartPlug Overload Turn Off and Alert",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "b7af345647f850b0",
+      "type": "system-action-node",
+      "z": "959835e32ac3ce86",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "turnOff",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/smartplug\", \"params\": {}, \"description\": \"Cuts power to the device connected to the smart plug, for example to switch off appliances automatically when leaving the home\", \"title\": \"Turn Off\", \"action\": \"turnOff\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "f5621bffae65f76d",
+      "type": "system-action-node",
+      "z": "959835e32ac3ce86",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "triggerAlert",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/homealarm\", \"params\": {}, \"description\": \"Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device\", \"title\": \"Trigger Alert\", \"action\": \"triggerAlert\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "858cb238a83e76ef",
+      "type": "change",
+      "z": "959835e32ac3ce86",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "power overload detected",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 530,
+      "y": 160,
+      "wires": [
+        [
+          "f5621bffae65f76d"
+        ]
+      ]
+    },
+    {
+      "id": "eeae599ae6588db2",
+      "type": "switch",
+      "z": "959835e32ac3ce86",
+      "name": "",
+      "property": "payload.currentPower",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "gt",
+          "v": "3000",
+          "vt": "num"
+        }
+      ],
+      "checkall": "true",
+      "repair": false,
+      "outputs": 1,
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "858cb238a83e76ef"
+        ]
+      ]
+    },
+    {
+      "id": "82a8f4cf7eced5bf",
+      "type": "system-event-node",
+      "z": "959835e32ac3ce86",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "overloadDetected",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/smartplug\", \"output\": {\"type\": \"object\", \"properties\": {\"currentPower\": {\"type\": \"number\", \"description\": \"The current power draw of the connected device in watts\"}, \"threshold\": {\"type\": \"number\", \"description\": \"The maximum safe power draw threshold in watts\"}}}, \"description\": \"Fires when the connected device draws more electrical power than the safe limit, indicating a possible fault or unsafe appliance\", \"title\": \"Power Overload Detected\", \"event\": \"overloadDetected\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "b7af345647f850b0",
+          "eeae599ae6588db2"
+        ]
+      ]
+    }
+  ]
+}

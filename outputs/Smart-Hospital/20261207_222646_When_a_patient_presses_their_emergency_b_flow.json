@@ -1,0 +1,101 @@
+[
+  {
+    "id": "32b9948244431e5e",
+    "type": "tab",
+    "label": "Emergency Call Alert Nurse and Page Doctor",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "73992c81b5f8d905",
+    "type": "system-action-node",
+    "z": "32b9948244431e5e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertNurse",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/nursestation\", \"params\": {\"type\": \"string\", \"patientId\": \"string\", \"ward\": \"string\"}, \"description\": \"Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event\", \"title\": \"Alert Nurse\", \"action\": \"alertNurse\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f7ba2ae1b238faf8",
+    "type": "function",
+    "z": "32b9948244431e5e",
+    "name": "Build alertNurse params",
+    "func": "msg.payload = {\n  type: \"emergency\",\n  patientId: msg.payload.patientId,\n  ward: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "73992c81b5f8d905"
+      ]
+    ]
+  },
+  {
+    "id": "1612a7785b1ab606",
+    "type": "system-action-node",
+    "z": "32b9948244431e5e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "pageDoctor",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/doctorpager\", \"params\": {\"urgency\": \"string\", \"location\": \"string\", \"message\": \"string\"}, \"description\": \"Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location\", \"title\": \"Page Doctor\", \"action\": \"pageDoctor\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "58f961c9ba270826",
+    "type": "function",
+    "z": "32b9948244431e5e",
+    "name": "Build pageDoctor params",
+    "func": "msg.payload = {\n  urgency: \"high\",\n  location: msg.payload.location,\n  message: \"Emergency call from patient \" + msg.payload.patientId\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "1612a7785b1ab606"
+      ]
+    ]
+  },
+  {
+    "id": "0c5eb3a154e6f339",
+    "type": "system-event-node",
+    "z": "32b9948244431e5e",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "emergencyPressed",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/emergencycall\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The ward and room where the emergency button was pressed\"}, \"patientId\": {\"type\": \"string\", \"description\": \"The identifier of the patient who pressed the emergency button\"}}}, \"description\": \"Fires when a patient presses the bedside emergency call button to request immediate assistance\", \"title\": \"Emergency Button Pressed\", \"event\": \"emergencyPressed\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "f7ba2ae1b238faf8",
+        "58f961c9ba270826"
+      ]
+    ]
+  }
+]

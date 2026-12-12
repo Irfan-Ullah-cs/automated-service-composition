@@ -1,0 +1,133 @@
+[
+  {
+    "id": "d4ae5c837ce8c28f",
+    "type": "tab",
+    "label": "WiFi Congestion Prioritise and Broadcast",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "df3e153a346ddbed",
+    "type": "system-action-node",
+    "z": "d4ae5c837ce8c28f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "prioritiseTraffic",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {\"zone\": \"string\", \"priority\": \"string\"}, \"description\": \"Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested\", \"title\": \"Prioritise Network Traffic\", \"action\": \"prioritiseTraffic\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "500ea0a075156f48",
+    "type": "function",
+    "z": "d4ae5c837ce8c28f",
+    "name": "Build prioritiseTraffic params",
+    "func": "msg.payload = {\n  zone: msg.payload.zone,\n  priority: \"academic\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "df3e153a346ddbed"
+      ]
+    ]
+  },
+  {
+    "id": "189995d57eb8d009",
+    "type": "system-action-node",
+    "z": "d4ae5c837ce8c28f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "broadcastMessage",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {}, \"description\": \"Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure\", \"title\": \"Broadcast Network Message\", \"action\": \"broadcastMessage\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 730,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a9cc99b9848f00ed",
+    "type": "change",
+    "z": "d4ae5c837ce8c28f",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "Warning: slow Wi-Fi connections due to high congestion in your zone. Please be patient.",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 530,
+    "y": 160,
+    "wires": [
+      [
+        "189995d57eb8d009"
+      ]
+    ]
+  },
+  {
+    "id": "201640eca2a97ae8",
+    "type": "switch",
+    "z": "d4ae5c837ce8c28f",
+    "name": "",
+    "property": "payload.utilizationPercent",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "90",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "a9cc99b9848f00ed"
+      ]
+    ]
+  },
+  {
+    "id": "d2fe0daa7f0d0fbf",
+    "type": "system-event-node",
+    "z": "d4ae5c837ce8c28f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "networkCongestion",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"output\": {\"type\": \"object\", \"properties\": {\"zone\": {\"type\": \"string\", \"description\": \"The campus zone or building where network congestion is occurring\"}, \"utilizationPercent\": {\"type\": \"number\", \"description\": \"The current network utilization as a percentage of total capacity\"}}}, \"description\": \"Fires when the campus Wi-Fi in a zone is overloaded and network utilization has exceeded the safe threshold, degrading connection quality for students and staff\", \"title\": \"Network Congestion Detected\", \"event\": \"networkCongestion\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "500ea0a075156f48",
+        "201640eca2a97ae8"
+      ]
+    ]
+  }
+]

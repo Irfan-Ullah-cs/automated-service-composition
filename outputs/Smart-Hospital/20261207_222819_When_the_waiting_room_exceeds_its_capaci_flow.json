@@ -1,0 +1,118 @@
+[
+  {
+    "id": "a61dc77d6a997b2c",
+    "type": "tab",
+    "label": "WaitingRoom OR EmergencyRoom Alert ER Team",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "1eac8773978ea937",
+    "type": "system-action-node",
+    "z": "a61dc77d6a997b2c",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertERTeam",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"type\": \"string\", \"urgency\": \"string\"}, \"description\": \"Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding\", \"title\": \"Alert ER Team\", \"action\": \"alertERTeam\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b259210ea42f66ff",
+    "type": "function",
+    "z": "a61dc77d6a997b2c",
+    "name": "Build alertERTeam params (A)",
+    "func": "msg.payload = {\n  type: \"overcrowding\",\n  urgency: \"high\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "1eac8773978ea937"
+      ]
+    ]
+  },
+  {
+    "id": "fefbec6f4dd56b2e",
+    "type": "system-event-node",
+    "z": "a61dc77d6a997b2c",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "capacityExceeded",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/waitingroom\", \"output\": {\"type\": \"object\", \"properties\": {\"currentCount\": {\"type\": \"number\", \"description\": \"The current number of patients in the waiting room\"}, \"capacity\": {\"type\": \"number\", \"description\": \"The maximum safe capacity of the waiting room\"}}}, \"description\": \"Fires when the number of patients in the waiting room exceeds the maximum safe capacity, indicating the area is overcrowded\", \"title\": \"Waiting Room Capacity Exceeded\", \"event\": \"capacityExceeded\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "b259210ea42f66ff"
+      ]
+    ]
+  },
+  {
+    "id": "5cfc4c343b4039c9",
+    "type": "system-action-node",
+    "z": "a61dc77d6a997b2c",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertERTeam",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"type\": \"string\", \"urgency\": \"string\"}, \"description\": \"Sends an urgent alert to the entire emergency room team about a critical situation such as a mass casualty event or hospital overcrowding\", \"title\": \"Alert ER Team\", \"action\": \"alertERTeam\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a6ab7ef4fdf4e55e",
+    "type": "function",
+    "z": "a61dc77d6a997b2c",
+    "name": "Build alertERTeam params (B)",
+    "func": "msg.payload = {\n  type: \"overcrowding\",\n  urgency: \"high\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 200,
+    "wires": [
+      [
+        "5cfc4c343b4039c9"
+      ]
+    ]
+  },
+  {
+    "id": "7c76a0bfd2d52524",
+    "type": "system-event-node",
+    "z": "a61dc77d6a997b2c",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "overcrowded",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"output\": {\"type\": \"object\", \"properties\": {\"currentCount\": {\"type\": \"number\", \"description\": \"The current number of patients in the emergency room\"}, \"capacity\": {\"type\": \"number\", \"description\": \"The maximum safe capacity of the emergency room\"}}}, \"description\": \"Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients\", \"title\": \"Emergency Room Overcrowded\", \"event\": \"overcrowded\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 200,
+    "wires": [
+      [
+        "a6ab7ef4fdf4e55e"
+      ]
+    ]
+  }
+]

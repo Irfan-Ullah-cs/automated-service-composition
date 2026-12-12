@@ -1,0 +1,203 @@
+{
+  "query": "When campus Wi-Fi in a zone becomes congested, prioritise academic traffic there; if utilisation exceeds 90 percent, also broadcast a message warning students of slow connections.",
+  "timestamp": "2026-12-03T01:32:58.857962",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Campus"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "AccessControl",
+        "SecuritySystem",
+        "AirQualitySensor",
+        "EnvironmentSensor",
+        "WaterSensor",
+        "EnergySensor",
+        "HVAC",
+        "ElevatorSystem",
+        "WiFiSystem",
+        "LectureRoom",
+        "SmartDisplay",
+        "LibrarySystem",
+        "ParkingSystem",
+        "PrintingSystem",
+        "CafeteriaPOS"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "WiFiSystem.networkCongestion [OUTPUTS: zone: string, utilizationPercent: number] - Fires when the campus Wi-Fi in a zone is overloaded and network utilization has exceeded the safe threshold, degrading connection quality for students and staff",
+        "SecuritySystem.intruderDetected [OUTPUTS: location: string, timestamp: string] - Fires when the campus security system detects an unauthorized person in a restricted area of the university",
+        "EnergySensor.highConsumption [OUTPUTS: building: string, level: number, threshold: number] - Fires when electricity consumption in a campus academic building exceeds the allowed usage threshold, indicating energy waste or a fault",
+        "AccessControl.unauthorizedAccess [OUTPUTS: location: string, badgeId: string, timestamp: string] - Fires when a person attempts to enter a campus building or restricted laboratory without a valid student or staff badge",
+        "AirQualitySensor.pollutionAlert [OUTPUTS: level: number, location: string, pollutant: string] - Fires when outdoor air pollution or CO2 levels on campus grounds exceed safe limits, reporting the pollutant type and affected area",
+        "LectureRoom.roomVacated [OUTPUTS: roomId: string] - Fires when a lecture room becomes empty after students and staff have left, allowing lights and HVAC to be switched off"
+      ],
+      "actions": [
+        "WiFiSystem.prioritiseTraffic [PARAMS: zone: string, priority: string] - Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested",
+        "WiFiSystem.broadcastMessage [PARAMS: value: string] - Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure",
+        "SmartDisplay.showAnnouncement [PARAMS: message: string, location: string] - Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures",
+        "SmartDisplay.clearDisplay [PARAMS: value: string] - Clears the current message from a campus announcement board and returns it to idle mode",
+        "SecuritySystem.lockCampus [PARAMS: value: string] - Triggers a lockdown of a specified campus zone, locking all access points to contain a serious security incident",
+        "SecuritySystem.alertSecurity [PARAMS: type: string, location: string] - Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location",
+        "LibrarySystem.sendReminder [PARAMS: studentId: string, message: string] - Sends an overdue loan reminder message to a student who has not returned a library book or resource",
+        "ParkingSystem.updateDisplay [PARAMS: availableSpaces: number, zone: string] - Updates the electronic sign at the campus car park entrance to show the current number of available spaces in a zone",
+        "ParkingSystem.closeBarrier [PARAMS: value: string] - Lowers the entry barrier at a car park zone to prevent more vehicles from entering when the zone is full",
+        "HVAC.setVentilation [PARAMS: building: string, level: string] - Adjusts the ventilation rate in a campus building, for example to improve air quality when pollution or CO2 rises",
+        "AccessControl.lockDoor [PARAMS: value: string] - Locks a specific campus building entrance or laboratory door to prevent unauthorized entry",
+        "HVAC.turnOn [PARAMS: value: string] - Turns on the HVAC system for a campus building, for example when a lecture room becomes occupied"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: WiFiSystem.networkCongestion [OUTPUTS: zone: string, utilizationPercent: number]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. WiFiSystem.prioritiseTraffic [PARAMS: zone={{event.zone}}, priority=\"academic\"]\n2. WiFiSystem.broadcastMessage [PARAMS: value=\"Warning: slow Wi-Fi connections due to high congestion in your zone. Please be patient.\"]\nDATA_FLOW:\n- event.zone -> WiFiSystem.prioritiseTraffic.zone\nCONDITIONS:\n- event.utilizationPercent > 90 -> WiFiSystem.broadcastMessage",
+    "5_things_used": {
+      "things": [
+        "WiFiSystem"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "WiFiSystem": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 7
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "d4ae5c837ce8c28f",
+      "type": "tab",
+      "label": "WiFi Congestion Prioritise and Broadcast",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "df3e153a346ddbed",
+      "type": "system-action-node",
+      "z": "d4ae5c837ce8c28f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "prioritiseTraffic",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {\"zone\": \"string\", \"priority\": \"string\"}, \"description\": \"Adjusts the campus Wi-Fi to prioritise essential academic traffic such as lecture streams and VLE access when the network is congested\", \"title\": \"Prioritise Network Traffic\", \"action\": \"prioritiseTraffic\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "500ea0a075156f48",
+      "type": "function",
+      "z": "d4ae5c837ce8c28f",
+      "name": "Build prioritiseTraffic params",
+      "func": "msg.payload = {\n  zone: msg.payload.zone,\n  priority: \"academic\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "df3e153a346ddbed"
+        ]
+      ]
+    },
+    {
+      "id": "189995d57eb8d009",
+      "type": "system-action-node",
+      "z": "d4ae5c837ce8c28f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "broadcastMessage",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {}, \"description\": \"Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure\", \"title\": \"Broadcast Network Message\", \"action\": \"broadcastMessage\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "a9cc99b9848f00ed",
+      "type": "change",
+      "z": "d4ae5c837ce8c28f",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "Warning: slow Wi-Fi connections due to high congestion in your zone. Please be patient.",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 530,
+      "y": 160,
+      "wires": [
+        [
+          "189995d57eb8d009"
+        ]
+      ]
+    },
+    {
+      "id": "201640eca2a97ae8",
+      "type": "switch",
+      "z": "d4ae5c837ce8c28f",
+      "name": "",
+      "property": "payload.utilizationPercent",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "gt",
+          "v": "90",
+          "vt": "num"
+        }
+      ],
+      "checkall": "true",
+      "repair": false,
+      "outputs": 1,
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "a9cc99b9848f00ed"
+        ]
+      ]
+    },
+    {
+      "id": "d2fe0daa7f0d0fbf",
+      "type": "system-event-node",
+      "z": "d4ae5c837ce8c28f",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "networkCongestion",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"output\": {\"type\": \"object\", \"properties\": {\"zone\": {\"type\": \"string\", \"description\": \"The campus zone or building where network congestion is occurring\"}, \"utilizationPercent\": {\"type\": \"number\", \"description\": \"The current network utilization as a percentage of total capacity\"}}}, \"description\": \"Fires when the campus Wi-Fi in a zone is overloaded and network utilization has exceeded the safe threshold, degrading connection quality for students and staff\", \"title\": \"Network Congestion Detected\", \"event\": \"networkCongestion\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "500ea0a075156f48",
+          "201640eca2a97ae8"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+[
+  {
+    "id": "fb2787645f6bef1f",
+    "type": "tab",
+    "label": "Temperature Alert Exclusive Switch",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "aca4fce096890489",
+    "type": "system-action-node",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setTemperature",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"target\": \"number\"}, \"description\": \"Sets the target temperature for the central heating and cooling system of a campus building\", \"title\": \"Set Building Temperature\", \"action\": \"setTemperature\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "72778cdf44985415",
+    "type": "function",
+    "z": "fb2787645f6bef1f",
+    "name": "Build setTemperature params (branch 1)",
+    "func": "msg.payload = {\n  building: msg.payload.building,\n  target: 18\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 80,
+    "wires": [
+      [
+        "aca4fce096890489"
+      ]
+    ]
+  },
+  {
+    "id": "f248689fa01051e6",
+    "type": "system-action-node",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "broadcastMessage",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/wifisystem\", \"params\": {}, \"description\": \"Pushes a message to all devices connected to the campus Wi-Fi network, for example to warn students of high congestion or a campus closure\", \"title\": \"Broadcast Network Message\", \"action\": \"broadcastMessage\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ff93297c9db45585",
+    "type": "change",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "Extreme heat warning on campus",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 730,
+    "y": 160,
+    "wires": [
+      [
+        "f248689fa01051e6"
+      ]
+    ]
+  },
+  {
+    "id": "023a859a350b9a41",
+    "type": "system-action-node",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertSecurity",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/securitysystem\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Sends an alert to the campus security team to respond to an incident such as an intruder, water leak, or equipment fault at a specified location\", \"title\": \"Alert Security\", \"action\": \"alertSecurity\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a5e23dd097abcec2",
+    "type": "function",
+    "z": "fb2787645f6bef1f",
+    "name": "Build alertSecurity params (branch 1)",
+    "func": "msg.payload = {\n  type: \"extreme heat\",\n  location: msg.payload.building\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 240,
+    "wires": [
+      [
+        "023a859a350b9a41"
+      ]
+    ]
+  },
+  {
+    "id": "9ccd469195a34201",
+    "type": "function",
+    "z": "fb2787645f6bef1f",
+    "name": "Fan branch 1",
+    "func": "var building = msg.payload.building;\nmsg.payload = { building: building, temperature: msg.payload.temperature };\nreturn [msg, Object.assign({}, msg), Object.assign({}, msg)];",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 80,
+    "wires": [
+      [
+        "72778cdf44985415"
+      ],
+      [
+        "ff93297c9db45585"
+      ],
+      [
+        "a5e23dd097abcec2"
+      ]
+    ]
+  },
+  {
+    "id": "4b30153ee194622c",
+    "type": "system-action-node",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setTemperature",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"target\": \"number\"}, \"description\": \"Sets the target temperature for the central heating and cooling system of a campus building\", \"title\": \"Set Building Temperature\", \"action\": \"setTemperature\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f185e63a9191e6ba",
+    "type": "function",
+    "z": "fb2787645f6bef1f",
+    "name": "Build setTemperature params (branch 2)",
+    "func": "msg.payload = {\n  building: msg.payload.building,\n  target: 20\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 320,
+    "wires": [
+      [
+        "4b30153ee194622c"
+      ]
+    ]
+  },
+  {
+    "id": "b50364681b8a8ffc",
+    "type": "system-action-node",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 400,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6ed4e03eedb201be",
+    "type": "function",
+    "z": "fb2787645f6bef1f",
+    "name": "Build showAnnouncement params (branch 2)",
+    "func": "msg.payload = {\n  message: \"Heat warning\",\n  location: msg.payload.building\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 400,
+    "wires": [
+      [
+        "b50364681b8a8ffc"
+      ]
+    ]
+  },
+  {
+    "id": "7f5ec5b19a05451e",
+    "type": "function",
+    "z": "fb2787645f6bef1f",
+    "name": "Fan branch 2",
+    "func": "var building = msg.payload.building;\nmsg.payload = { building: building, temperature: msg.payload.temperature };\nreturn [msg, Object.assign({}, msg)];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 320,
+    "wires": [
+      [
+        "f185e63a9191e6ba"
+      ],
+      [
+        "6ed4e03eedb201be"
+      ]
+    ]
+  },
+  {
+    "id": "65042cd0a4093568",
+    "type": "system-action-node",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setTemperature",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/hvac\", \"params\": {\"building\": \"string\", \"target\": \"number\"}, \"description\": \"Sets the target temperature for the central heating and cooling system of a campus building\", \"title\": \"Set Building Temperature\", \"action\": \"setTemperature\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 480,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ba57f94d1d402b3a",
+    "type": "function",
+    "z": "fb2787645f6bef1f",
+    "name": "Build setTemperature params (branch 3)",
+    "func": "msg.payload = {\n  building: msg.payload.building,\n  target: 22\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 480,
+    "wires": [
+      [
+        "65042cd0a4093568"
+      ]
+    ]
+  },
+  {
+    "id": "e672f6558c15de95",
+    "type": "system-action-node",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "showAnnouncement",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/smartdisplay\", \"params\": {\"message\": \"string\", \"location\": \"string\"}, \"description\": \"Displays a public announcement or alert on a campus digital information board, for example to warn about poor air quality, parking or building closures\", \"title\": \"Show Announcement\", \"action\": \"showAnnouncement\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 930,
+    "y": 560,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7f5bdb2ef6943f2b",
+    "type": "function",
+    "z": "fb2787645f6bef1f",
+    "name": "Build showAnnouncement params (branch 3)",
+    "func": "msg.payload = {\n  message: \"Cold alert\",\n  location: msg.payload.building\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 730,
+    "y": 560,
+    "wires": [
+      [
+        "e672f6558c15de95"
+      ]
+    ]
+  },
+  {
+    "id": "eebcb4a11dcfde29",
+    "type": "function",
+    "z": "fb2787645f6bef1f",
+    "name": "Fan branch 3",
+    "func": "var building = msg.payload.building;\nmsg.payload = { building: building, temperature: msg.payload.temperature };\nreturn [msg, Object.assign({}, msg)];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 480,
+    "wires": [
+      [
+        "ba57f94d1d402b3a"
+      ],
+      [
+        "7f5bdb2ef6943f2b"
+      ]
+    ]
+  },
+  {
+    "id": "a975b9190ad864d9",
+    "type": "switch",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "property": "payload.temperature",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "35",
+        "vt": "num"
+      },
+      {
+        "t": "gt",
+        "v": "30",
+        "vt": "num"
+      },
+      {
+        "t": "lt",
+        "v": "16",
+        "vt": "num"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 3,
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "9ccd469195a34201"
+      ],
+      [
+        "7f5ec5b19a05451e"
+      ],
+      [
+        "eebcb4a11dcfde29"
+      ]
+    ]
+  },
+  {
+    "id": "7fce1253fe72f9a7",
+    "type": "system-event-node",
+    "z": "fb2787645f6bef1f",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "temperatureAlert",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/environmentsensor\", \"output\": {\"type\": \"object\", \"properties\": {\"building\": {\"type\": \"string\", \"description\": \"The campus building where the temperature issue was detected\"}, \"room\": {\"type\": \"string\", \"description\": \"The specific room or office with the temperature alert\"}, \"temperature\": {\"type\": \"number\", \"description\": \"The current room temperature in degrees Celsius\"}}}, \"description\": \"Fires when the temperature in a campus lecture room or office rises above or falls below the comfortable working range\", \"title\": \"Room Temperature Alert\", \"event\": \"temperatureAlert\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "a975b9190ad864d9"
+      ]
+    ]
+  }
+]

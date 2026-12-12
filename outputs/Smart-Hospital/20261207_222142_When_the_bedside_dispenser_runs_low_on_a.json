@@ -1,0 +1,136 @@
+{
+  "query": "When the bedside dispenser runs low on a medication, order more of that drug from the pharmacy.",
+  "timestamp": "2026-12-07T22:21:26.471149",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "Hospital"
+      ]
+    },
+    "2_candidates": {
+      "count": 15,
+      "things": [
+        "PatientMonitor",
+        "ICUMonitor",
+        "MedicationDispenser",
+        "EmergencyCall",
+        "AmbulanceDispatch",
+        "EmergencyRoom",
+        "NurseStation",
+        "DoctorPager",
+        "StaffLocator",
+        "LabSystem",
+        "MRIScanner",
+        "PharmacySystem",
+        "HospitalDoor",
+        "EquipmentTracker",
+        "WaitingRoom"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "MedicationDispenser.lowStock [OUTPUTS: medication: string, remaining: number] - Fires when a medication in the bedside dispenser is running low and needs restocking from the pharmacy",
+        "PharmacySystem.prescriptionReady [OUTPUTS: patientId: string, medication: string] - Fires when the pharmacy has prepared a medication prescription and it is ready for collection or delivery to the ward",
+        "MedicationDispenser.dispensingComplete [OUTPUTS: patientId: string, medication: string] - Fires when the medication dispenser has successfully released a dose to a patient",
+        "PatientMonitor.bloodPressureAlert [OUTPUTS: patientId: string, systolic: number, diastolic: number] - Fires when a patient's blood pressure reading in a standard ward reaches a dangerously high or low level",
+        "PatientMonitor.heartRateAlert [OUTPUTS: patientId: string, heartRate: number, threshold: number] - Fires when a patient's heart rate in a standard ward rises above or drops below the safe range, reporting the patient and the reading",
+        "EmergencyRoom.overcrowded [OUTPUTS: currentCount: number, capacity: number] - Fires when the emergency room itself exceeds its safe patient capacity, requiring immediate action to redirect or discharge patients"
+      ],
+      "actions": [
+        "MedicationDispenser.dispenseMedication [PARAMS: patientId: string, medication: string, dosage: number] - Commands the bedside automated dispenser to release a specific medication dose for a patient",
+        "PharmacySystem.orderMedication [PARAMS: medication: string, quantity: number, ward: string] - Places an order with the central pharmacy to prepare and deliver medication to a hospital ward",
+        "EmergencyRoom.prepareForArrival [PARAMS: patientCount: number, condition: string] - Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition",
+        "NurseStation.alertNurse [PARAMS: type: string, patientId: string, ward: string] - Sends an alert to the nursing staff on a hospital ward to attend to a patient or respond to an event",
+        "HospitalDoor.lockDown - Locks a restricted hospital door to prevent unauthorized entry, for example during a security breach or emergency",
+        "WaitingRoom.displayWaitTime [PARAMS: value: number] - Updates the waiting room display board to show patients the current estimated waiting time in minutes",
+        "HospitalDoor.unlock - Unlocks a restricted hospital door to allow authorized personnel or patient access",
+        "DoctorPager.pageDoctor [PARAMS: urgency: string, location: string, message: string] - Sends an urgent page to a doctor requiring their immediate specialist medical attention at a specific location",
+        "AmbulanceDispatch.dispatchAmbulance [PARAMS: location: string, urgency: string] - Dispatches an ambulance to a specified location with a given urgency level",
+        "ICUMonitor.silenceAlarm - Silences the ICU monitor alarm sound after it has been acknowledged by medical staff",
+        "StaffLocator.locateStaff [PARAMS: value: string] - Triggers the staff tracking system to find the current location of a specific staff member within the hospital",
+        "LabSystem.orderTest [PARAMS: patientId: string, testType: string] - Requests the laboratory to run a specific clinical test on a patient sample, such as a blood test or culture"
+      ],
+      "properties": []
+    },
+    "4_raw_composition": "TRIGGER: MedicationDispenser.lowStock [OUTPUTS: medication: string, remaining: number]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. PharmacySystem.orderMedication [PARAMS: medication={{event.medication}}, quantity=1, ward=\"bedside\"]\nDATA_FLOW:\n- event.medication -> PharmacySystem.orderMedication.medication\nCONDITIONS: none",
+    "5_things_used": {
+      "things": [
+        "MedicationDispenser",
+        "PharmacySystem"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "MedicationDispenser": "retrieved",
+      "PharmacySystem": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 4
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "69e2137005739df1",
+      "type": "tab",
+      "label": "MedicationDispenser Low Stock Order Medication",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "65e26fc60712a01e",
+      "type": "system-action-node",
+      "z": "69e2137005739df1",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "orderMedication",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/pharmacysystem\", \"params\": {\"medication\": \"string\", \"quantity\": \"number\", \"ward\": \"string\"}, \"description\": \"Places an order with the central pharmacy to prepare and deliver medication to a hospital ward\", \"title\": \"Order Medication\", \"action\": \"orderMedication\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "efbd87453df1d3ec",
+      "type": "function",
+      "z": "69e2137005739df1",
+      "name": "Build orderMedication params",
+      "func": "msg.payload = {\n  medication: msg.payload.medication,\n  quantity: 1,\n  ward: \"bedside\"\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 80,
+      "wires": [
+        [
+          "65e26fc60712a01e"
+        ]
+      ]
+    },
+    {
+      "id": "89ea338eee909de0",
+      "type": "system-event-node",
+      "z": "69e2137005739df1",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "lowStock",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/medicationdispenser\", \"output\": {\"type\": \"object\", \"properties\": {\"medication\": {\"type\": \"string\", \"description\": \"The name of the medication that is running low\"}, \"remaining\": {\"type\": \"number\", \"description\": \"The number of doses remaining in the dispenser\"}}}, \"description\": \"Fires when a medication in the bedside dispenser is running low and needs restocking from the pharmacy\", \"title\": \"Low Medication Stock\", \"event\": \"lowStock\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "efbd87453df1d3ec"
+        ]
+      ]
+    }
+  ]
+}

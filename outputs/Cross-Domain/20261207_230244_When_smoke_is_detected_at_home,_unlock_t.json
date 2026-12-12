@@ -1,0 +1,302 @@
+{
+  "query": "When smoke is detected at home, unlock the front door, turn on the lights, and announce a warning. If the smoke level is high, also alert the city emergency services.",
+  "timestamp": "2026-12-07T23:02:10.851461",
+  "stages": {
+    "1_classification": {
+      "domains": [
+        "SmartHome",
+        "SmartCity"
+      ]
+    },
+    "2_candidates": {
+      "count": 31,
+      "things": [
+        "DoorLock",
+        "SecurityCamera",
+        "HomeAlarm",
+        "SmokeDetector",
+        "Thermostat",
+        "AirConditioner",
+        "WindowSensor",
+        "SmartLight",
+        "WashingMachine",
+        "SmartPlug",
+        "SmartTV",
+        "Speaker",
+        "DoorBell",
+        "GarageDoor",
+        "MotionSensor",
+        "TrafficLight",
+        "TrafficController",
+        "CrossingSignal",
+        "PedestrianDetector",
+        "Vehicle",
+        "StreetLight",
+        "EmergencyServices",
+        "PublicSafetySystem",
+        "TrashBin",
+        "WasteDepartment",
+        "EnergyMonitor",
+        "EnergyDepartment",
+        "CCTVSystem",
+        "CityPlanner",
+        "FacilitiesManager",
+        "ResidentDevice"
+      ]
+    },
+    "3_retrieval": {
+      "events": [
+        "SmokeDetector.smokeDetected [OUTPUTS: location: string, level: string] - Fires when smoke or dangerous gases are detected in the home, indicating a possible fire or carbon monoxide leak",
+        "EnergyMonitor.energyThresholdExceeded [OUTPUTS: building: string, usageLevel: number, threshold: number] - Notifies when energy usage in a public building has exceeded the allowed threshold, reporting the current usage level",
+        "HomeAlarm.alarmTriggered [OUTPUTS: zone: string, type: string] - Fires when the home alarm system is triggered by a detected intrusion or security breach, reporting which zone was breached",
+        "PublicSafetySystem.safetyAlert [OUTPUTS: location: string, type: string] - Fires when a public safety incident such as an assault, accident, or civil disturbance is reported in the city, providing details for emergency services to respond",
+        "DoorBell.buttonPressed - Fires when a visitor presses the doorbell button at the front door",
+        "EmergencyServices.emergencyVehicleDispatched [OUTPUTS: value: array] - Notifies when an emergency vehicle has been detected and dispatched along a route through the city",
+        "Vehicle.trafficJamDetected [OUTPUTS: location: string] - Publishes an alert when this vehicle detects a traffic jam, with the location of the traffic",
+        "TrafficLight.amberLight - Fires when the traffic light changes to amber, signalling that the light is about to change to red or green",
+        "StreetLight.outageDetected [OUTPUTS: lightId: string, location: string] - Fires when a street light fails or goes dark unexpectedly, reporting which light and where it is located so repairs can be arranged",
+        "EnergyMonitor.powerOutageDetected [OUTPUTS: location: string, time: number] - Notifies when a power outage has been detected, reporting the location and how long the outage has lasted",
+        "DoorLock.doorOpened [OUTPUTS: method: string] - Fires when the front door is opened, reporting whether it was opened by key, app, or voice command",
+        "Thermostat.temperatureAlert [OUTPUTS: currentTemperature: number, threshold: number] - Fires when the home temperature rises above or drops below the acceptable comfort range, reporting the current reading and the threshold that was crossed"
+      ],
+      "actions": [
+        "SmokeDetector.silenceAlarm - Silences the smoke detector alarm sound after it has been acknowledged by the homeowner",
+        "DoorLock.unlock - Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected",
+        "HomeAlarm.triggerAlert [PARAMS: value: string] - Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device",
+        "HomeAlarm.disarm - Disarms the home alarm system, for example when the homeowner arrives back",
+        "ResidentDevice.alertResident [PARAMS: type: string, details: string] - Sends an alert message to residents in an affected area of the city, for example to report a power outage duration, a safety incident nearby, or an environmental hazard",
+        "HomeAlarm.arm [PARAMS: value: string] - Arms the home intruder alarm system in the specified mode: away mode for when the home is empty, home mode for when occupants are inside, or night mode for sleeping hours",
+        "Vehicle.notifyEmergency [PARAMS: value: array] - Notifies this vehicle of an approaching emergency vehicle and its planned route through the city so the driver can clear the path",
+        "FacilitiesManager.alertManager [PARAMS: type: string, details: string] - Sends an alert to the building facilities manager about an energy, maintenance, or safety issue in a public building that requires attention",
+        "GarageDoor.open - Opens the garage door remotely, for example when the homeowner arrives home",
+        "EmergencyServices.alertIncident [PARAMS: type: string, location: string] - Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response",
+        "AirConditioner.turnOff - Turns off the air conditioning unit, for example when a window is opened or when the room is empty",
+        "AirConditioner.turnOn - Turns on the air conditioning unit",
+        "StreetLight.turnOn [PARAMS: value: string] - Turns on a specific street light, for example to restore lighting after a fault or during an emergency",
+        "EnergyDepartment.notifyOutage [PARAMS: value: string] - Notifies the city energy department of a power outage so they can dispatch engineers and coordinate repairs",
+        "CrossingSignal.activateSignal - Activates the pedestrian crossing signal to allow pedestrians to cross safely, typically when the traffic light turns red",
+        "CityPlanner.alertPlanner [PARAMS: type: string, details: string] - Sends an alert to the city planner about an infrastructure or environmental issue that requires strategic planning decisions, such as landfill capacity approaching its limit",
+        "CrossingSignal.deactivateSignal - Deactivates the pedestrian crossing signal to stop pedestrian crossing, for example during emergency vehicle passage or when the traffic light turns green",
+        "StreetLight.setDimLevel [PARAMS: lightId: string, level: number] - Adjusts the brightness of a street light, for example to brighten an emergency vehicle route or dim during low-traffic night hours",
+        "StreetLight.turnOff [PARAMS: value: string] - Turns off a specific street light, for example during daytime hours to save energy",
+        "Thermostat.setTargetTemperature [PARAMS: value: number] - Sets the desired temperature for the home heating system to reach and maintain",
+        "Speaker.announce [PARAMS: value: string] - Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle",
+        "SmartPlug.turnOff - Cuts power to the device connected to the smart plug, for example to switch off appliances automatically when leaving the home",
+        "AirConditioner.setMode [PARAMS: value: string] - Sets the air conditioning operating mode",
+        "Vehicle.notifyVehicle [PARAMS: type: string, details: string] - Sends a traffic or route update to vehicle drivers and their navigation systems"
+      ],
+      "properties": [
+        "TrafficLight.currentLight [PROPERTY: string] - The current active light name \"red\",\"amber\",\"green\""
+      ]
+    },
+    "4_raw_composition": "TRIGGER: SmokeDetector.smokeDetected [OUTPUTS: location: string, level: string]\nPROPERTY_READS: none\nCOMPUTE: none\nACTIONS:\n1. DoorLock.unlock\n2. StreetLight.turnOn [PARAMS: value={{event.location}}]\n3. Speaker.announce [PARAMS: value=\"Warning: smoke detected. Please evacuate immediately.\"]\n4. EmergencyServices.alertIncident [PARAMS: type=\"smoke\", location={{event.location}}]\nDATA_FLOW:\n- event.location -> StreetLight.turnOn.value\n- event.location -> EmergencyServices.alertIncident.location\nCONDITIONS:\n- event.level == high -> EmergencyServices.alertIncident",
+    "5_things_used": {
+      "things": [
+        "DoorLock",
+        "EmergencyServices",
+        "SmokeDetector",
+        "Speaker",
+        "StreetLight"
+      ],
+      "not_in_candidates": []
+    },
+    "6_thing_descriptions": {
+      "DoorLock": "retrieved",
+      "EmergencyServices": "retrieved",
+      "SmokeDetector": "retrieved",
+      "Speaker": "retrieved",
+      "StreetLight": "retrieved"
+    },
+    "7_generation": {
+      "status": "valid",
+      "node_count": 10
+    }
+  },
+  "node_red_flow": [
+    {
+      "id": "189c89f95b20f78c",
+      "type": "tab",
+      "label": "Smoke Detected Emergency Response",
+      "disabled": false,
+      "info": "",
+      "env": []
+    },
+    {
+      "id": "4079a81442b89474",
+      "type": "system-action-node",
+      "z": "189c89f95b20f78c",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "unlock",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/doorlock\", \"params\": {}, \"description\": \"Unlocks the smart front door lock, for example to allow emergency evacuation when smoke is detected\", \"title\": \"Unlock\", \"action\": \"unlock\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 330,
+      "y": 80,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "ee257577dccb63a2",
+      "type": "system-action-node",
+      "z": "189c89f95b20f78c",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "turnOn",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/streetlight\", \"params\": {}, \"description\": \"Turns on a specific street light, for example to restore lighting after a fault or during an emergency\", \"title\": \"Turn On\", \"action\": \"turnOn\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 160,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "3bafcb3619d91030",
+      "type": "function",
+      "z": "189c89f95b20f78c",
+      "name": "Extract location for turnOn",
+      "func": "msg.payload = msg.payload.location;\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 330,
+      "y": 160,
+      "wires": [
+        [
+          "ee257577dccb63a2"
+        ]
+      ]
+    },
+    {
+      "id": "0ed3611604a3159c",
+      "type": "system-action-node",
+      "z": "189c89f95b20f78c",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "announce",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/speaker\", \"params\": {}, \"description\": \"Reads a spoken text-to-speech message aloud through the speaker to notify the homeowner of an event, such as a visitor at the door or a finished appliance cycle\", \"title\": \"Announce\", \"action\": \"announce\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 530,
+      "y": 240,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "bcdc37b63da78730",
+      "type": "change",
+      "z": "189c89f95b20f78c",
+      "name": "",
+      "rules": [
+        {
+          "t": "set",
+          "p": "payload",
+          "pt": "msg",
+          "to": "Warning: smoke detected. Please evacuate immediately.",
+          "tot": "str"
+        }
+      ],
+      "action": "",
+      "property": "",
+      "from": "",
+      "to": "",
+      "reg": false,
+      "x": 330,
+      "y": 240,
+      "wires": [
+        [
+          "0ed3611604a3159c"
+        ]
+      ]
+    },
+    {
+      "id": "b1feaa5f97247b7b",
+      "type": "system-action-node",
+      "z": "189c89f95b20f78c",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingAction": "alertIncident",
+      "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyservices\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response\", \"title\": \"Alert Incident\", \"action\": \"alertIncident\"}",
+      "outputToMsg": false,
+      "redeploy": "false",
+      "x": 730,
+      "y": 320,
+      "wires": [
+        []
+      ]
+    },
+    {
+      "id": "9d1471a04f456dff",
+      "type": "function",
+      "z": "189c89f95b20f78c",
+      "name": "Build alertIncident params",
+      "func": "msg.payload = {\n  type: \"smoke\",\n  location: msg.payload.location\n};\nreturn msg;",
+      "outputs": 1,
+      "timeout": 0,
+      "noerr": 0,
+      "initialize": "",
+      "finalize": "",
+      "libs": [],
+      "x": 530,
+      "y": 320,
+      "wires": [
+        [
+          "b1feaa5f97247b7b"
+        ]
+      ]
+    },
+    {
+      "id": "bb90728e5b63befb",
+      "type": "switch",
+      "z": "189c89f95b20f78c",
+      "name": "",
+      "property": "payload.level",
+      "propertyType": "msg",
+      "rules": [
+        {
+          "t": "eq",
+          "v": "high",
+          "vt": "str"
+        }
+      ],
+      "checkall": "true",
+      "repair": false,
+      "outputs": 1,
+      "x": 330,
+      "y": 320,
+      "wires": [
+        [
+          "9d1471a04f456dff"
+        ]
+      ]
+    },
+    {
+      "id": "47fbc5ff696a311a",
+      "type": "system-event-node",
+      "z": "189c89f95b20f78c",
+      "name": "",
+      "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+      "thingEvent": "smokeDetected",
+      "thingEventValue": "{\"uri\": \"http://localhost:8080/smokedetector\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The room or area of the home where smoke was detected\"}, \"level\": {\"type\": \"string\", \"description\": \"The severity of the smoke reading: low, medium, or high\"}}}, \"description\": \"Fires when smoke or dangerous gases are detected in the home, indicating a possible fire or carbon monoxide leak\", \"title\": \"Smoke Detected\", \"event\": \"smokeDetected\"}",
+      "outputToMsg": true,
+      "redeploy": "true",
+      "x": 130,
+      "y": 80,
+      "wires": [
+        [
+          "4079a81442b89474",
+          "3bafcb3619d91030",
+          "bcdc37b63da78730",
+          "bb90728e5b63befb"
+        ]
+      ]
+    }
+  ]
+}
