@@ -1,0 +1,108 @@
+[
+  {
+    "id": "a5387956ab66dea7",
+    "type": "tab",
+    "label": "Ambulance Dispatched Prepare ER and Set Green Light",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "44466abdc14b0133",
+    "type": "system-action-node",
+    "z": "a5387956ab66dea7",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "prepareForArrival",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyroom\", \"params\": {\"patientCount\": \"number\", \"condition\": \"string\"}, \"description\": \"Alerts the emergency room team to prepare beds and staff for an incoming patient from an ambulance, given the patient condition\", \"title\": \"Prepare for Patient Arrival\", \"action\": \"prepareForArrival\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f557b5dd57c097d7",
+    "type": "function",
+    "z": "a5387956ab66dea7",
+    "name": "Build prepareForArrival params",
+    "func": "msg.payload = {\n  patientCount: 1,\n  condition: \"incoming ambulance\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "44466abdc14b0133"
+      ]
+    ]
+  },
+  {
+    "id": "baf87e10c7d2f9f7",
+    "type": "system-action-node",
+    "z": "a5387956ab66dea7",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "setLightColour",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/trafficlight\", \"params\": {}, \"description\": \"Sets the light colour to one of 'red', 'amber', 'green'\", \"title\": \"Set Light Colour\", \"action\": \"setLightColour\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7d26df0b08f51af1",
+    "type": "change",
+    "z": "a5387956ab66dea7",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "green",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "baf87e10c7d2f9f7"
+      ]
+    ]
+  },
+  {
+    "id": "6022e254269cde29",
+    "type": "system-event-node",
+    "z": "a5387956ab66dea7",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "ambulanceDispatched",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/ambulancedispatch\", \"output\": {\"type\": \"object\", \"properties\": {\"vehicleId\": {\"type\": \"string\", \"description\": \"The identifier of the ambulance that was dispatched\"}, \"estimatedArrival\": {\"type\": \"number\", \"description\": \"The estimated time in minutes until the ambulance arrives at the hospital\"}}}, \"description\": \"Fires when an ambulance has been dispatched and is en route to a patient, reporting the vehicle and expected arrival time\", \"title\": \"Ambulance Dispatched\", \"event\": \"ambulanceDispatched\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "f557b5dd57c097d7",
+        "7d26df0b08f51af1"
+      ]
+    ]
+  }
+]

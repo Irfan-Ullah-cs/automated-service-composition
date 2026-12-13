@@ -1,0 +1,108 @@
+[
+  {
+    "id": "02da91afe79fecea",
+    "type": "tab",
+    "label": "Intruder Detected Alert",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "2ad0f4adfb0983d0",
+    "type": "system-action-node",
+    "z": "02da91afe79fecea",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "triggerAlert",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/homealarm\", \"params\": {}, \"description\": \"Activates a security alert on the home alarm system, for example when an intruder or suspicious activity is detected by another device\", \"title\": \"Trigger Alert\", \"action\": \"triggerAlert\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a80aa8f23b648cd8",
+    "type": "change",
+    "z": "02da91afe79fecea",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "intruder detected",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 330,
+    "y": 80,
+    "wires": [
+      [
+        "2ad0f4adfb0983d0"
+      ]
+    ]
+  },
+  {
+    "id": "151f405675aa03d8",
+    "type": "system-action-node",
+    "z": "02da91afe79fecea",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingAction": "alertIncident",
+    "thingActionValue": "{\"uri\": \"http://localhost:8080/emergencyservices\", \"params\": {\"type\": \"string\", \"location\": \"string\"}, \"description\": \"Notifies emergency services and law enforcement of a reported incident in the city, providing the incident type and exact location for an immediate response\", \"title\": \"Alert Incident\", \"action\": \"alertIncident\"}",
+    "outputToMsg": false,
+    "redeploy": "false",
+    "x": 530,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "2efc30d8f1940a7b",
+    "type": "function",
+    "z": "02da91afe79fecea",
+    "name": "Build alertIncident params",
+    "func": "msg.payload = {\n  type: \"intruder\",\n  location: msg.payload.location\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 160,
+    "wires": [
+      [
+        "151f405675aa03d8"
+      ]
+    ]
+  },
+  {
+    "id": "47549ac34b3931b9",
+    "type": "system-event-node",
+    "z": "02da91afe79fecea",
+    "name": "",
+    "thingDirectoryURI": "http://localhost:8080/thingdirectory",
+    "thingEvent": "intruderDetected",
+    "thingEventValue": "{\"uri\": \"http://localhost:8080/securitycamera\", \"output\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The camera position or area where the intruder was detected\"}, \"timestamp\": {\"type\": \"string\", \"description\": \"The date and time when the intruder was detected\"}}}, \"description\": \"Fires when the camera video analysis identifies an unknown person in a restricted area or at an unexpected time of night\", \"title\": \"Intruder Detected\", \"event\": \"intruderDetected\"}",
+    "outputToMsg": true,
+    "redeploy": "true",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "a80aa8f23b648cd8",
+        "2efc30d8f1940a7b"
+      ]
+    ]
+  }
+]
