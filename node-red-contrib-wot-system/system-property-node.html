@@ -1,0 +1,68 @@
+<script type="text/javascript">
+    RED.nodes.registerType('system-property-node',{
+        category: 'Web of Things',
+        color: '#a6bbcf',
+        defaults: {
+            name: {value:""},
+            thingDirectoryURI: {value:"http://localhost:8080/thingdirectory"},
+            thingProperty: {value:""},
+            thingPropertyValue: {value:""},
+            mode: {value:"read"},
+            redeploy: {value:"false"}
+        },
+        inputs:1,
+        outputs:1,
+        icon: "function.svg",
+        label: function() {
+            return this.name||this.thingProperty||"system-property-node";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="system-property-node">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-thingDirectoryURI"><i class="fa fa-link"></i> Thing Directory URI</label>
+        <input type="text" id="node-input-thingDirectoryURI" placeholder="http://localhost:8080/thingdirectory">
+    </div>
+    <div class="form-row">
+        <label for="node-input-thingProperty"><i class="fa fa-exchange"></i> Thing Property</label>
+        <input type="text" id="node-input-thingProperty" placeholder="propertyName or device.propertyName">
+    </div>
+    <div class="form-row">
+        <label for="node-input-thingPropertyValue"><i class="fa fa-code"></i> Thing Property Value (JSON)</label>
+        <textarea type="text" id="node-input-thingPropertyValue" rows="4" style="width:100%; font-family: monospace;"></textarea>
+        <div style="font-size: 0.8em; color: #666; margin-top: 5px;">
+            Example: {"device":"trafficlight","property":"currentLight"}
+        </div>
+    </div>
+    <div class="form-row">
+        <label for="node-input-mode"><i class="fa fa-cog"></i> Mode</label>
+        <select id="node-input-mode">
+            <option value="read">Read</option>
+            <option value="write">Write</option>
+        </select>
+    </div>
+</script>
+
+<script type="text/html" data-help-name="system-property-node">
+    <p>Reads or writes Web of Things properties using Thing Directory</p>
+    <h3>Configuration</h3>
+    <dl class="message-properties">
+        <dt>Thing Directory URI</dt>
+        <dd>The URI of the WoT Thing Directory</dd>
+        <dt>Thing Property</dt>
+        <dd>The name of the property to access (e.g., "currentLight" or "trafficlight.currentLight")</dd>
+        <dt>Thing Property Value</dt>
+        <dd>JSON description of the property (optional). Can include "device" and "property" properties.</dd>
+        <dt>Mode</dt>
+        <dd>Read (get value) or Write (set value). For Write mode, the input <code>msg.payload</code> will be used as the property value.</dd>
+    </dl>
+    <h3>Input (Write mode only)</h3>
+    <p><code>msg.payload</code> will be used as the property value to write.</p>
+    <h3>Output</h3>
+    <p>Returns property value in <code>msg.payload</code>. Also adds <code>msg.thing</code> and <code>msg.property</code> metadata.</p>
+</script>

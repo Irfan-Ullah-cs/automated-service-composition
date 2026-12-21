@@ -1,0 +1,67 @@
+{
+  "name": "node-red-contrib-wot-system",
+  "version": "1.0.1",
+  "description": "Web of Things (WoT) system nodes for Node-RED - IoT Whisperer compatible nodes for interacting with WoT devices using Thing Directories",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "node-red",
+    "wot",
+    "web-of-things",
+    "iot",
+    "iot-whisperer",
+    "thing-directory",
+    "system-event",
+    "system-action",
+    "system-property",
+    "smart-city",
+    "iot-gateway"
+  ],
+  "node-red": {
+    "version": ">=2.0.0",
+    "nodes": {
+      "system-event-node": "system-event-node.js",
+      "system-action-node": "system-action-node.js",
+      "system-property-node": "system-property-node.js"
+    }
+  },
+  "author": {
+    "name": "IoT Whisperer Compatible",
+    "email": "dev@example.com",
+    "url": "https://github.com/yourusername/node-red-contrib-wot-system"
+  },
+  "contributors": [
+    {
+      "name": "Smart City Team"
+    }
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/node-red-contrib-wot-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/node-red-contrib-wot-system/issues"
+  },
+  "homepage": "https://github.com/yourusername/node-red-contrib-wot-system#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "files": [
+    "package.json",
+    "README.md",
+    "LICENSE",
+    "system-action-node.js",
+    "system-action-node.html",
+    "system-event-node.js",
+    "system-event-node.html",
+    "system-property-node.js",
+    "system-property-node.html",
+    "examples/"
+  ]
+}

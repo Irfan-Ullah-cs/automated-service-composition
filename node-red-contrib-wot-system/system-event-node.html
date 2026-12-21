@@ -1,0 +1,51 @@
+<script type="text/javascript">
+    RED.nodes.registerType('system-event-node',{
+        category: 'Web of Things',
+        color: '#a6bbcf',
+        defaults: {
+            name: {value:""},
+            thingDirectoryURI: {value:"http://localhost:8080/thingdirectory"},
+            thingEvent: {value:""},
+            thingEventValue: {value:""},
+            outputToMsg: {value:"true"},
+            redeploy: {value:"false"},
+            pollInterval: {value:"5000"}
+        },
+        inputs:1,
+        outputs:1,
+        icon: "inject.svg",
+        label: function() {
+            return this.name||"system-event-node";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="system-event-node">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-thingDirectoryURI"><i class="fa fa-link"></i> Thing Directory URI</label>
+        <input type="text" id="node-input-thingDirectoryURI" placeholder="http://localhost:8080/thingdirectory">
+    </div>
+    <div class="form-row">
+        <label for="node-input-thingEvent"><i class="fa fa-bell"></i> Thing Event</label>
+        <input type="text" id="node-input-thingEvent" placeholder="binFull or trashbin.binFull">
+    </div>
+    <div class="form-row">
+        <label for="node-input-thingEventValue"><i class="fa fa-code"></i> Thing Event Value (JSON)</label>
+        <textarea type="text" id="node-input-thingEventValue" rows="3" style="width:100%; font-family: monospace;"></textarea>
+        <div style="font-size: 0.8em; color: #666; margin-top: 5px;">
+            Example: {"device":"trashbin","event":"binFull"}
+        </div>
+    </div>
+    <div class="form-row">
+        <label for="node-input-pollInterval"><i class="fa fa-clock-o"></i> Poll Interval (ms)</label>
+        <input type="number" id="node-input-pollInterval" placeholder="5000" min="1000" step="1000">
+    </div>
+    <div class="form-row">
+        <label for="node-input-outputToMsg"><i class="fa fa-sign-out"></i> Output to Msg</label>
+        <input type="checkbox" id="node-input-outputToMsg" style="width:auto" checked>
+    </div>
+</script>

@@ -1,0 +1,65 @@
+<script type="text/javascript">
+    RED.nodes.registerType('system-action-node',{
+        category: 'Web of Things',
+        color: '#a6bbcf',
+        defaults: {
+            name: {value:""},
+            thingDirectoryURI: {value:"http://localhost:8080/thingdirectory"},
+            thingAction: {value:""},
+            thingActionValue: {value:""},
+            outputToMsg: {value:"true"},
+            redeploy: {value:"false"}
+        },
+        inputs:1,
+        outputs:1,
+        icon: "function.svg",
+        label: function() {
+            return this.name||"system-action-node";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="system-action-node">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-thingDirectoryURI"><i class="fa fa-link"></i> Thing Directory URI</label>
+        <input type="text" id="node-input-thingDirectoryURI" placeholder="http://localhost:8080/thingdirectory">
+    </div>
+    <div class="form-row">
+        <label for="node-input-thingAction"><i class="fa fa-cog"></i> Thing Action</label>
+        <input type="text" id="node-input-thingAction" placeholder="actionName or device.actionName">
+    </div>
+    <div class="form-row">
+        <label for="node-input-thingActionValue"><i class="fa fa-code"></i> Thing Action Value (JSON)</label>
+        <textarea type="text" id="node-input-thingActionValue" rows="4" style="width:100%; font-family: monospace;"></textarea>
+        <div style="font-size: 0.8em; color: #666; margin-top: 5px;">
+            Example: {"device":"wastedepartment","action":"arrangeWastePickup"}
+        </div>
+    </div>
+    <div class="form-row">
+        <label for="node-input-outputToMsg"><i class="fa fa-sign-out"></i> Output to Msg</label>
+        <input type="checkbox" id="node-input-outputToMsg" style="width:auto" checked>
+    </div>
+</script>
+
+<script type="text/html" data-help-name="system-action-node">
+    <p>Invokes Web of Things actions using Thing Directory</p>
+    <h3>Configuration</h3>
+    <dl class="message-properties">
+        <dt>Thing Directory URI</dt>
+        <dd>The URI of the WoT Thing Directory (default: http://localhost:8080/thingdirectory)</dd>
+        <dt>Thing Action</dt>
+        <dd>The name of the action to invoke (e.g., "arrangeWastePickup" or "wastedepartment.arrangeWastePickup")</dd>
+        <dt>Thing Action Value</dt>
+        <dd>JSON description of the action (optional). Can include "device" and "action" properties.</dd>
+        <dt>Output to Msg</dt>
+        <dd>Whether to pass action result to the next node</dd>
+    </dl>
+    <h3>Input</h3>
+    <p><code>msg.payload</code> will be sent as the action parameters (JSON object).</p>
+    <h3>Output</h3>
+    <p>Returns the action result in <code>msg.payload</code>. Also adds <code>msg.thing</code> and <code>msg.action</code> metadata.</p>
+</script>
